@@ -2,8 +2,8 @@
   "acumulado": [
     {
       "actual": 12.1,
-      "date": "2026-11-25",
-      "plan": 3.5,
+      "date": "2026-11-28",
+      "plan": 7.5,
       "today": true
     },
     {
@@ -274,17 +274,17 @@
   ],
   "alertas": [],
   "con_bienestar": false,
-  "delta_km": 8.6,
-  "dias_restantes": 363,
+  "delta_km": 4.6,
+  "dias_restantes": 360,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 8.6 km por delante del plan."
+    "texto": "Vas 4.6 km por delante del plan."
   },
   "faltan_km": 987.9,
   "fin": "2027-11-23",
-  "generado": "2026-11-25T18:47:52",
+  "generado": "2026-11-28T20:59:23",
   "hecho_km": 12.1,
-  "hoy": "2026-11-25",
+  "hoy": "2026-11-28",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": null,
   "margen": {
@@ -294,12 +294,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": null,
-  "necesario_semana_km": 19.1,
+  "necesario_semana_km": 19.2,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 204,
     "fc_umbral": 179,
-    "last_sync": "2026-11-25T18:47:52",
+    "last_sync": "2026-11-28T20:59:23",
     "vo2max": 49
   },
   "plan": {
@@ -353,38 +353,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 3.5,
+  "plan_hasta_hoy_km": 7.5,
   "proximos_7_dias": [
-    {
-      "date": "2026-11-25",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "miércoles",
-      "zone": ""
-    },
-    {
-      "date": "2026-11-26",
-      "description": "4 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
-      "duration_min": 28,
-      "km": 4.0,
-      "title": "Rodaje fácil",
-      "type": "run",
-      "weekday": "jueves",
-      "zone": "Z2"
-    },
-    {
-      "date": "2026-11-27",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "viernes",
-      "zone": ""
-    },
     {
       "date": "2026-11-28",
       "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
@@ -424,6 +394,36 @@
       "type": "run",
       "weekday": "martes",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-02",
+      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
+      "duration_min": 25,
+      "km": 0.0,
+      "title": "Fuerza A: base",
+      "type": "strength",
+      "weekday": "miércoles",
+      "zone": ""
+    },
+    {
+      "date": "2026-12-03",
+      "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
+      "duration_min": 31,
+      "km": 4.5,
+      "title": "Rodaje fácil",
+      "type": "run",
+      "weekday": "jueves",
+      "zone": "Z2"
+    },
+    {
+      "date": "2026-12-04",
+      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
+      "duration_min": 25,
+      "km": 0.0,
+      "title": "Fuerza A: base",
+      "type": "strength",
+      "weekday": "viernes",
+      "zone": ""
     }
   ],
   "proyeccion_km": null,
