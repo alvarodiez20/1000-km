@@ -25,6 +25,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
+      TZ: Europe/Madrid
       HAS_INTERVALS: ${{ secrets.INTERVALS_API_KEY != '' && secrets.INTERVALS_ATHLETE_ID != '' }}
     steps:
       - uses: actions/checkout@v4

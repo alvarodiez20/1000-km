@@ -245,7 +245,9 @@ def sync(client, days: int, floors: list[int], with_zones: bool = True, probe_di
     if probe_dir:
         _dump(probe_dir, {"activities_sample": raw[:2], "wellness_sample": w_raw[-2:],
                           "athlete_sport_settings": athlete.get("sportSettings")})
-    return {"activities": activities, "wellness": wellness, "profile": profile, "log": log}
+    raw_counts = {"actividades": len(raw), "carreras": len(activities), "días de bienestar": len(w_raw),
+                  "ajustes de deporte": len(athlete.get("sportSettings") or [])}
+    return {"activities": activities, "wellness": wellness, "profile": profile, "log": log, "raw": raw_counts}
 
 
 def _dump(d: Path, payload: dict) -> None:

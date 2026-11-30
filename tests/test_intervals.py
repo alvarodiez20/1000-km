@@ -73,3 +73,16 @@ def test_merge_dedupes_same_run_from_two_sources(tmp_path):
     # otra carrera distinta el mismo día sí se añade
     store.merge_activities([{**n, "id": "intervals:x", "start": "2026-11-29T19:00:00"}], tmp_path)
     assert len(store.load_activities(tmp_path)) == 2
+
+
+def test_intervals_profile_does_not_override_garmin(tmp_path, monkeypatch):
+    import argparse
+    from mil import cli
+    (tmp_path / "data").mkdir()
+    store.update_profile({"fc_max": 204, "fc_umbral": 179}, tmp_path)
+    fake = {"activities": [], "wellness": {}, "profile": {"fc_max": 191, "fc_umbral": 173, "vo2max": 49}, "log": [], "raw": {}}
+    monkeypatch.setattr(cli, "_fetch_intervals", lambda *a: fake)
+    monkeypatch.setattr(cli, "cmd_resumen", lambda *a: None)
+    cli.cmd_sync(argparse.Namespace(fuente="intervals", probe=False), tmp_path, {})
+    p = store.load_profile(tmp_path)
+    assert p["fc_max"] == 204 and p["fc_umbral"] == 179 and p["vo2max"] == 49

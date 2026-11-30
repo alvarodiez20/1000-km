@@ -108,6 +108,11 @@ def cmd_sync(a, root: Path, cfg: dict) -> None:
     nw = store.merge_wellness(res["wellness"], root)
     rhr = [v["rhr"] for _, v in sorted(store.load_wellness(root).items())[-14:] if v.get("rhr")]
     fields = dict(res["profile"])
+    if a.fuente == "intervals":
+        # intervals.icu rellena FC máxima y umbral con estimaciones propias si nadie las configuró:
+        # solo se usan para huecos, nunca para pisar lo que ya vino de Garmin o de un test.
+        prev = store.load_profile(root)
+        fields = {k: v for k, v in fields.items() if prev.get(k) is None}
     if rhr:
         fields["fc_reposo"] = round(statistics.median(rhr))
     fields["last_sync"] = dt.datetime.now().replace(microsecond=0).isoformat()
@@ -115,6 +120,8 @@ def cmd_sync(a, root: Path, cfg: dict) -> None:
     store.update_profile(fields, root)
     nombre = "intervals.icu" if a.fuente == "intervals" else "Garmin"
     print(f"{nombre}: {added} carreras nuevas, {updated} actualizadas, {nw} días de bienestar. Perfil: {sorted(res['profile'])}.")
+    if res.get("raw"):
+        print("Recibido de la API:", ", ".join(f"{v} {k}" for k, v in res["raw"].items()))
     if res["log"]:
         print("Métricas no disponibles (normal si tu reloj no las genera):", "; ".join(sorted(set(res["log"]))))
     if a.probe:
