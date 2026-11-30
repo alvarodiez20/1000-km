@@ -291,7 +291,7 @@
   },
   "faltan_km": 979.8,
   "fin": "2027-11-23",
-  "generado": "2026-11-30T13:18:42",
+  "generado": "2026-11-30T12:35:52",
   "hecho_km": 20.2,
   "hoy": "2026-11-30",
   "inicio": "2026-11-23",
@@ -310,9 +310,9 @@
   "necesario_semana_km": 19.2,
   "objetivo_km": 1000.0,
   "perfil": {
-    "fc_max": 204,
-    "fc_umbral": 179,
-    "last_sync": "2026-11-30T13:18:42",
+    "fc_max": 191,
+    "fc_umbral": 173,
+    "last_sync": "2026-11-30T12:35:52",
     "vo2max": 50
   },
   "plan": {
