@@ -1,33 +1,59 @@
 name: Panel y tests
 
-# Solo construye y publica el panel a partir de los datos ya commiteados.
-# La sincronización con Garmin NO se hace aquí: Garmin bloquea muchas IP de centros de datos
-# (ver README, sección Garmin). Corre en tu ordenador con scripts/sync_and_push.sh.
+# Cada 3 horas: sincroniza desde intervals.icu (que recibe los datos de Garmin por su integración
+# oficial), sube los datos nuevos al repo y publica el panel. No necesita ningún ordenador encendido.
+# La sincronización solo corre si existen los secretos INTERVALS_ATHLETE_ID e INTERVALS_API_KEY;
+# sin ellos, el workflow solo construye y publica el panel con los datos ya commiteados.
+# (La librería no oficial de Garmin NO sirve aquí: Garmin bloquea las IP de centros de datos.)
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "17 5 * * *"   # reconstruye cada día para que "hoy" y "próximos 7 días" avancen
+    - cron: "17 */3 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_INTERVALS: ${{ secrets.INTERVALS_API_KEY != '' && secrets.INTERVALS_ATHLETE_ID != '' }}
     steps:
       - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev]"
+      - run: uv pip install --system -e ".[dev]"
+
+      - name: Sincronizar desde intervals.icu
+        if: github.event_name != 'push' && env.HAS_INTERVALS == 'true'
+        env:
+          INTERVALS_ATHLETE_ID: ${{ secrets.INTERVALS_ATHLETE_ID }}
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+        run: |
+          mil sync --fuente intervals --dias 14
+          git config user.name "mil-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Solo hay commit si cambian las carreras o el perfil (no por la hora de sincronización),
+          # para no llenar el historial con un commit cada 3 horas. El panel se publica igualmente.
+          if git diff --quiet data/activities.json && git diff -I last_sync --quiet data/profile.json; then
+            echo "Sin carreras nuevas: no hay commit."
+          else
+            git add data/activities.json data/profile.json data/summary.json
+            git commit -m "datos: sincronización intervals.icu $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
+
       - run: pytest -q
       - run: mil build
       - uses: actions/configure-pages@v5

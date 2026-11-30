@@ -27,8 +27,14 @@ def load_activities(root=None) -> list[dict]:
 def merge_activities(new: list[dict], root=None) -> tuple[int, int]:
     """Devuelve (añadidas, actualizadas)."""
     cur = {a["id"]: a for a in load_activities(root)}
+    # La misma carrera puede llegar por Garmin y por intervals.icu con ids distintos: se reconoce
+    # por la hora de inicio (al minuto) y una distancia parecida, y se conserva el id que ya había.
+    by_start = {a.get("start", "")[:16]: a["id"] for a in cur.values() if a.get("start")}
     added = updated = 0
     for a in new:
+        twin = by_start.get(a.get("start", "")[:16]) if a["id"] not in cur and a.get("start") else None
+        if twin and abs(cur[twin]["distance_km"] - a["distance_km"]) <= max(0.3, 0.05 * a["distance_km"]):
+            a = {**a, "id": twin, "source": cur[twin].get("source", a.get("source"))}
         if a["id"] in cur:
             if cur[a["id"]] != a:
                 cur[a["id"]] = {**cur[a["id"]], **{k: v for k, v in a.items() if v is not None}}

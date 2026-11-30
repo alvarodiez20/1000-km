@@ -12,6 +12,9 @@ for _ in $(seq 1 24); do
   sleep 5
 done
 
+# GitHub Actions también sube datos (intervals.icu): trae lo último antes de sincronizar.
+git pull --rebase --autostash -q || true
+
 mil sync --dias "${MC_DIAS:-14}"
 
 git add data/activities.json data/profile.json data/summary.json plan 2>/dev/null || true
@@ -20,4 +23,4 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -m "datos: sincronización Garmin $(date +%F)"
-git push
+git pull --rebase -q && git push

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import os
 import shutil
 import statistics
 import sys
@@ -75,19 +76,34 @@ def cmd_garmin_login(a, root: Path, cfg: dict) -> None:
     garmin.login_interactive()
 
 
-def cmd_sync(a, root: Path, cfg: dict) -> None:
+def _fetch_garmin(a, root: Path, cfg: dict, known: set[str], probe) -> dict:
     from .sources import garmin
     try:
         client = garmin.connect()
     except Exception as e:  # noqa: BLE001
         sys.exit(f"No se pudo iniciar sesión con los tokens guardados ({type(e).__name__}). Ejecuta `mil garmin-login` una vez desde tu ordenador. Si ves 429, espera unas horas.")
     valid = set(cfg.get("tipos_actividad") or garmin.TIPOS_DEFECTO)
-    known = {x["id"] for x in store.load_activities(root)}
-    probe = root / "data" / "_probe" if a.probe else None
     try:
-        res = garmin.sync(client, a.dias, valid, with_zones=not a.sin_zonas, probe_dir=probe, known_ids=known)
+        return garmin.sync(client, a.dias, valid, with_zones=not a.sin_zonas, probe_dir=probe, known_ids=known)
     except RuntimeError as e:
         sys.exit(str(e))
+
+
+def _fetch_intervals(a, root: Path, cfg: dict, known: set[str], probe) -> dict:
+    from .sources import intervals
+    eff = resolve_profile(cfg, store.load_profile(root))
+    floors = Z.hr_zones(eff["fc_max"], eff["fc_reposo"], eff["fc_umbral"], eff["edad"]).floors
+    try:
+        return intervals.sync(intervals.connect(), a.dias, floors, with_zones=not a.sin_zonas, probe_dir=probe, known_ids=known)
+    except intervals.IntervalsError as e:
+        sys.exit(str(e))
+
+
+def cmd_sync(a, root: Path, cfg: dict) -> None:
+    known = {x["id"] for x in store.load_activities(root)}
+    probe = root / "data" / "_probe" if a.probe else None
+    fetch = _fetch_intervals if a.fuente == "intervals" else _fetch_garmin
+    res = fetch(a, root, cfg, known, probe)
     added, updated = store.merge_activities(res["activities"], root)
     nw = store.merge_wellness(res["wellness"], root)
     rhr = [v["rhr"] for _, v in sorted(store.load_wellness(root).items())[-14:] if v.get("rhr")]
@@ -95,8 +111,10 @@ def cmd_sync(a, root: Path, cfg: dict) -> None:
     if rhr:
         fields["fc_reposo"] = round(statistics.median(rhr))
     fields["last_sync"] = dt.datetime.now().replace(microsecond=0).isoformat()
+    fields["last_sync_src"] = a.fuente
     store.update_profile(fields, root)
-    print(f"Garmin: {added} carreras nuevas, {updated} actualizadas, {nw} días de bienestar. Perfil: {sorted(res['profile'])}.")
+    nombre = "intervals.icu" if a.fuente == "intervals" else "Garmin"
+    print(f"{nombre}: {added} carreras nuevas, {updated} actualizadas, {nw} días de bienestar. Perfil: {sorted(res['profile'])}.")
     if res["log"]:
         print("Métricas no disponibles (normal si tu reloj no las genera):", "; ".join(sorted(set(res["log"]))))
     if a.probe:
@@ -180,7 +198,9 @@ def main(argv=None) -> None:
     p.set_defaults(fn=cmd_plan)
     sub.add_parser("zonas", help="muestra zonas de FC y ritmos actuales").set_defaults(fn=cmd_zonas)
     sub.add_parser("garmin-login", help="primer inicio de sesión con Garmin (una vez)").set_defaults(fn=cmd_garmin_login)
-    p = sub.add_parser("sync", help="descarga carreras y métricas de Garmin")
+    p = sub.add_parser("sync", help="descarga carreras y métricas de Garmin o de intervals.icu")
+    p.add_argument("--fuente", choices=["garmin", "intervals"], default=os.environ.get("MIL_FUENTE", "garmin"),
+                   help="garmin: librería no oficial, solo desde tu ordenador. intervals: API de intervals.icu, sirve en GitHub Actions")
     p.add_argument("--dias", type=int, default=14, help="días hacia atrás (usa 60 o más la primera vez)")
     p.add_argument("--probe", action="store_true", help="guarda las respuestas crudas (sin GPS) en data/_probe/")
     p.add_argument("--sin-zonas", action="store_true", help="no pide el tiempo en zonas de FC (menos llamadas)")

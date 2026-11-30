@@ -69,13 +69,26 @@ Programar la sincronización:
 - **Linux:** `crontab -e` y añade `0 */6 * * * /ruta/al/repo/scripts/sync_and_push.sh`
 - **Windows:** Programador de tareas, acción `bash scripts/sync_and_push.sh` desde Git Bash o WSL, cada 3 horas.
 
-Si prefieres no depender de ese ordenador, el plan B es sincronizar Garmin con Strava (integración oficial) y leer Strava; no está implementado aquí.
+### Sin ordenador: intervals.icu + GitHub Actions (recomendado)
+
+Garmin envía tus carreras y tu bienestar a [intervals.icu](https://intervals.icu) por su integración oficial, e intervals.icu tiene una API abierta con clave personal que sí funciona desde GitHub Actions. El workflow `site.yml` sincroniza cada 3 horas, sube los datos nuevos y publica el panel, sin ningún ordenador encendido. Cadena: reloj, móvil, Garmin Connect, intervals.icu, GitHub, panel.
+
+Configuración (una vez):
+
+1. Crea una cuenta gratuita en intervals.icu y, en Settings, conecta Garmin Connect con las casillas de actividades y bienestar marcadas.
+2. En intervals.icu, Settings, Developer Settings: copia tu **Athlete ID** (empieza por `i`) y genera una **API Key**.
+3. Guárdalos como secretos del repositorio en GitHub (Settings, Secrets and variables, Actions): `INTERVALS_ATHLETE_ID` e `INTERVALS_API_KEY`. Con `gh`: `gh secret set INTERVALS_ATHLETE_ID` y `gh secret set INTERVALS_API_KEY` (los pide sin mostrarlos).
+4. Lanza el workflow a mano la primera vez (Actions, Panel y tests, Run workflow) y revisa el paso "Sincronizar desde intervals.icu".
+
+Para probarlo en local: `INTERVALS_ATHLETE_ID=... INTERVALS_API_KEY=... mil sync --fuente intervals --probe`.
+
+Diferencias con la vía Garmin: no hay predicción de 5K de Garmin (los ritmos salen de tus tests con `mil test`), y el tiempo por zonas se calcula a partir de la FC segundo a segundo con tus propias zonas. Si una carrera llega por las dos vías, se reconoce por la hora de inicio y no se duplica. Los datos de bienestar se usan en el runner pero no se suben al repo. Cuando funcione, puedes quitar la tarea del Mac (`launchctl unload ~/Library/LaunchAgents/com.mil.sync.plist && rm ~/Library/LaunchAgents/com.mil.sync.plist`) o dejarla como respaldo.
 
 ## Panel
 
 `mil build` crea `docs/` con un panel estático: km acumulados frente al plan, km por semana, reparto de intensidad 80/20, próximos 7 días con ritmos y zonas, avisos, y proyección a fin de año. `mil demo` genera uno con datos sintéticos en `docs-demo/` para ver cómo queda.
 
-Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, Pages). El workflow `.github/workflows/site.yml` ejecuta los tests, construye el panel cada día y al hacer push. Aviso: Pages desde un repositorio privado requiere un plan de pago de GitHub; en un repositorio gratuito tendría que ser público.
+Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, Pages). El workflow `.github/workflows/site.yml` sincroniza con intervals.icu (si hay secretos), ejecuta los tests y construye el panel cada 3 horas y al hacer push. Aviso: Pages desde un repositorio privado requiere un plan de pago de GitHub; en un repositorio gratuito tendría que ser público.
 
 ## Privacidad
 
@@ -90,7 +103,7 @@ Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, P
 | `mil plan` | Genera el plan completo (CSV, JSON, iCalendar) |
 | `mil zonas` | Muestra zonas de FC y ritmos actuales |
 | `mil garmin-login` | Primer inicio de sesión (una vez) |
-| `mil sync --dias N` | Descarga carreras y métricas de Garmin |
+| `mil sync --dias N` | Descarga carreras y métricas de Garmin (`--fuente intervals` para intervals.icu) |
 | `mil test --tipo 5k --tiempo 24:10` | Registra un test de 5 km y recalcula el VDOT |
 | `mil test --tipo 30min --fc 168` | Registra la FC media de los últimos 20 min del test de 30 min (tu LTHR) |
 | `mil replan` | Redistribuye los km que faltan en las semanas que quedan, con tu nivel real |
