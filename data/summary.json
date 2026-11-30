@@ -1,13 +1,13 @@
 {
   "acumulado": [
     {
-      "actual": 12.1,
+      "actual": 20.2,
       "date": "2026-11-29",
       "plan": 12.5
     },
     {
-      "actual": 12.1,
-      "date": "2026-11-29",
+      "actual": 20.2,
+      "date": "2026-11-30",
       "plan": 12.5,
       "today": true
     },
@@ -272,35 +272,48 @@
       "plan": 1000.0
     }
   ],
-  "alertas": [],
+  "alertas": [
+    {
+      "nivel": "aviso",
+      "texto": "El 2026-11-29 corriste 8.1 km, un 33% más que tu carrera más larga de los 30 días previos (6.1 km). Por encima del 10% sube el riesgo de lesión."
+    },
+    {
+      "nivel": "aviso",
+      "texto": "Pasas el 59% del tiempo por encima de Z2 en las últimas 4 semanas. Objetivo 80/20: más fácil en los rodajes."
+    }
+  ],
   "con_bienestar": false,
-  "delta_km": -0.4,
-  "dias_restantes": 359,
+  "delta_km": 7.7,
+  "dias_restantes": 358,
   "estado": {
-    "codigo": "en_plan",
-    "texto": "Vas al día con el plan."
+    "codigo": "adelantado",
+    "texto": "Vas 7.7 km por delante del plan."
   },
-  "faltan_km": 987.9,
+  "faltan_km": 979.8,
   "fin": "2027-11-23",
-  "generado": "2026-11-29T14:33:37",
-  "hecho_km": 12.1,
-  "hoy": "2026-11-29",
+  "generado": "2026-11-30T13:18:42",
+  "hecho_km": 20.2,
+  "hoy": "2026-11-30",
   "inicio": "2026-11-23",
-  "intensidad_4_semanas": null,
+  "intensidad_4_semanas": {
+    "easy": 0.408,
+    "hard": 0.26,
+    "moderate": 0.331
+  },
   "margen": {
     "desde": "2027-10-11",
     "fin_plan": "2027-10-10",
     "hasta": "2027-11-23",
     "semanas": 6
   },
-  "media_4_semanas_km": null,
-  "necesario_semana_km": 19.3,
+  "media_4_semanas_km": 20.2,
+  "necesario_semana_km": 19.2,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 204,
     "fc_umbral": 179,
-    "last_sync": "2026-11-29T14:33:37",
-    "vo2max": 49
+    "last_sync": "2026-11-30T13:18:42",
+    "vo2max": 50
   },
   "plan": {
     "aviso": null,
@@ -355,16 +368,6 @@
   },
   "plan_hasta_hoy_km": 12.5,
   "proximos_7_dias": [
-    {
-      "date": "2026-11-29",
-      "description": "5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Constante, sin acelerar al final. Lleva agua si pasas de 75 min.",
-      "duration_min": 35,
-      "km": 5.0,
-      "title": "Tirada larga",
-      "type": "run",
-      "weekday": "domingo",
-      "zone": "Z2"
-    },
     {
       "date": "2026-11-30",
       "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
@@ -424,28 +427,38 @@
       "type": "rest",
       "weekday": "sábado",
       "zone": ""
+    },
+    {
+      "date": "2026-12-06",
+      "description": "5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Constante, sin acelerar al final. Lleva agua si pasas de 75 min.",
+      "duration_min": 35,
+      "km": 5.0,
+      "title": "Tirada larga",
+      "type": "run",
+      "weekday": "domingo",
+      "zone": "Z2"
     }
   ],
-  "proyeccion_km": null,
+  "proyeccion_km": 1052.0,
   "proyecto": "MIL",
   "semanas": [
     {
       "kind": "carga",
-      "km": 12.1,
+      "km": 20.2,
       "monday": "2026-11-23",
       "phase": "A",
       "plan_km": 12.5,
-      "runs": 2,
+      "runs": 3,
       "shares": {
-        "easy": 0.603,
-        "hard": 0.117,
-        "moderate": 0.28
+        "easy": 0.408,
+        "hard": 0.26,
+        "moderate": 0.331
       },
       "week": 1
     },
     {
       "kind": "carga",
-      "km": null,
+      "km": 0.0,
       "monday": "2026-11-30",
       "phase": "A",
       "plan_km": 13.5,
@@ -965,6 +978,12 @@
     }
   ],
   "ultimas_carreras": [
+    {
+      "avg_hr": 158.0,
+      "date": "2026-11-29",
+      "km": 8.08,
+      "pace_s_km": 387.9
+    },
     {
       "avg_hr": 128.0,
       "date": "2026-11-24",
