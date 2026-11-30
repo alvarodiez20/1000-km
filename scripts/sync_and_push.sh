@@ -4,6 +4,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 if [ -f .venv/bin/activate ]; then source .venv/bin/activate; fi
+echo "=== $(date '+%F %T') ==="
+
+# Al despertar el Mac, la red tarda unos segundos en volver: espera hasta 2 minutos.
+for _ in $(seq 1 24); do
+  curl -s -o /dev/null --max-time 5 https://connect.garmin.com && break
+  sleep 5
+done
 
 mil sync --dias "${MC_DIAS:-14}"
 

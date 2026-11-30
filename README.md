@@ -65,9 +65,9 @@ Qué se descarga: carreras (distancia, duración, FC, tiempo en zonas, efecto de
 
 Programar la sincronización:
 
-- **macOS:** `scripts/install_schedule_macos.sh` (cada 6 horas).
+- **macOS:** `scripts/install_schedule_macos.sh` (cada 3 horas y al iniciar sesión; si el Mac dormía a esa hora, se ejecuta al despertar). Log en `~/Library/Logs/mil-km.log`.
 - **Linux:** `crontab -e` y añade `0 */6 * * * /ruta/al/repo/scripts/sync_and_push.sh`
-- **Windows:** Programador de tareas, acción `bash scripts/sync_and_push.sh` desde Git Bash o WSL, cada 6 horas.
+- **Windows:** Programador de tareas, acción `bash scripts/sync_and_push.sh` desde Git Bash o WSL, cada 3 horas.
 
 Si prefieres no depender de ese ordenador, el plan B es sincronizar Garmin con Strava (integración oficial) y leer Strava; no está implementado aquí.
 
