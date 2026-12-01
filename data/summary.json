@@ -7,8 +7,8 @@
     },
     {
       "actual": 20.2,
-      "date": "2026-11-30",
-      "plan": 12.5,
+      "date": "2026-12-01",
+      "plan": 16.5,
       "today": true
     },
     {
@@ -283,17 +283,17 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": 7.7,
-  "dias_restantes": 358,
+  "delta_km": 3.7,
+  "dias_restantes": 357,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 7.7 km por delante del plan."
+    "texto": "Vas 3.7 km por delante del plan."
   },
   "faltan_km": 979.8,
   "fin": "2027-11-23",
-  "generado": "2026-11-30T15:55:57",
+  "generado": "2026-12-01T06:51:58",
   "hecho_km": 20.2,
-  "hoy": "2026-11-30",
+  "hoy": "2026-12-01",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.408,
@@ -312,7 +312,7 @@
   "perfil": {
     "fc_max": 204,
     "fc_umbral": 179,
-    "last_sync": "2026-11-30T15:55:57",
+    "last_sync": "2026-12-01T06:51:58",
     "vo2max": 50
   },
   "plan": {
@@ -366,18 +366,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 12.5,
+  "plan_hasta_hoy_km": 16.5,
   "proximos_7_dias": [
-    {
-      "date": "2026-11-30",
-      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
-      "duration_min": 0,
-      "km": 0.0,
-      "title": "Descanso",
-      "type": "rest",
-      "weekday": "lunes",
-      "zone": ""
-    },
     {
       "date": "2026-12-01",
       "description": "4 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
@@ -437,9 +427,19 @@
       "type": "run",
       "weekday": "domingo",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-07",
+      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
+      "duration_min": 0,
+      "km": 0.0,
+      "title": "Descanso",
+      "type": "rest",
+      "weekday": "lunes",
+      "zone": ""
     }
   ],
-  "proyeccion_km": 1052.0,
+  "proyeccion_km": 1049.0,
   "proyecto": "MIL",
   "semanas": [
     {
