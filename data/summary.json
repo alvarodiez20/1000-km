@@ -7,8 +7,8 @@
     },
     {
       "actual": 20.2,
-      "date": "2026-12-02",
-      "plan": 16.5,
+      "date": "2026-12-03",
+      "plan": 21.0,
       "today": true
     },
     {
@@ -283,17 +283,17 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": 3.7,
-  "dias_restantes": 356,
+  "delta_km": -0.8,
+  "dias_restantes": 355,
   "estado": {
-    "codigo": "adelantado",
-    "texto": "Vas 3.7 km por delante del plan."
+    "codigo": "en_plan",
+    "texto": "Vas al día con el plan."
   },
   "faltan_km": 979.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-02T03:51:25",
+  "generado": "2026-12-03T03:32:09",
   "hecho_km": 20.2,
-  "hoy": "2026-12-02",
+  "hoy": "2026-12-03",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.408,
@@ -312,7 +312,7 @@
   "perfil": {
     "fc_max": 204,
     "fc_umbral": 179,
-    "last_sync": "2026-12-02T03:51:25",
+    "last_sync": "2026-12-03T03:32:09",
     "vo2max": 50
   },
   "plan": {
@@ -366,18 +366,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 16.5,
+  "plan_hasta_hoy_km": 21.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-02",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "miércoles",
-      "zone": ""
-    },
     {
       "date": "2026-12-03",
       "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
@@ -437,9 +427,19 @@
       "type": "run",
       "weekday": "martes",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-09",
+      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
+      "duration_min": 25,
+      "km": 0.0,
+      "title": "Fuerza A: base",
+      "type": "strength",
+      "weekday": "miércoles",
+      "zone": ""
     }
   ],
-  "proyeccion_km": 1046.0,
+  "proyeccion_km": 1043.0,
   "proyecto": "MIL",
   "semanas": [
     {
