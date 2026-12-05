@@ -7,7 +7,7 @@
     },
     {
       "actual": 20.2,
-      "date": "2026-12-04",
+      "date": "2026-12-05",
       "plan": 21.0,
       "today": true
     },
@@ -284,16 +284,16 @@
   ],
   "con_bienestar": false,
   "delta_km": -0.8,
-  "dias_restantes": 354,
+  "dias_restantes": 353,
   "estado": {
     "codigo": "en_plan",
     "texto": "Vas al día con el plan."
   },
   "faltan_km": 979.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-04T15:57:59",
+  "generado": "2026-12-05T19:06:17",
   "hecho_km": 20.2,
-  "hoy": "2026-12-04",
+  "hoy": "2026-12-05",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.408,
@@ -312,7 +312,7 @@
   "perfil": {
     "fc_max": 204,
     "fc_umbral": 179,
-    "last_sync": "2026-12-04T15:57:59",
+    "last_sync": "2026-12-05T19:06:17",
     "vo2max": 50
   },
   "plan": {
@@ -368,16 +368,6 @@
   },
   "plan_hasta_hoy_km": 21.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-04",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "viernes",
-      "zone": ""
-    },
     {
       "date": "2026-12-05",
       "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
@@ -437,9 +427,19 @@
       "type": "run",
       "weekday": "jueves",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-11",
+      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
+      "duration_min": 25,
+      "km": 0.0,
+      "title": "Fuerza A: base",
+      "type": "strength",
+      "weekday": "viernes",
+      "zone": ""
     }
   ],
-  "proyeccion_km": 1041.0,
+  "proyeccion_km": 1038.0,
   "proyecto": "MIL",
   "semanas": [
     {
