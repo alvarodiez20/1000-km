@@ -1,8 +1,8 @@
 {
   "fc_max": 204,
-  "fc_reposo": 75,
+  "fc_reposo": 73,
   "fc_umbral": 179,
-  "last_sync": "2026-12-06T08:43:20",
+  "last_sync": "2026-12-07T01:20:19",
   "last_sync_src": "intervals",
   "race_5k_s": 1460.0,
   "vo2max": 50
