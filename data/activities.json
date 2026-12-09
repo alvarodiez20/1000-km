@@ -310,5 +310,29 @@
     "training_effect": null,
     "type": "run",
     "vo2max": null
+  },
+  {
+    "anaerobic_te": null,
+    "avg_hr": 149.0,
+    "calories": 455.0,
+    "date": "2026-12-08",
+    "distance_km": 6.016,
+    "duration_s": 2240.0,
+    "elev_gain_m": 20.825378,
+    "hr_zone_s": [
+      787.0,
+      942.0,
+      444.0,
+      88.0,
+      0.0
+    ],
+    "id": "intervals:i220113313",
+    "max_hr": 180.0,
+    "pace_s_km": 372.3,
+    "source": "intervals",
+    "start": "2026-12-08T20:25:49",
+    "training_effect": null,
+    "type": "run",
+    "vo2max": null
   }
 ]

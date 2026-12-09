@@ -12,8 +12,8 @@
     },
     {
       "actual": 20.2,
-      "date": "2026-12-07",
-      "plan": 26.0,
+      "date": "2026-12-09",
+      "plan": 30.0,
       "today": true
     },
     {
@@ -283,17 +283,17 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": -5.8,
-  "dias_restantes": 351,
+  "delta_km": -9.8,
+  "dias_restantes": 349,
   "estado": {
-    "codigo": "en_plan",
-    "texto": "Vas al día con el plan."
+    "codigo": "atrasado",
+    "texto": "Vas 9.8 km por detrás del plan: ejecuta `mil replan` para redistribuir lo que falta."
   },
   "faltan_km": 979.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-07T01:20:19",
+  "generado": "2026-12-09T06:53:38",
   "hecho_km": 20.2,
-  "hoy": "2026-12-07",
+  "hoy": "2026-12-09",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.408,
@@ -307,12 +307,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 20.2,
-  "necesario_semana_km": 19.5,
+  "necesario_semana_km": 19.7,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 204,
     "fc_umbral": 179,
-    "last_sync": "2026-12-07T01:20:19",
+    "last_sync": "2026-12-09T06:53:38",
     "vo2max": 50
   },
   "plan": {
@@ -366,28 +366,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 26.0,
+  "plan_hasta_hoy_km": 30.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-07",
-      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
-      "duration_min": 0,
-      "km": 0.0,
-      "title": "Descanso",
-      "type": "rest",
-      "weekday": "lunes",
-      "zone": ""
-    },
-    {
-      "date": "2026-12-08",
-      "description": "4 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 4 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
-      "duration_min": 28,
-      "km": 4.0,
-      "title": "Rodaje fácil con rectas",
-      "type": "run",
-      "weekday": "martes",
-      "zone": "Z2"
-    },
     {
       "date": "2026-12-09",
       "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
@@ -437,9 +417,29 @@
       "type": "run",
       "weekday": "domingo",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-14",
+      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
+      "duration_min": 0,
+      "km": 0.0,
+      "title": "Descanso",
+      "type": "rest",
+      "weekday": "lunes",
+      "zone": ""
+    },
+    {
+      "date": "2026-12-15",
+      "description": "3.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 4 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
+      "duration_min": 24,
+      "km": 3.5,
+      "title": "Rodaje fácil con rectas",
+      "type": "run",
+      "weekday": "martes",
+      "zone": "Z2"
     }
   ],
-  "proyeccion_km": 1032.0,
+  "proyeccion_km": 1026.0,
   "proyecto": "MIL",
   "semanas": [
     {
