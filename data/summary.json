@@ -16,7 +16,7 @@
       "plan": 40.0
     },
     {
-      "actual": 43.4,
+      "actual": 49.7,
       "date": "2026-12-14",
       "plan": 40.0,
       "today": true
@@ -287,16 +287,16 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": 3.4,
+  "delta_km": 9.7,
   "dias_restantes": 344,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 3.4 km por delante del plan."
+    "texto": "Vas 9.7 km por delante del plan."
   },
-  "faltan_km": 956.6,
+  "faltan_km": 950.3,
   "fin": "2027-11-23",
-  "generado": "2026-12-14T12:05:46",
-  "hecho_km": 43.4,
+  "generado": "2026-12-14T13:36:52",
+  "hecho_km": 49.7,
   "hoy": "2026-12-14",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
@@ -311,13 +311,13 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.5,
-  "necesario_semana_km": 19.5,
+  "necesario_semana_km": 19.3,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-14T12:05:46",
-    "vo2max": 49
+    "last_sync": "2026-12-14T13:36:52",
+    "vo2max": 50
   },
   "plan": {
     "aviso": null,
@@ -443,7 +443,7 @@
       "zone": "Z2"
     }
   ],
-  "proyeccion_km": 754.0,
+  "proyeccion_km": 760.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -490,12 +490,16 @@
     },
     {
       "kind": "descarga",
-      "km": 0.0,
+      "km": 6.3,
       "monday": "2026-12-14",
       "phase": "A",
       "plan_km": 11.5,
-      "runs": 0,
-      "shares": null,
+      "runs": 1,
+      "shares": {
+        "easy": 0.073,
+        "hard": 0.657,
+        "moderate": 0.27
+      },
       "week": 4
     },
     {
@@ -990,6 +994,12 @@
     }
   ],
   "ultimas_carreras": [
+    {
+      "avg_hr": 161.0,
+      "date": "2026-12-14",
+      "km": 6.29,
+      "pace_s_km": 350.1
+    },
     {
       "avg_hr": null,
       "date": "2026-12-13",
