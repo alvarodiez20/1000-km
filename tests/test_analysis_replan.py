@@ -102,3 +102,19 @@ def test_exports(cfg, tmp_path):
     assert all(len(l) <= 75 for l in txt.split(b"\r\n"))
     exports.to_csv(plan, tmp_path / "x.csv")
     assert (tmp_path / "x.csv").read_text(encoding="utf-8").count("\n") == 367
+
+
+def test_manual_activity(tmp_path):
+    from mil.cli import manual_activity
+    a = manual_activity(9.5, "2026-12-13", "47:30")
+    assert a["id"] == "manual:2026-12-13:9.5" and a["pace_s_km"] == 300.0 and "start" not in a
+    assert store.merge_activities([a], tmp_path) == (1, 0)
+    assert store.merge_activities([manual_activity(9.5, "2026-12-13", "47:30")], tmp_path) == (0, 0)
+    b = manual_activity(5, "2026-12-13")
+    assert b["duration_s"] is None and b["pace_s_km"] is None
+    store.merge_activities([b, act(1, dt.date(2026, 12, 13), 4)], tmp_path)
+    assert len(store.load_activities(tmp_path)) == 3
+    with pytest.raises(ValueError):
+        manual_activity(0, "2026-12-13")
+    with pytest.raises(ValueError):
+        manual_activity(5, "13/12/2026")

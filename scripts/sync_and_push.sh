@@ -12,8 +12,22 @@ for _ in $(seq 1 24); do
   sleep 5
 done
 
-# GitHub Actions también sube datos (intervals.icu): trae lo último antes de sincronizar.
-git pull --rebase --autostash -q || true
+# Un rebase a medias deja marcas de conflicto en los JSON y `mil sync` fallaría en cada ejecución
+# (pasó del 4 al 14 de diciembre de 2026): si quedó alguno de una ejecución anterior, se cancela.
+if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+  echo "Rebase a medias de una ejecución anterior: se cancela."
+  git rebase --abort || true
+fi
+
+# GitHub Actions también sube datos (intervals.icu) a los mismos ficheros generados: trae lo último
+# antes de sincronizar. Si choca, gana la versión local (-X theirs en un rebase) y `mil sync` la rehace.
+pull() {
+  if ! git pull --rebase --autostash -X theirs -q; then
+    git rebase --abort 2>/dev/null || true
+    return 1
+  fi
+}
+pull || echo "No se pudo traer lo último de GitHub; sigo con lo local."
 
 mil sync --dias "${MC_DIAS:-14}"
 
@@ -23,4 +37,5 @@ if git diff --cached --quiet; then
   exit 0
 fi
 git commit -m "datos: sincronización Garmin $(date +%F)"
-git pull --rebase -q && git push
+pull || { echo "No se pudo integrar con GitHub; se reintentará en la próxima ejecución."; exit 1; }
+git push

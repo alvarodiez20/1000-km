@@ -149,8 +149,36 @@ def cmd_test(a, root: Path, cfg: dict) -> None:
     print("Ejecuta `mil replan` para recalcular ritmos y zonas de las semanas que quedan.")
 
 
+def manual_activity(km: float, fecha: str, tiempo: str | None = None, hora: str | None = None,
+                    tipo: str = "running") -> dict:
+    """Carrera hecha sin el reloj. El id depende de fecha y distancia: repetir el comando no la duplica."""
+    dt.date.fromisoformat(fecha)  # valida el formato
+    if km <= 0:
+        raise ValueError("La distancia debe ser mayor que 0")
+    secs = parse_mmss(tiempo)
+    act = {"id": f"manual:{fecha}:{km:g}", "date": fecha, "type": tipo, "source": "manual",
+           "distance_km": float(km), "duration_s": secs, "pace_s_km": round(secs / km, 1) if secs else None,
+           "avg_hr": None, "hr_zone_s": None}
+    if hora:
+        act["start"] = f"{fecha}T{hora}:00"
+    return act
+
+
+def cmd_manual(a, root: Path, cfg: dict) -> None:
+    fecha = a.fecha or (dt.date.today() - dt.timedelta(days=1)).isoformat()
+    try:
+        act = manual_activity(a.km, fecha, a.tiempo, a.hora)
+    except ValueError as e:
+        sys.exit(str(e))
+    added, updated = store.merge_activities([act], root)
+    estado = "añadida" if added else ("actualizada" if updated else "ya estaba")
+    ritmo = f", {fmt_pace(act['pace_s_km'])} /km" if act["pace_s_km"] else ""
+    print(f"Carrera manual {estado}: {fecha}, {a.km:g} km{ritmo}.")
+    cmd_resumen(a, root, cfg)
+
+
 def cmd_replan(a, root: Path, cfg: dict) -> None:
-    old = read_json(store.paths(root)["plan"])
+    old =read_json(store.paths(root)["plan"])
     if not old:
         sys.exit("Primero genera el plan con `mil plan`.")
     plan = do_replan(cfg, old, store.load_activities(root), store.load_profile(root), dt.date.today())
@@ -219,6 +247,12 @@ def main(argv=None) -> None:
     p.add_argument("--fc", type=int)
     p.add_argument("--fecha")
     p.set_defaults(fn=cmd_test)
+    p = sub.add_parser("manual", help="añade una carrera hecha sin el reloj")
+    p.add_argument("--km", type=float, required=True)
+    p.add_argument("--fecha", help="AAAA-MM-DD (por defecto, ayer)")
+    p.add_argument("--tiempo", help="duración h:mm:ss o mm:ss (opcional; da el ritmo)")
+    p.add_argument("--hora", help="hh:mm de inicio (opcional; evita duplicados si luego la subes a Garmin)")
+    p.set_defaults(fn=cmd_manual)
     sub.add_parser("replan", help="redistribuye los km que faltan en las semanas que quedan").set_defaults(fn=cmd_replan)
     p = sub.add_parser("resumen", help="calcula data/summary.json y muestra el estado")
     p.add_argument("--privado", action="store_true")

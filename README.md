@@ -107,6 +107,7 @@ Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, P
 | `mil test --tipo 5k --tiempo 24:10` | Registra un test de 5 km y recalcula el VDOT |
 | `mil test --tipo 30min --fc 168` | Registra la FC media de los últimos 20 min del test de 30 min (tu LTHR) |
 | `mil replan` | Redistribuye los km que faltan en las semanas que quedan, con tu nivel real |
+| `mil manual --km 9.5 --fecha 2026-12-13` | Añade una carrera hecha sin el reloj (`--tiempo 47:30` opcional para el ritmo) |
 | `mil resumen` | Estado en una línea más avisos |
 | `mil build` | Construye el panel en `docs/` |
 | `mil demo` | Panel de ejemplo con datos sintéticos |
