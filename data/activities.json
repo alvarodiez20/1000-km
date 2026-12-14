@@ -293,8 +293,8 @@
     "calories": 436.0,
     "date": "2026-12-01",
     "distance_km": 7.684,
-    "duration_s": 1914.9,
-    "elev_gain_m": 18.0,
+    "duration_s": 1912.0,
+    "elev_gain_m": 27.236267,
     "hr_zone_s": [
       98.228,
       652.97,
@@ -303,12 +303,12 @@
       1041.585
     ],
     "id": "intervals:i216927609",
-    "max_hr": 192.0,
-    "pace_s_km": 249.2,
+    "max_hr": 191.0,
+    "pace_s_km": 248.8,
     "source": "intervals",
     "start": "2026-12-01T13:38:48",
     "training_effect": 3.799999952316284,
-    "type": "running",
+    "type": "run",
     "vo2max": 50.0
   },
   {
@@ -317,8 +317,8 @@
     "calories": 455.0,
     "date": "2026-12-08",
     "distance_km": 6.016,
-    "duration_s": 2260.2,
-    "elev_gain_m": 15.0,
+    "duration_s": 2240.0,
+    "elev_gain_m": 20.825378,
     "hr_zone_s": [
       119.851,
       599.0,
@@ -328,11 +328,11 @@
     ],
     "id": "intervals:i220113313",
     "max_hr": 180.0,
-    "pace_s_km": 375.7,
+    "pace_s_km": 372.3,
     "source": "intervals",
     "start": "2026-12-08T20:25:49",
     "training_effect": 3.0999999046325684,
-    "type": "running",
+    "type": "run",
     "vo2max": 49.0
   },
   {
@@ -353,22 +353,22 @@
     "calories": 484.0,
     "date": "2026-12-14",
     "distance_km": 6.294,
-    "duration_s": 2203.3,
-    "elev_gain_m": 22.0,
+    "duration_s": 2181.0,
+    "elev_gain_m": 23.431763,
     "hr_zone_s": [
-      27.155,
-      133.0,
-      591.971,
-      1438.042,
+      337.0,
+      206.0,
+      1509.0,
+      153.0,
       0.0
     ],
     "id": "garmin:25391806367",
     "max_hr": 176.0,
-    "pace_s_km": 350.1,
+    "pace_s_km": 346.5,
     "source": "garmin",
     "start": "2026-12-14T12:54:34",
     "training_effect": 3.5,
-    "type": "running",
+    "type": "run",
     "vo2max": 50.0
   }
 ]
