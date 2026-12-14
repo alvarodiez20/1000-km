@@ -308,7 +308,7 @@
     "source": "intervals",
     "start": "2026-12-01T13:38:48",
     "training_effect": 3.799999952316284,
-    "type": "run",
+    "type": "running",
     "vo2max": 50.0
   },
   {
@@ -332,7 +332,7 @@
     "source": "intervals",
     "start": "2026-12-08T20:25:49",
     "training_effect": 3.0999999046325684,
-    "type": "run",
+    "type": "running",
     "vo2max": 49.0
   },
   {
@@ -368,7 +368,7 @@
     "source": "garmin",
     "start": "2026-12-14T12:54:34",
     "training_effect": 3.5,
-    "type": "run",
+    "type": "running",
     "vo2max": 50.0
   }
 ]
