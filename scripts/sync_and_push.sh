@@ -6,6 +6,16 @@ cd "$(dirname "$0")/.."
 if [ -f .venv/bin/activate ]; then source .venv/bin/activate; fi
 echo "=== $(date '+%F %T') ==="
 
+# Si algo falla, avisa con una notificación de macOS: sin ella el fallo solo queda en el log
+# (así pasaron 10 días sin sincronizar en diciembre de 2026).
+notify_failure() {
+  local st=$?
+  if [ "$st" -ne 0 ] && command -v osascript >/dev/null; then
+    osascript -e "display notification \"Falló la sincronización con Garmin (código $st). Mira ~/Library/Logs/mil-km.log\" with title \"MIL\" sound name \"Basso\"" || true
+  fi
+}
+trap notify_failure EXIT
+
 # Al despertar el Mac, la red tarda unos segundos en volver: espera hasta 2 minutos.
 for _ in $(seq 1 24); do
   curl -s -o /dev/null --max-time 5 https://connect.garmin.com && break
