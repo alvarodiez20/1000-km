@@ -288,51 +288,62 @@
     "vo2max": 49.0
   },
   {
-    "anaerobic_te": null,
+    "anaerobic_te": 0.4000000059604645,
     "avg_hr": 161.0,
     "calories": 436.0,
     "date": "2026-12-01",
     "distance_km": 7.684,
-    "duration_s": 1912.0,
-    "elev_gain_m": 27.236267,
+    "duration_s": 1914.9,
+    "elev_gain_m": 18.0,
     "hr_zone_s": [
-      823.0,
-      40.0,
-      3.0,
-      8.0,
-      1042.0
+      98.228,
+      652.97,
+      111.997,
+      10.0,
+      1041.585
     ],
     "id": "intervals:i216927609",
-    "max_hr": 191.0,
-    "pace_s_km": 248.8,
+    "max_hr": 192.0,
+    "pace_s_km": 249.2,
     "source": "intervals",
     "start": "2026-12-01T13:38:48",
-    "training_effect": null,
-    "type": "run",
-    "vo2max": null
+    "training_effect": 3.799999952316284,
+    "type": "running",
+    "vo2max": 50.0
   },
   {
-    "anaerobic_te": null,
+    "anaerobic_te": 0.0,
     "avg_hr": 149.0,
     "calories": 455.0,
     "date": "2026-12-08",
     "distance_km": 6.016,
-    "duration_s": 2240.0,
-    "elev_gain_m": 20.825378,
+    "duration_s": 2260.2,
+    "elev_gain_m": 15.0,
     "hr_zone_s": [
-      787.0,
-      942.0,
-      444.0,
-      88.0,
+      119.851,
+      599.0,
+      1201.922,
+      339.301,
       0.0
     ],
     "id": "intervals:i220113313",
     "max_hr": 180.0,
-    "pace_s_km": 372.3,
+    "pace_s_km": 375.7,
     "source": "intervals",
     "start": "2026-12-08T20:25:49",
-    "training_effect": null,
-    "type": "run",
-    "vo2max": null
+    "training_effect": 3.0999999046325684,
+    "type": "running",
+    "vo2max": 49.0
+  },
+  {
+    "avg_hr": null,
+    "date": "2026-12-13",
+    "distance_km": 9.5,
+    "duration_s": null,
+    "hr_zone_s": null,
+    "id": "manual:2026-12-13:9.5",
+    "pace_s_km": null,
+    "source": "manual",
+    "type": "running"
   }
 ]
