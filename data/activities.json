@@ -339,11 +339,12 @@
     "avg_hr": null,
     "date": "2026-12-13",
     "distance_km": 9.5,
-    "duration_s": null,
+    "duration_s": 3277.5,
     "hr_zone_s": null,
     "id": "manual:2026-12-13:9.5",
-    "pace_s_km": null,
+    "pace_s_km": 345.0,
     "source": "manual",
+    "start": "2026-12-13T12:45:00",
     "type": "running"
   }
 ]
