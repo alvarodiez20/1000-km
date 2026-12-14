@@ -86,3 +86,11 @@ def test_intervals_profile_does_not_override_garmin(tmp_path, monkeypatch):
     cli.cmd_sync(argparse.Namespace(fuente="intervals", probe=False), tmp_path, {})
     p = store.load_profile(tmp_path)
     assert p["fc_max"] == 204 and p["fc_umbral"] == 179 and p["vo2max"] == 49
+
+
+def test_types_count_for_the_goal(cfg):
+    # Una carrera que llega por intervals.icu debe tener un tipo de tipos_actividad, o no suma km.
+    for t in ["Run", "TrailRun", "VirtualRun", "TreadmillRun"]:
+        assert I.normalize_activity({**ACT, "type": t})["type"] in cfg["tipos_actividad"], t
+    assert I.normalize_activity({**ACT, "type": "Run"})["type"] == "running"
+    assert I.normalize_activity({**ACT, "type": "Run", "trainer": True})["type"] == "treadmill_running"

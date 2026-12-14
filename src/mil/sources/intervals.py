@@ -91,6 +91,20 @@ def _is_run(a: dict) -> bool:
     return t in TIPOS_CARRERA or t.endswith("run")
 
 
+# intervals.icu llama a los tipos "Run", "TrailRun"...; el resto del proyecto (Garmin y
+# tipos_actividad de config.yaml) usa las claves de Garmin. Sin traducir, una carrera que llega
+# por intervals.icu queda como "run" y no cuenta para los 1000 km.
+_TIPO_GARMIN = {"run": "running", "trailrun": "trail_running", "virtualrun": "virtual_run",
+                "treadmillrun": "treadmill_running", "trackrun": "track_running", "indoorrun": "indoor_running"}
+
+
+def garmin_type(a: dict) -> str:
+    t = str(a.get("type") or "Run").lower().replace("_", "").replace(" ", "")
+    if t == "run" and a.get("trainer"):
+        return "treadmill_running"
+    return _TIPO_GARMIN.get(t, "running")
+
+
 def normalize_activity(a: dict) -> dict | None:
     """Actividad de intervals.icu al esquema propio. None si no es carrera o es demasiado corta."""
     if not _is_run(a):
@@ -106,7 +120,7 @@ def normalize_activity(a: dict) -> dict | None:
         "source": "intervals",
         "date": start[:10],
         "start": start.replace(" ", "T"),
-        "type": str(a.get("type") or "Run").lower(),
+        "type": garmin_type(a),
         "distance_km": round(km, 3),
         "duration_s": round(dur, 1),
         "pace_s_km": round(dur / km, 1) if km > 0 and dur else None,
