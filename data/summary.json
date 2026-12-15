@@ -17,7 +17,7 @@
     },
     {
       "actual": 55.8,
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "plan": 43.5,
       "today": true
     },
@@ -288,16 +288,16 @@
   ],
   "con_bienestar": false,
   "delta_km": 12.3,
-  "dias_restantes": 343,
+  "dias_restantes": 342,
   "estado": {
     "codigo": "adelantado",
     "texto": "Vas 12.3 km por delante del plan."
   },
   "faltan_km": 944.2,
   "fin": "2027-11-23",
-  "generado": "2026-12-15T21:05:55",
+  "generado": "2026-12-16T00:05:54",
   "hecho_km": 55.8,
-  "hoy": "2026-12-15",
+  "hoy": "2026-12-16",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.389,
@@ -316,7 +316,7 @@
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-15T21:05:55",
+    "last_sync": "2026-12-16T00:05:54",
     "vo2max": 51
   },
   "plan": {
@@ -372,16 +372,6 @@
   },
   "plan_hasta_hoy_km": 43.5,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-15",
-      "description": "3.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 4 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
-      "duration_min": 24,
-      "km": 3.5,
-      "title": "Rodaje fácil con rectas",
-      "type": "run",
-      "weekday": "martes",
-      "zone": "Z2"
-    },
     {
       "date": "2026-12-16",
       "description": "Descarga: mitad de series. Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
@@ -441,9 +431,19 @@
       "type": "rest",
       "weekday": "lunes",
       "zone": ""
+    },
+    {
+      "date": "2026-12-22",
+      "description": "4 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 6 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
+      "duration_min": 28,
+      "km": 4.0,
+      "title": "Rodaje fácil con rectas",
+      "type": "run",
+      "weekday": "martes",
+      "zone": "Z2"
     }
   ],
-  "proyeccion_km": 764.0,
+  "proyeccion_km": 762.0,
   "proyecto": "MIL",
   "semanas": [
     {
