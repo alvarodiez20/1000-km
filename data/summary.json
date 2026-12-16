@@ -17,8 +17,8 @@
     },
     {
       "actual": 55.8,
-      "date": "2026-12-16",
-      "plan": 43.5,
+      "date": "2026-12-17",
+      "plan": 47.0,
       "today": true
     },
     {
@@ -287,17 +287,17 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": 12.3,
-  "dias_restantes": 342,
+  "delta_km": 8.8,
+  "dias_restantes": 341,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 12.3 km por delante del plan."
+    "texto": "Vas 8.8 km por delante del plan."
   },
   "faltan_km": 944.2,
   "fin": "2027-11-23",
-  "generado": "2026-12-16T21:05:49",
+  "generado": "2026-12-17T00:05:46",
   "hecho_km": 55.8,
-  "hoy": "2026-12-16",
+  "hoy": "2026-12-17",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.389,
@@ -311,12 +311,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.5,
-  "necesario_semana_km": 19.3,
+  "necesario_semana_km": 19.4,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-16T21:05:49",
+    "last_sync": "2026-12-17T00:05:46",
     "vo2max": 51
   },
   "plan": {
@@ -370,18 +370,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 43.5,
+  "plan_hasta_hoy_km": 47.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-16",
-      "description": "Descarga: mitad de series. Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "miércoles",
-      "zone": ""
-    },
     {
       "date": "2026-12-17",
       "description": "3.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
@@ -441,9 +431,19 @@
       "type": "run",
       "weekday": "martes",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-23",
+      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
+      "duration_min": 25,
+      "km": 0.0,
+      "title": "Fuerza A: base",
+      "type": "strength",
+      "weekday": "miércoles",
+      "zone": ""
     }
   ],
-  "proyeccion_km": 762.0,
+  "proyeccion_km": 760.0,
   "proyecto": "MIL",
   "semanas": [
     {
