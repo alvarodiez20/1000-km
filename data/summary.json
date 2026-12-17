@@ -17,7 +17,7 @@
     },
     {
       "actual": 55.8,
-      "date": "2026-12-17",
+      "date": "2026-12-18",
       "plan": 47.0,
       "today": true
     },
@@ -288,16 +288,16 @@
   ],
   "con_bienestar": false,
   "delta_km": 8.8,
-  "dias_restantes": 341,
+  "dias_restantes": 340,
   "estado": {
     "codigo": "adelantado",
     "texto": "Vas 8.8 km por delante del plan."
   },
   "faltan_km": 944.2,
   "fin": "2027-11-23",
-  "generado": "2026-12-17T21:05:48",
+  "generado": "2026-12-18T00:27:55",
   "hecho_km": 55.8,
-  "hoy": "2026-12-17",
+  "hoy": "2026-12-18",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.389,
@@ -316,7 +316,7 @@
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-17T21:05:48",
+    "last_sync": "2026-12-18T00:27:55",
     "vo2max": 51
   },
   "plan": {
@@ -372,16 +372,6 @@
   },
   "plan_hasta_hoy_km": 47.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-17",
-      "description": "3.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
-      "duration_min": 24,
-      "km": 3.5,
-      "title": "Rodaje fácil",
-      "type": "run",
-      "weekday": "jueves",
-      "zone": "Z2"
-    },
     {
       "date": "2026-12-18",
       "description": "Descarga: mitad de series. Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
@@ -441,9 +431,19 @@
       "type": "strength",
       "weekday": "miércoles",
       "zone": ""
+    },
+    {
+      "date": "2026-12-24",
+      "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
+      "duration_min": 31,
+      "km": 4.5,
+      "title": "Rodaje fácil",
+      "type": "run",
+      "weekday": "jueves",
+      "zone": "Z2"
     }
   ],
-  "proyeccion_km": 760.0,
+  "proyeccion_km": 758.0,
   "proyecto": "MIL",
   "semanas": [
     {
