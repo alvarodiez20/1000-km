@@ -22,8 +22,8 @@
     },
     {
       "actual": 55.8,
-      "date": "2026-12-21",
-      "plan": 51.5,
+      "date": "2026-12-22",
+      "plan": 55.5,
       "today": true
     },
     {
@@ -287,17 +287,17 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": 4.3,
-  "dias_restantes": 337,
+  "delta_km": 0.3,
+  "dias_restantes": 336,
   "estado": {
-    "codigo": "adelantado",
-    "texto": "Vas 4.3 km por delante del plan."
+    "codigo": "en_plan",
+    "texto": "Vas al día con el plan."
   },
   "faltan_km": 944.2,
   "fin": "2027-11-23",
-  "generado": "2026-12-21T22:07:55",
+  "generado": "2026-12-22T00:05:48",
   "hecho_km": 55.8,
-  "hoy": "2026-12-21",
+  "hoy": "2026-12-22",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.379,
@@ -311,12 +311,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.6,
+  "necesario_semana_km": 19.7,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-21T22:07:55",
+    "last_sync": "2026-12-22T00:05:48",
     "vo2max": 51
   },
   "plan": {
@@ -370,18 +370,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 51.5,
+  "plan_hasta_hoy_km": 55.5,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-21",
-      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
-      "duration_min": 0,
-      "km": 0.0,
-      "title": "Descanso",
-      "type": "rest",
-      "weekday": "lunes",
-      "zone": ""
-    },
     {
       "date": "2026-12-22",
       "description": "4 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 6 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
@@ -441,9 +431,19 @@
       "type": "run",
       "weekday": "domingo",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-28",
+      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
+      "duration_min": 0,
+      "km": 0.0,
+      "title": "Descanso",
+      "type": "rest",
+      "weekday": "lunes",
+      "zone": ""
     }
   ],
-  "proyeccion_km": 728.0,
+  "proyeccion_km": 726.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -998,13 +998,13 @@
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
-      "pace_s_km": 369.8
+      "pace_s_km": 370.8
     },
     {
       "avg_hr": 161.0,
       "date": "2026-12-14",
       "km": 6.29,
-      "pace_s_km": 346.5
+      "pace_s_km": 350.1
     },
     {
       "avg_hr": null,
@@ -1016,7 +1016,7 @@
       "avg_hr": 149.0,
       "date": "2026-12-08",
       "km": 6.02,
-      "pace_s_km": 372.3
+      "pace_s_km": 375.7
     },
     {
       "avg_hr": 161.0,
