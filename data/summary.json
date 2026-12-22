@@ -22,7 +22,7 @@
     },
     {
       "actual": 61.2,
-      "date": "2026-12-22",
+      "date": "2026-12-23",
       "plan": 55.5,
       "today": true
     },
@@ -310,7 +310,7 @@
     "2026-12-08": {
       "carreras": 1,
       "km": 6.02,
-      "segundos": 2240
+      "segundos": 2260
     },
     "2026-12-13": {
       "carreras": 1,
@@ -320,12 +320,12 @@
     "2026-12-14": {
       "carreras": 1,
       "km": 6.29,
-      "segundos": 2181
+      "segundos": 2203
     },
     "2026-12-15": {
       "carreras": 1,
       "km": 6.14,
-      "segundos": 2270
+      "segundos": 2276
     },
     "2026-12-16": {
       "paron": true
@@ -348,21 +348,21 @@
     "2026-12-22": {
       "carreras": 1,
       "km": 5.43,
-      "segundos": 1904
+      "segundos": 1907
     }
   },
   "con_bienestar": false,
   "delta_km": 5.7,
-  "dias_restantes": 336,
+  "dias_restantes": 335,
   "estado": {
     "codigo": "adelantado",
     "texto": "Vas 5.7 km por delante del plan."
   },
   "faltan_km": 938.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-22T20:24:57",
+  "generado": "2026-12-23T00:00:38",
   "hecho_km": 61.2,
-  "hoy": "2026-12-22",
+  "hoy": "2026-12-23",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.379,
@@ -381,7 +381,7 @@
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-22T20:24:57",
+    "last_sync": "2026-12-23T00:00:38",
     "vo2max": 50
   },
   "plan": {
@@ -437,16 +437,6 @@
   },
   "plan_hasta_hoy_km": 55.5,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-22",
-      "description": "4 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 6 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
-      "duration_min": 28,
-      "km": 4.0,
-      "title": "Rodaje fácil con rectas",
-      "type": "run",
-      "weekday": "martes",
-      "zone": "Z2"
-    },
     {
       "date": "2026-12-23",
       "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
@@ -506,9 +496,19 @@
       "type": "rest",
       "weekday": "lunes",
       "zone": ""
+    },
+    {
+      "date": "2026-12-29",
+      "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 6 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
+      "duration_min": 31,
+      "km": 4.5,
+      "title": "Rodaje fácil con rectas",
+      "type": "run",
+      "weekday": "martes",
+      "zone": "Z2"
     }
   ],
-  "proyeccion_km": 731.0,
+  "proyeccion_km": 729.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -1067,19 +1067,19 @@
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
-      "pace_s_km": 350.7
+      "pace_s_km": 351.4
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
-      "pace_s_km": 369.8
+      "pace_s_km": 370.8
     },
     {
       "avg_hr": 161.0,
       "date": "2026-12-14",
       "km": 6.29,
-      "pace_s_km": 346.5
+      "pace_s_km": 350.1
     },
     {
       "avg_hr": null,
@@ -1091,7 +1091,7 @@
       "avg_hr": 149.0,
       "date": "2026-12-08",
       "km": 6.02,
-      "pace_s_km": 372.3
+      "pace_s_km": 375.7
     },
     {
       "avg_hr": 161.0,
