@@ -177,6 +177,15 @@ def cmd_manual(a, root: Path, cfg: dict) -> None:
     cmd_resumen(a, root, cfg)
 
 
+def cmd_escalada(a, root: Path, cfg: dict) -> None:
+    days = a.fechas or [dt.date.today().isoformat()]
+    try:
+        n = store.set_climbing(days, root, remove=a.quitar)
+    except ValueError as e:
+        sys.exit(f"Fecha no válida (usa AAAA-MM-DD): {e}")
+    print(f"Escalada: {n} días {'quitados' if a.quitar else 'apuntados'} en data/diario.yaml.")
+
+
 def cmd_replan(a, root: Path, cfg: dict) -> None:
     old =read_json(store.paths(root)["plan"])
     if not old:
@@ -194,7 +203,7 @@ def build_summary(root: Path, cfg: dict, private: bool, today: dt.date | None = 
         sys.exit("Primero genera el plan con `mil plan`.")
     include = private or bool(cfg.get("publicar_bienestar"))
     s = analysis.summarize(cfg, plan, store.load_activities(root), store.load_wellness(root), store.load_profile(root),
-                           today or dt.date.today(), include_wellness=include)
+                           today or dt.date.today(), include_wellness=include, diary=store.load_diary(root))
     write_json(store.paths(root)["summary"], s)
     return s
 
@@ -253,6 +262,10 @@ def main(argv=None) -> None:
     p.add_argument("--tiempo", help="duración h:mm:ss o mm:ss (opcional; da el ritmo)")
     p.add_argument("--hora", help="hh:mm de inicio (opcional; evita duplicados si luego la subes a Garmin)")
     p.set_defaults(fn=cmd_manual)
+    p = sub.add_parser("escalada", help="apunta días de escalada en el calendario")
+    p.add_argument("fechas", nargs="*", help="AAAA-MM-DD, una o varias (por defecto, hoy)")
+    p.add_argument("--quitar", action="store_true", help="borra esos días")
+    p.set_defaults(fn=cmd_escalada)
     sub.add_parser("replan", help="redistribuye los km que faltan en las semanas que quedan").set_defaults(fn=cmd_replan)
     p = sub.add_parser("resumen", help="calcula data/summary.json y muestra el estado")
     p.add_argument("--privado", action="store_true")

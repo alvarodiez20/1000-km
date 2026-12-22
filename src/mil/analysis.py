@@ -98,8 +98,27 @@ def wellness_flags(wellness: dict[str, dict], today: dt.date) -> list[dict]:
     return flags
 
 
+def calendar_days(acts: list[dict], diary: dict, since: dt.date, today: dt.date) -> dict[str, dict]:
+    """Lo hecho cada día desde `since` hasta hoy: carreras, escalada y parón. Solo los días con algo."""
+    out: dict[str, dict] = defaultdict(dict)
+    for a in runs_in_range(acts, since, today):
+        d = out[a["date"]]
+        d["km"] = round(d.get("km", 0.0) + a["distance_km"], 2)
+        d["carreras"] = d.get("carreras", 0) + 1
+        d["segundos"] = round(d.get("segundos", 0) + (a.get("duration_s") or 0))
+    for iso in diary.get("escalada") or []:
+        if since <= to_date(iso) <= today:
+            out[iso]["escalada"] = True
+    for p in diary.get("paron") or []:
+        day, last = max(to_date(p["desde"]), since), min(to_date(p["hasta"]), today)
+        while day <= last:
+            out[day.isoformat()]["paron"] = True
+            day += dt.timedelta(days=1)
+    return dict(sorted(out.items()))
+
+
 def summarize(cfg: dict, plan: dict, acts: list[dict], wellness: dict, profile: dict, today: dt.date,
-              include_wellness: bool = False) -> dict[str, Any]:
+              include_wellness: bool = False, diary: dict | None = None) -> dict[str, Any]:
     start, end = to_date(cfg["inicio"]), to_date(cfg["fin"])
     goal = float(cfg["objetivo_km"])
     types = set(cfg.get("tipos_actividad") or [])
@@ -195,6 +214,7 @@ def summarize(cfg: dict, plan: dict, acts: list[dict], wellness: dict, profile: 
         "intensidad_4_semanas": {k: round(v, 3) for k, v in sh4.items()} if sh4 else None,
         "proximos_7_dias": [{k: r[k] for k in ("date", "weekday", "type", "title", "km", "duration_min", "zone", "description")} for r in upcoming],
         "ultimas_carreras": last_runs,
+        "calendario": calendar_days(acts, diary or {}, start.replace(day=1), today),
         "alertas": alerts + flags,
         "margen": ({"desde": (plan_end + dt.timedelta(days=1)).isoformat(), "hasta": end.isoformat(), "fin_plan": plan_end.isoformat(),
                     "semanas": (end - plan_end).days // 7} if plan_end < end else None),

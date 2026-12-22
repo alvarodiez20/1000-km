@@ -4,9 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from .util import read_json, write_json
+import yaml
+
+from .util import read_json, to_date, write_json
 
 ROOT = Path(".")
+
+CABECERA_DIARIO = """# Lo que no registra el reloj. Se puede editar a mano (también desde la web de GitHub).
+# El panel y este fichero son públicos: no apuntes aquí motivos médicos ni datos personales.
+#   escalada: un día por línea, "- AAAA-MM-DD"
+#   paron: periodos sin deporte, con "desde" y "hasta" (ambos incluidos)
+"""
 
 
 def paths(root: Path | None = None) -> dict[str, Path]:
@@ -16,6 +24,7 @@ def paths(root: Path | None = None) -> dict[str, Path]:
         "wellness": r / "data" / "wellness.json",
         "profile": r / "data" / "profile.json",
         "plan": r / "plan" / "plan.json",
+        "diary": r / "data" / "diario.yaml",
         "summary": r / "data" / "summary.json",
     }
 
@@ -78,3 +87,27 @@ def update_profile(fields: dict, root=None) -> dict:
             prof[k] = v
     write_json(paths(root)["profile"], prof)
     return prof
+
+
+def load_diary(root=None) -> dict:
+    """Días de escalada y parones, con las fechas como texto AAAA-MM-DD. Falla si hay una fecha mal escrita."""
+    p = paths(root)["diary"]
+    raw = (yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else None) or {}
+    iso = lambda d: to_date(d).isoformat()
+    return {
+        "escalada": sorted({iso(d) for d in raw.get("escalada") or []}),
+        "paron": [{"desde": iso(x["desde"]), "hasta": iso(x["hasta"])} for x in raw.get("paron") or []],
+    }
+
+
+def set_climbing(days: list[str], root=None, remove: bool = False) -> int:
+    """Apunta (o quita) días de escalada. Devuelve cuántos han cambiado."""
+    diary = load_diary(root)
+    cur = set(diary["escalada"])
+    new = {to_date(d).isoformat() for d in days}
+    out = cur - new if remove else cur | new
+    diary["escalada"] = sorted(out)
+    p = paths(root)["diary"]
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(CABECERA_DIARIO + yaml.safe_dump(diary, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    return len(cur ^ out)

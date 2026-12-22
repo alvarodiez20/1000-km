@@ -42,6 +42,7 @@ pull || echo "No se pudo traer lo último de GitHub; sigo con lo local."
 mil sync --dias "${MC_DIAS:-14}"
 
 git add data/activities.json data/profile.json data/summary.json plan 2>/dev/null || true
+git add -u data/diario.yaml 2>/dev/null || true
 if git diff --cached --quiet; then
   echo "Sin cambios."
   exit 0

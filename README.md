@@ -96,6 +96,12 @@ Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, P
 - Sueño, VFC y FC en reposo están en `data/wellness.json`, que está en `.gitignore`, y el panel público no los muestra (`publicar_bienestar: false`). `mil build --privado` los incluye para verlos solo en local.
 - Aun así, ritmos y FC media son datos personales: valora un repositorio privado.
 
+## Calendario: escalada y parones
+
+El panel tiene un calendario mensual con las carreras (salen solas), los días de escalada y los parones. La escalada y los parones se apuntan en `data/diario.yaml`: edítalo desde la web de GitHub (al guardar en `main`, el panel se vuelve a publicar) o usa `mil escalada` y haz commit del fichero. La escalada no suma kilómetros ni cambia el plan.
+
+El fichero y el panel son públicos: apunta las fechas, no los motivos.
+
 ## Comandos
 
 | Comando | Qué hace |
@@ -106,6 +112,7 @@ Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, P
 | `mil sync --dias N` | Descarga carreras y métricas de Garmin (`--fuente intervals` para intervals.icu) |
 | `mil test --tipo 5k --tiempo 24:10` | Registra un test de 5 km y recalcula el VDOT |
 | `mil test --tipo 30min --fc 168` | Registra la FC media de los últimos 20 min del test de 30 min (tu LTHR) |
+| `mil escalada [AAAA-MM-DD ...]` | Apunta días de escalada (por defecto, hoy); `--quitar` los borra |
 | `mil replan` | Redistribuye los km que faltan en las semanas que quedan, con tu nivel real |
 | `mil manual --km 9.5 --fecha 2026-12-13` | Añade una carrera hecha sin el reloj (`--tiempo 47:30` opcional para el ritmo) |
 | `mil resumen` | Estado en una línea más avisos |

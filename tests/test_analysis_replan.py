@@ -118,3 +118,18 @@ def test_manual_activity(tmp_path):
         manual_activity(0, "2026-12-13")
     with pytest.raises(ValueError):
         manual_activity(5, "13/12/2026")
+
+
+def test_diary_and_calendar(tmp_path):
+    assert store.load_diary(tmp_path) == {"escalada": [], "paron": []}
+    assert store.set_climbing(["2026-12-02", "2026-11-25", "2026-12-02"], tmp_path) == 2
+    assert store.set_climbing(["2026-11-25"], tmp_path, remove=True) == 1
+    p = store.paths(tmp_path)["diary"]
+    p.write_text(p.read_text(encoding="utf-8").replace("paron: []", "paron:\n- desde: 2026-12-16\n  hasta: 2026-12-21"), encoding="utf-8")
+    diary = store.load_diary(tmp_path)
+    cal = analysis.calendar_days([act(1, dt.date(2026, 12, 2), 5.0), act(2, dt.date(2026, 12, 2), 1.5)], diary,
+                                 dt.date(2026, 11, 1), dt.date(2026, 12, 17))
+    assert cal["2026-12-02"]["km"] == 6.5 and cal["2026-12-02"]["escalada"]
+    assert [d for d, v in cal.items() if v.get("paron")] == ["2026-12-16", "2026-12-17"]
+    with pytest.raises(ValueError):
+        store.set_climbing(["ayer"], tmp_path)

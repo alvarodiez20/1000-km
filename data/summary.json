@@ -286,6 +286,71 @@
       "texto": "Pasas el 62% del tiempo por encima de Z2 en las últimas 4 semanas. Objetivo 80/20: más fácil en los rodajes."
     }
   ],
+  "calendario": {
+    "2026-11-23": {
+      "carreras": 1,
+      "km": 6.02,
+      "segundos": 2403
+    },
+    "2026-11-24": {
+      "carreras": 1,
+      "km": 6.08,
+      "segundos": 2391
+    },
+    "2026-11-29": {
+      "carreras": 1,
+      "km": 8.08,
+      "segundos": 3136
+    },
+    "2026-12-01": {
+      "carreras": 1,
+      "km": 7.68,
+      "segundos": 1915
+    },
+    "2026-12-08": {
+      "carreras": 1,
+      "km": 6.02,
+      "segundos": 2260
+    },
+    "2026-12-13": {
+      "carreras": 1,
+      "km": 9.5,
+      "segundos": 3278
+    },
+    "2026-12-14": {
+      "carreras": 1,
+      "km": 6.29,
+      "segundos": 2203
+    },
+    "2026-12-15": {
+      "carreras": 1,
+      "km": 6.14,
+      "segundos": 2276
+    },
+    "2026-12-16": {
+      "paron": true
+    },
+    "2026-12-17": {
+      "paron": true
+    },
+    "2026-12-18": {
+      "paron": true
+    },
+    "2026-12-19": {
+      "paron": true
+    },
+    "2026-12-20": {
+      "paron": true
+    },
+    "2026-12-21": {
+      "escalada": true
+    },
+    "2026-12-22": {
+      "carreras": 1,
+      "km": 5.43,
+      "segundos": 1907
+    }
+  },
   "con_bienestar": false,
   "delta_km": 5.7,
   "dias_restantes": 336,
@@ -295,7 +360,7 @@
   },
   "faltan_km": 938.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-22T18:10:12",
+  "generado": "2026-12-22T19:31:12",
   "hecho_km": 61.2,
   "hoy": "2026-12-22",
   "inicio": "2026-11-23",
