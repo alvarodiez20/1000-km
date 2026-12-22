@@ -394,5 +394,29 @@
     "training_effect": 3.4000000953674316,
     "type": "running",
     "vo2max": 51.0
+  },
+  {
+    "anaerobic_te": 0.699999988079071,
+    "avg_hr": 167.0,
+    "calories": 438.0,
+    "date": "2026-12-22",
+    "distance_km": 5.429,
+    "duration_s": 1907.4,
+    "elev_gain_m": 16.0,
+    "hr_zone_s": [
+      13.999,
+      145.999,
+      286.989,
+      1301.933,
+      139.15
+    ],
+    "id": "garmin:25475287935",
+    "max_hr": 187.0,
+    "pace_s_km": 351.4,
+    "source": "garmin",
+    "start": "2026-12-22T17:32:57",
+    "training_effect": 3.5999999046325684,
+    "type": "running",
+    "vo2max": 50.0
   }
 ]

@@ -21,7 +21,7 @@
       "plan": 51.5
     },
     {
-      "actual": 55.8,
+      "actual": 61.2,
       "date": "2026-12-22",
       "plan": 55.5,
       "today": true
@@ -287,16 +287,16 @@
     }
   ],
   "con_bienestar": false,
-  "delta_km": 0.3,
+  "delta_km": 5.7,
   "dias_restantes": 336,
   "estado": {
-    "codigo": "en_plan",
-    "texto": "Vas al día con el plan."
+    "codigo": "adelantado",
+    "texto": "Vas 5.7 km por delante del plan."
   },
-  "faltan_km": 944.2,
+  "faltan_km": 938.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-22T15:05:48",
-  "hecho_km": 55.8,
+  "generado": "2026-12-22T18:10:12",
+  "hecho_km": 61.2,
   "hoy": "2026-12-22",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
@@ -311,13 +311,13 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.7,
+  "necesario_semana_km": 19.6,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-22T15:05:48",
-    "vo2max": 51
+    "last_sync": "2026-12-22T18:10:12",
+    "vo2max": 50
   },
   "plan": {
     "aviso": null,
@@ -443,7 +443,7 @@
       "zone": ""
     }
   ],
-  "proyeccion_km": 726.0,
+  "proyeccion_km": 731.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -504,12 +504,16 @@
     },
     {
       "kind": "carga",
-      "km": 0.0,
+      "km": 5.4,
       "monday": "2026-12-21",
       "phase": "A",
       "plan_km": 14.0,
-      "runs": 0,
-      "shares": null,
+      "runs": 1,
+      "shares": {
+        "easy": 0.085,
+        "hard": 0.763,
+        "moderate": 0.152
+      },
       "week": 5
     },
     {
@@ -995,6 +999,12 @@
   ],
   "ultimas_carreras": [
     {
+      "avg_hr": 167.0,
+      "date": "2026-12-22",
+      "km": 5.43,
+      "pace_s_km": 351.4
+    },
+    {
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
@@ -1035,12 +1045,6 @@
       "date": "2026-11-24",
       "km": 6.08,
       "pace_s_km": 393.6
-    },
-    {
-      "avg_hr": 138.0,
-      "date": "2026-11-23",
-      "km": 6.02,
-      "pace_s_km": 399.2
     }
   ]
 }
