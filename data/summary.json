@@ -21,7 +21,7 @@
       "plan": 51.5
     },
     {
-      "actual": 61.2,
+      "actual": 67.3,
       "date": "2026-12-23",
       "plan": 55.5,
       "today": true
@@ -349,19 +349,24 @@
       "carreras": 1,
       "km": 5.43,
       "segundos": 1907
+    },
+    "2026-12-23": {
+      "carreras": 1,
+      "km": 6.06,
+      "segundos": 2376
     }
   },
   "con_bienestar": false,
-  "delta_km": 5.7,
+  "delta_km": 11.8,
   "dias_restantes": 335,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 5.7 km por delante del plan."
+    "texto": "Vas 11.8 km por delante del plan."
   },
-  "faltan_km": 938.8,
+  "faltan_km": 932.7,
   "fin": "2027-11-23",
-  "generado": "2026-12-23T15:06:32",
-  "hecho_km": 61.2,
+  "generado": "2026-12-23T18:05:43",
+  "hecho_km": 67.3,
   "hoy": "2026-12-23",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
@@ -376,12 +381,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.6,
+  "necesario_semana_km": 19.5,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-23T15:06:32",
+    "last_sync": "2026-12-23T18:05:43",
     "vo2max": 50
   },
   "plan": {
@@ -508,7 +513,7 @@
       "zone": "Z2"
     }
   ],
-  "proyeccion_km": 729.0,
+  "proyeccion_km": 735.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -569,15 +574,15 @@
     },
     {
       "kind": "carga",
-      "km": 5.4,
+      "km": 11.5,
       "monday": "2026-12-21",
       "phase": "A",
       "plan_km": 14.0,
-      "runs": 1,
+      "runs": 2,
       "shares": {
-        "easy": 0.213,
-        "hard": 0.605,
-        "moderate": 0.182
+        "easy": 0.138,
+        "hard": 0.389,
+        "moderate": 0.473
       },
       "week": 5
     },
@@ -1064,6 +1069,12 @@
   ],
   "ultimas_carreras": [
     {
+      "avg_hr": 158.0,
+      "date": "2026-12-23",
+      "km": 6.06,
+      "pace_s_km": 391.9
+    },
+    {
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
@@ -1104,12 +1115,6 @@
       "date": "2026-11-29",
       "km": 8.08,
       "pace_s_km": 387.9
-    },
-    {
-      "avg_hr": 128.0,
-      "date": "2026-11-24",
-      "km": 6.08,
-      "pace_s_km": 393.6
     }
   ]
 }
