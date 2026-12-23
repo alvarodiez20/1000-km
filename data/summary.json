@@ -320,12 +320,12 @@
     "2026-12-14": {
       "carreras": 1,
       "km": 6.29,
-      "segundos": 2181
+      "segundos": 2203
     },
     "2026-12-15": {
       "carreras": 1,
       "km": 6.14,
-      "segundos": 2270
+      "segundos": 2276
     },
     "2026-12-16": {
       "paron": true
@@ -348,7 +348,7 @@
     "2026-12-22": {
       "carreras": 1,
       "km": 5.43,
-      "segundos": 1904
+      "segundos": 1907
     }
   },
   "con_bienestar": false,
@@ -360,7 +360,7 @@
   },
   "faltan_km": 938.8,
   "fin": "2027-11-23",
-  "generado": "2026-12-23T02:27:26",
+  "generado": "2026-12-23T05:58:40",
   "hecho_km": 61.2,
   "hoy": "2026-12-23",
   "inicio": "2026-11-23",
@@ -381,7 +381,7 @@
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-23T02:27:26",
+    "last_sync": "2026-12-23T05:58:40",
     "vo2max": 50
   },
   "plan": {
@@ -1067,19 +1067,19 @@
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
-      "pace_s_km": 350.7
+      "pace_s_km": 351.4
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
-      "pace_s_km": 369.8
+      "pace_s_km": 370.8
     },
     {
       "avg_hr": 161.0,
       "date": "2026-12-14",
       "km": 6.29,
-      "pace_s_km": 346.5
+      "pace_s_km": 350.1
     },
     {
       "avg_hr": null,
