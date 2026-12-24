@@ -22,8 +22,8 @@
     },
     {
       "actual": 67.3,
-      "date": "2026-12-23",
-      "plan": 55.5,
+      "date": "2026-12-24",
+      "plan": 60.0,
       "today": true
     },
     {
@@ -320,12 +320,12 @@
     "2026-12-14": {
       "carreras": 1,
       "km": 6.29,
-      "segundos": 2203
+      "segundos": 2181
     },
     "2026-12-15": {
       "carreras": 1,
       "km": 6.14,
-      "segundos": 2276
+      "segundos": 2270
     },
     "2026-12-16": {
       "paron": true
@@ -348,26 +348,26 @@
     "2026-12-22": {
       "carreras": 1,
       "km": 5.43,
-      "segundos": 1907
+      "segundos": 1904
     },
     "2026-12-23": {
       "carreras": 1,
       "km": 6.06,
-      "segundos": 2376
+      "segundos": 2375
     }
   },
   "con_bienestar": false,
-  "delta_km": 11.8,
-  "dias_restantes": 335,
+  "delta_km": 7.3,
+  "dias_restantes": 334,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 11.8 km por delante del plan."
+    "texto": "Vas 7.3 km por delante del plan."
   },
   "faltan_km": 932.7,
   "fin": "2027-11-23",
-  "generado": "2026-12-23T22:18:57",
+  "generado": "2026-12-24T02:32:03",
   "hecho_km": 67.3,
-  "hoy": "2026-12-23",
+  "hoy": "2026-12-24",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.379,
@@ -386,7 +386,7 @@
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-23T22:18:57",
+    "last_sync": "2026-12-24T02:32:03",
     "vo2max": 50
   },
   "plan": {
@@ -440,18 +440,8 @@
       "techo_facil": 146
     }
   },
-  "plan_hasta_hoy_km": 55.5,
+  "plan_hasta_hoy_km": 60.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-23",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "miércoles",
-      "zone": ""
-    },
     {
       "date": "2026-12-24",
       "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
@@ -511,9 +501,19 @@
       "type": "run",
       "weekday": "martes",
       "zone": "Z2"
+    },
+    {
+      "date": "2026-12-30",
+      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
+      "duration_min": 25,
+      "km": 0.0,
+      "title": "Fuerza A: base",
+      "type": "strength",
+      "weekday": "miércoles",
+      "zone": ""
     }
   ],
-  "proyeccion_km": 735.0,
+  "proyeccion_km": 733.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -1072,25 +1072,25 @@
       "avg_hr": 158.0,
       "date": "2026-12-23",
       "km": 6.06,
-      "pace_s_km": 391.9
+      "pace_s_km": 391.7
     },
     {
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
-      "pace_s_km": 351.4
+      "pace_s_km": 350.7
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
-      "pace_s_km": 370.8
+      "pace_s_km": 369.8
     },
     {
       "avg_hr": 161.0,
       "date": "2026-12-14",
       "km": 6.29,
-      "pace_s_km": 350.1
+      "pace_s_km": 346.5
     },
     {
       "avg_hr": null,
