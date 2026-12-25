@@ -284,7 +284,9 @@
   details.point > summary::-webkit-details-marker { display: none; }
   details.point > summary i { flex: none; }
   details.point p { margin: 0; padding: 0 12px 10px 30px; font-size: 13px; color: var(--ink2); }
-  @media (max-width: 480px) { .facts b { font-size: 20px; } .weekbig b { font-size: 46px; } }
+  .routenote { font-size: 12px; color: var(--ink2); margin-top: 4px; }
+  .route { height: 300px; margin-top: 12px; border-radius: 12px; background: var(--surface); isolation: isolate; }
+  @media (max-width: 480px) { .facts b { font-size: 20px; } .weekbig b { font-size: 46px; } .route { height: 240px; } }
 </style>
 </head>
 <body>
@@ -995,6 +997,34 @@ function lineChart(host, dist, values, color, format, invert, title) {
   return true;
 }
 
+// El recorrido llega ya recortado (sin los alrededores de salidas y llegadas), en tramos sueltos.
+// Leaflet y el mapa base solo se piden al abrir una carrera que lo tenga.
+let leaflet = null, routeMap = null;
+function loadLeaflet() {
+  if (leaflet) return leaflet;
+  const base = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.";
+  document.head.append(h("link", { rel: "stylesheet", href: base + "css", integrity: "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=", crossorigin: "" }));
+  leaflet = new Promise((ok, ko) => {
+    const js = h("script", { src: base + "js", integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=", crossorigin: "" });
+    js.onload = () => ok(window.L);
+    js.onerror = () => { leaflet = null; js.remove(); ko(new Error("sin Leaflet")); };
+    document.head.append(js);
+  });
+  return leaflet;
+}
+function dropMap() { if (routeMap) { routeMap.remove(); routeMap = null; } }
+async function drawRoute(host, points) {
+  let L;
+  try { L = await loadLeaflet(); } catch { host.textContent = "No se pudo cargar el mapa (¿sin conexión?)."; return; }
+  if (!host.isConnected) return; // se ha cerrado o cambiado de carrera mientras cargaba
+  dropMap();
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  routeMap = L.map(host, { scrollWheelZoom: false });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(routeMap);
+  const line = L.polyline(points, { color: css("--brand"), weight: 4 }).addTo(routeMap);
+  routeMap.fitBounds(line.getBounds(), { padding: [20, 20] });
+}
+
 let openKey = null;
 async function showRun(key) {
   const runs = S.carreras || [], i = runs.findIndex(r => r.clave === key);
@@ -1010,14 +1040,20 @@ async function showRun(key) {
   let d = null;
   if (run.detalle) d = await fetch("detalle/" + encodeURIComponent(key) + ".json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
   if (openKey !== key) return; // se ha pasado a otra carrera mientras cargaba
-  body.replaceChildren(); dlg.scrollTop = 0;
+  dropMap(); body.replaceChildren(); dlg.scrollTop = 0;
 
   const sum = d ? d.resumen : {};
   const kpis = h("div", { class: "kpis" });
   for (const [l, v] of [["Distancia", fmt(run.km, 2) + " km"], ["Tiempo", hms(run.duracion_s) || "-"], ["Ritmo medio", pace(run.pace_s_km) + " /km"], ["FC media", run.avg_hr ? fmt(run.avg_hr) + " lpm" : "-"]]) {
     const e = h("div", { class: "pace" }); e.append(h("div", { class: "l" }, l), h("div", { class: "v num" }, v)); kpis.append(e);
   }
-  body.append(kpis, h("h3", null, "Coach"), points(run.coach.puntos));
+  body.append(kpis);
+  if (d && d.ruta && d.ruta.length) {
+    const host = h("div", { class: "route", role: "img", "aria-label": "Mapa del recorrido" });
+    body.append(host, h("div", { class: "routenote" }, "Sin los alrededores de la salida y la llegada"));
+    drawRoute(host, d.ruta);
+  }
+  body.append(h("h3", null, "Coach"), points(run.coach.puntos));
   if (!d) {
     body.append(h("div", { class: "empty" }, run.source === "manual" ? "Apuntada a mano: no hay datos del reloj." : "El detalle llegará en la próxima sincronización."));
     return;
@@ -1070,7 +1106,7 @@ function syncHash() {
 }
 window.addEventListener("popstate", syncHash);
 $("detail").addEventListener("close", () => {
-  openKey = null; tipHide();
+  openKey = null; tipHide(); dropMap();
   if (!location.hash.startsWith("#carrera=")) return;
   if (history.state && history.state.run) history.back(); else history.replaceState(null, "", location.pathname + location.search);
 });

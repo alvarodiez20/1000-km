@@ -4,7 +4,8 @@ Notas de diseño:
 - Garmin cambió su autenticación en marzo de 2026 y protege Connect con Cloudflare, que bloquea
   muchas IP de centros de datos. Por eso la sincronización está pensada para ejecutarse en TU
   ordenador (IP residencial) con tokens guardados en ~/.garminconnect, no en GitHub Actions.
-- Solo se descargan métricas: nunca coordenadas GPS ni el nombre de la actividad.
+- Aquí solo se descargan métricas: nunca coordenadas GPS ni el nombre de la actividad. El recorrido va
+  aparte (mil/routes.py): el completo a una carpeta que git ignora, y a la web solo una copia recortada.
 - Las funciones de extracción son defensivas: Garmin cambia los JSON sin avisar. Si algo no
   aparece, `mil sync --probe` guarda las respuestas crudas en data/_probe/ para ajustarlo.
 """

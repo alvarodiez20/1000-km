@@ -25,7 +25,7 @@ Antes de `mil plan`, edita `config.yaml`: si sabes tu 5K reciente, tu FC máxima
 
 En el panel, pulsa una carrera (en la lista o en el calendario) para ver lo que enseña Garmin Connect: tiempos y ritmos, pulso, dinámica de carrera, potencia, entrenamiento, clima, parciales, zonas y gráficas. Cada `mil sync` desde tu ordenador descarga el detalle de las carreras nuevas a `data/detalle/`; `mil detalles` baja de una vez el de las anteriores. Por intervals.icu solo llega el resumen hasta la siguiente sincronización desde tu ordenador.
 
-No se guardan GPS, lugar, nombre de la actividad ni Body Battery. Sí se publica el resto, incluida la curva de pulso.
+No se guardan en el repositorio lugar, nombre de la actividad ni Body Battery. Del GPS solo se sube el recorrido recortado (ver Privacidad). Sí se publica el resto, incluida la curva de pulso.
 
 El coach comenta cada carrera (subidas bruscas de distancia, intensidad, reparto del ritmo, deriva del pulso, cadencia), sin decirte qué tocaba ni qué toca. Son reglas en `src/mil/coach.py`, se calculan en `mil build` y no envían nada a ningún servicio. No es consejo médico.
 
@@ -104,7 +104,8 @@ Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, P
 
 ## Privacidad
 
-- El panel público **nunca incluye GPS ni nombres de actividad**; las coordenadas se descartan al sincronizar.
+- El panel público **nunca incluye nombres de actividad ni lugar**.
+- **El mapa de cada carrera se publica recortado.** `mil sync` (con Garmin) o `mil detalles` guardan el recorrido completo en `data/rutas/`, ignorada por git, y generan en `data/rutas-publicas/` la copia sin ningún punto a menos de 500 m de una salida o llegada. Solo esa se sube y se pinta. Recortar reduce el riesgo de que se sepa desde dónde sales, no lo elimina. El mapa base lo sirve OpenStreetMap, que recibe las peticiones de la zona que se mira.
 - Sueño, VFC y FC en reposo están en `data/wellness.json`, que está en `.gitignore`, y el panel público no los muestra (`publicar_bienestar: false`). `mil build --privado` los incluye para verlos solo en local.
 - Aun así, ritmos y FC media son datos personales: valora un repositorio privado.
 

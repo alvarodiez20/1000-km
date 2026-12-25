@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from . import analysis, coach, detail, exports, store, weekly
+from . import analysis, coach, detail, exports, routes, store, weekly
 from . import zones as Z
 from .planner import generate_plan, resolve_profile
 from .replan import replan as do_replan
@@ -131,6 +131,8 @@ def cmd_sync(a, root: Path, cfg: dict) -> None:
         try:
             n = detail.fetch_missing(res["client"], recent, store.paths(root)["details"], log=res["log"])
             print(f"Detalle descargado de {n} carreras.")
+            routes.fetch_missing(res["client"], recent, store.paths(root)["routes"], log=res["log"])
+            routes.publish(store.paths(root)["routes"], store.paths(root)["public_routes"])
         except RuntimeError as e:
             print(f"Detalle pendiente: {e}")
     nombre = "intervals.icu" if a.fuente == "intervals" else "Garmin"
@@ -236,10 +238,13 @@ def cmd_detalles(a, root: Path, cfg: dict) -> None:
     from .sources import garmin
     log: list[str] = []
     try:
-        n = detail.fetch_missing(garmin.connect(), store.load_activities(root), store.paths(root)["details"], log=log)
+        client, acts = garmin.connect(), store.load_activities(root)
+        n = detail.fetch_missing(client, acts, store.paths(root)["details"], log=log)
+        routes.fetch_missing(client, acts, store.paths(root)["routes"], log=log)
+        m = routes.publish(store.paths(root)["routes"], store.paths(root)["public_routes"])
     except RuntimeError as e:
         sys.exit(str(e))
-    print(f"Detalle descargado de {n} carreras.")
+    print(f"Detalle descargado de {n} carreras. Recorridos recortados con algo que enseñar: {m}.")
     if log:
         print("No disponible:", "; ".join(sorted(set(log))))
 
@@ -278,7 +283,9 @@ def cmd_build(a, root: Path, cfg: dict) -> None:
     runs, details, extra = panel_runs(root, cfg, dt.date.today())
     shutil.rmtree(out / "detalle", ignore_errors=True)
     for key, det in details.items():
-        write_json(out / "detalle" / f"{key}.json", det)
+        # Siempre la copia recortada, también en local: lo que ves es lo que se publica.
+        route = read_json(store.paths(root)["public_routes"] / f"{key}.json")
+        write_json(out / "detalle" / f"{key}.json", {**det, "ruta": route} if route else det)
     write_json(out / "summary.json", {**s, "carreras": runs, **extra})
     print(f"Panel en {out}/ (con bienestar: {s['con_bienestar']}). Ábrelo con: python -m http.server -d docs 8000")
 

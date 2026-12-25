@@ -46,5 +46,5 @@ tipos_actividad:
   - virtual_run
   - indoor_running
 
-# El panel público nunca incluye GPS. Esto controla si además publica sueño, VFC y FC en reposo.
+# El GPS solo se publica recortado (ver README). Esto controla si además publica sueño, VFC y FC en reposo.
 publicar_bienestar: false

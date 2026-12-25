@@ -27,6 +27,8 @@ def paths(root: Path | None = None) -> dict[str, Path]:
         "diary": r / "data" / "diario.yaml",
         "summary": r / "data" / "summary.json",
         "details": r / "data" / "detalle",
+        "routes": r / "data" / "rutas",
+        "public_routes": r / "data" / "rutas-publicas",
     }
 
 

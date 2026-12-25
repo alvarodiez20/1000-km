@@ -12,3 +12,5 @@ data/_probe/
 # Si tu repositorio es privado y quieres su historial, borra esta línea.
 data/wellness.json
 docs-demo/
+# Recorridos GPS completos: nunca se suben. A data/rutas-publicas/ va la copia recortada.
+data/rutas/

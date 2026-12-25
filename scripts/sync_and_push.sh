@@ -45,6 +45,8 @@ git add data/activities.json data/profile.json data/summary.json plan 2>/dev/nul
 git add -u data/diario.yaml 2>/dev/null || true
 # El detalle por carrera se sube automáticamente solo si la carpeta ya está en el repositorio.
 if [ -n "$(git ls-files data/detalle)" ]; then git add data/detalle; fi
+# Recorridos: solo la copia recortada (data/rutas, la completa, está en .gitignore).
+if [ -n "$(git ls-files data/rutas-publicas)" ]; then git add data/rutas-publicas; fi
 if git diff --cached --quiet; then
   echo "Sin cambios."
   exit 0
