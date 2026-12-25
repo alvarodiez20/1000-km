@@ -22,7 +22,7 @@
     },
     {
       "actual": 67.3,
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "plan": 60.0,
       "today": true
     },
@@ -358,16 +358,16 @@
   },
   "con_bienestar": false,
   "delta_km": 7.3,
-  "dias_restantes": 334,
+  "dias_restantes": 333,
   "estado": {
     "codigo": "adelantado",
     "texto": "Vas 7.3 km por delante del plan."
   },
   "faltan_km": 932.7,
   "fin": "2027-11-23",
-  "generado": "2026-12-24T21:05:41",
+  "generado": "2026-12-25T02:02:17",
   "hecho_km": 67.3,
-  "hoy": "2026-12-24",
+  "hoy": "2026-12-25",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.379,
@@ -381,12 +381,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.5,
+  "necesario_semana_km": 19.6,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-24T21:05:41",
+    "last_sync": "2026-12-25T02:02:17",
     "vo2max": 50
   },
   "plan": {
@@ -442,16 +442,6 @@
   },
   "plan_hasta_hoy_km": 60.0,
   "proximos_7_dias": [
-    {
-      "date": "2026-12-24",
-      "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
-      "duration_min": 31,
-      "km": 4.5,
-      "title": "Rodaje fácil",
-      "type": "run",
-      "weekday": "jueves",
-      "zone": "Z2"
-    },
     {
       "date": "2026-12-25",
       "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
@@ -511,9 +501,19 @@
       "type": "strength",
       "weekday": "miércoles",
       "zone": ""
+    },
+    {
+      "date": "2026-12-31",
+      "description": "4.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
+      "duration_min": 31,
+      "km": 4.5,
+      "title": "Rodaje fácil",
+      "type": "run",
+      "weekday": "jueves",
+      "zone": "Z2"
     }
   ],
-  "proyeccion_km": 733.0,
+  "proyeccion_km": 731.0,
   "proyecto": "MIL",
   "semanas": [
     {
