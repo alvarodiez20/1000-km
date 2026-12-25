@@ -126,7 +126,7 @@
   .axis text { fill: var(--ink3); font-size: 11px; font-family: var(--body); }
   .grid line { stroke: var(--grid); stroke-width: 1; }
 
-  .tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0,0,0,.16); display: none; min-width: 170px; z-index: 5; }
+  .tip { position: fixed; pointer-events: none; background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 10px 12px; font-size: 12.5px; box-shadow: 0 10px 30px rgba(0,0,0,.16); display: none; min-width: 170px; z-index: 5; }
   .tip .t { color: var(--ink2); margin-bottom: 6px; font-weight: 500; }
   .tip .r { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 1px 0; }
   .tip .r b { font-weight: 650; font-size: 13.5px; font-variant-numeric: tabular-nums; }
@@ -185,7 +185,44 @@
 
   /* últimas carreras */
   .runs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
-  .run { background: var(--sunk); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; }
+  .run { background: var(--sunk); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; border: 1px solid transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .run:hover { border-color: var(--brand); }
+  .run:focus-visible, .cell.click:focus-visible, .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .cell.click { cursor: pointer; }
+  .cell.click:hover { border-color: var(--brand); }
+  .btn { border: 1px solid var(--ring); background: var(--sunk); color: var(--ink); border-radius: 10px; font: 600 13px var(--body); min-height: 34px; min-width: 34px; padding: 6px 12px; cursor: pointer; }
+  .btn:disabled { opacity: .35; cursor: default; }
+  .more { display: block; margin: 12px auto 0; }
+
+  /* coach */
+  .points { display: grid; gap: 6px; margin-top: 8px; }
+  .point { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; align-items: baseline; font-size: 14px; background: var(--sunk); border-radius: 12px; padding: 9px 12px; }
+  .point i { width: 8px; height: 8px; border-radius: 50%; background: var(--plan); }
+  .point.bien i { background: var(--good); }
+  .point.ojo { background: var(--warn-soft); }
+  .point.ojo i { background: var(--warn); }
+  h3 { font-size: 13px; font-weight: 650; margin: 20px 0 0; color: var(--ink2); text-transform: uppercase; letter-spacing: .06em; }
+
+  /* ficha de una carrera */
+  dialog { width: min(880px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 0; border: 1px solid var(--ring); border-radius: 18px; background: var(--surface); color: var(--ink); overscroll-behavior: contain; }
+  dialog::backdrop { background: rgba(0,0,0,.55); }
+  .dhead { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 18px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+  .dhead > div:last-child { display: flex; gap: 6px; }
+  .dbody { padding: 0 18px 22px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; margin-top: 14px; }
+  .kpis .pace .v { font-size: 30px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 0 16px; margin-top: 4px; }
+  .stats div { padding: 7px 0; border-bottom: 1px solid var(--grid); }
+  .stats span { display: block; font-size: 12px; color: var(--ink2); }
+  .stats b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .scroll { overflow-x: auto; margin-top: 6px; }
+  .scroll table { white-space: nowrap; }
+  .scroll th { position: static; }
+  .bars { display: grid; gap: 5px; margin-top: 8px; }
+  .bar { display: grid; grid-template-columns: 96px minmax(0, 1fr) 92px; gap: 10px; align-items: center; font-size: 12.5px; color: var(--ink2); }
+  .bar > i { height: 12px; border-radius: 4px; background: var(--sunk); overflow: hidden; }
+  .bar > i > u { display: block; height: 100%; border-radius: 4px; }
+  .bar b { text-align: right; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
   .run .dt { font-size: 12.5px; color: var(--ink2); }
   .run .k { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; }
   .run .k small { font-family: var(--body); font-size: 13px; color: var(--ink2); font-weight: 500; margin-left: 3px; }
@@ -277,6 +314,12 @@
     <div id="alerts"></div>
   </section>
 
+  <section class="card" id="coach-card" hidden>
+    <header><div><h2>Coach</h2><div class="sub">Reglas sencillas sobre tus datos, no es consejo médico</div></div></header>
+    <div class="points" id="coach"></div>
+    <div id="coach-last"></div>
+  </section>
+
   <section class="card">
     <header>
       <div><h2>Calendario</h2><div class="sub">Lo que has hecho cada día</div></div>
@@ -326,8 +369,9 @@
   </section>
 
   <section class="card" id="runs-card" hidden>
-    <header><div><h2>Últimas carreras</h2><div class="sub">Sincronizadas desde Garmin</div></div></header>
+    <header><div><h2>Carreras</h2><div class="sub">Pulsa una para ver todos sus datos</div></div></header>
     <div class="runs" id="runs"></div>
+    <button type="button" class="btn more" id="runs-more" hidden></button>
   </section>
 
   <section class="card" id="well-card" hidden>
@@ -340,6 +384,17 @@
 
   <footer id="foot"></footer>
 </main>
+<dialog id="detail" aria-labelledby="d-title">
+  <div class="dhead">
+    <div><h2 id="d-title"></h2><div class="sub" id="d-sub"></div></div>
+    <div>
+      <button type="button" class="btn" id="d-prev" aria-label="Carrera anterior">‹</button>
+      <button type="button" class="btn" id="d-next" aria-label="Carrera siguiente">›</button>
+      <button type="button" class="btn" id="d-close">Cerrar</button>
+    </div>
+  </div>
+  <div class="dbody" id="d-body"></div>
+</dialog>
 <div class="tip" id="tip" role="status"></div>
 
 <script>
@@ -386,14 +441,16 @@ function currentWeek() { const now = t(S.hoy); return S.semanas.find(w => t(w.mo
 
 function tipShow(host, html, x, y) {
   const tip = $("tip");
+  const layer = host.closest("dialog") || document.body; // un <dialog> abierto tapa todo lo que esté fuera
+  if (tip.parentNode !== layer) layer.append(tip);
   tip.replaceChildren(...html);
   tip.style.display = "block";
   const r = host.getBoundingClientRect();
   const w = tip.offsetWidth;
-  let left = r.left + window.scrollX + x + 14;
-  if (x + w + 24 > r.width) left = r.left + window.scrollX + x - w - 14;
+  let left = r.left + x + 14;
+  if (x + w + 24 > r.width) left = r.left + x - w - 14;
   tip.style.left = Math.max(4, left) + "px";
-  tip.style.top = (r.top + window.scrollY + y) + "px";
+  tip.style.top = (r.top + y) + "px";
 }
 const tipHide = () => { $("tip").style.display = "none"; };
 function tipRow(color, kind, value, name) {
@@ -518,6 +575,12 @@ function renderCal() {
     if (d.paron) {
       sum.off++; what.push("Parón, sin deporte");
       if (!d.km && !d.escalada) cell.append(chip("off", "Parón", "Par"));
+    }
+    const run = (S.carreras || []).find(r => r.date === iso);
+    if (run) {
+      cell.classList.add("click"); cell.setAttribute("role", "button");
+      cell.addEventListener("click", () => openRun(run.clave));
+      cell.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openRun(run.clave); } });
     }
     if (what.length) { const label = fdate(iso) + ". " + what.join(". "); cell.setAttribute("title", label); cell.setAttribute("aria-label", label); cell.setAttribute("tabindex", "0"); }
     box.append(cell);
@@ -763,20 +826,204 @@ function renderZones() {
   const note = $("znote"); note.replaceChildren();
   if (z.provisional || p.vdot_src === "defecto") note.append(h("div", { class: "note" }, "Zonas y ritmos provisionales. Se afinan con los datos de Garmin al ejecutar mil replan y con los tests de las semanas 12, 24 y 36."));
 }
+let allRuns = false;
 function renderRuns() {
-  const list = S.ultimas_carreras || [];
+  const full = S.carreras || [];
+  const list = full.length ? full : (S.ultimas_carreras || []);
   $("runs-card").hidden = !list.length;
   const box = $("runs"); box.replaceChildren();
-  for (const r of list) {
-    const e = h("div", { class: "run" });
+  for (const r of allRuns ? list : list.slice(0, 8)) {
+    const e = h(r.clave ? "button" : "div", { class: "run", type: "button" });
     e.append(h("div", { class: "dt" }, fdate(r.date)), withUnit("k num", fmt(r.km, 2), "km"));
     const m = h("div", { class: "m" });
     const a = h("span"); a.append(h("b", null, pace(r.pace_s_km)), document.createTextNode(" /km"));
     m.append(a);
     if (r.avg_hr) { const b = h("span"); b.append(h("b", null, fmt(r.avg_hr)), document.createTextNode(" lpm")); m.append(b); }
-    e.append(m); box.append(e);
+    e.append(m);
+    if (r.clave) e.addEventListener("click", () => openRun(r.clave));
+    box.append(e);
+  }
+  const more = $("runs-more");
+  more.hidden = list.length <= 8;
+  more.textContent = allRuns ? "Ver solo las últimas" : "Ver las " + list.length + " carreras";
+}
+$("runs-more").addEventListener("click", () => { allRuns = !allRuns; renderRuns(); });
+
+/* ------------------------------------------------------------ coach */
+function points(list) {
+  const box = h("div", { class: "points" });
+  for (const p of list) { const e = h("div", { class: "point " + p.nivel }); e.append(h("i", { "aria-hidden": "true" }), h("span", null, p.texto)); box.append(e); }
+  return box;
+}
+function renderCoach() {
+  const last = (S.carreras || [])[0];
+  $("coach-card").hidden = !(S.coach && S.coach.length) && !last;
+  $("coach").replaceChildren(...points(S.coach || []).childNodes);
+  const box = $("coach-last"); box.replaceChildren();
+  if (!last) return;
+  const open = h("button", { type: "button", class: "btn more" }, "Ver la carrera");
+  open.addEventListener("click", () => openRun(last.clave));
+  box.append(h("h3", null, "Tu última carrera · " + fshort(last.date)), points(last.coach.puntos), open);
+}
+
+/* ------------------------------------------------------------ ficha de una carrera */
+const hms = (s) => { if (s == null) return null; const v = Math.round(s), hh = Math.floor(v / 3600), mm = Math.floor(v % 3600 / 60), ss = String(v % 60).padStart(2, "0"); return hh ? `${hh}:${String(mm).padStart(2, "0")}:${ss}` : `${mm}:${ss}`; };
+const unit = (u, d = 0) => (v) => v == null ? null : fmt(v, d) + " " + u;
+const ritmo = (v) => v > 0.5 ? pace(1000 / v) + " /km" : null;
+const BENEFICIO = { RECOVERY: "Recuperación", AEROBIC_BASE: "Base aeróbica", TEMPO: "Tempo", LACTATE_THRESHOLD: "Umbral", VO2MAX: "VO2max", ANAEROBIC_CAPACITY: "Capacidad anaeróbica", SPEED: "Velocidad" };
+const SENSACIONES = { 0: "Muy mal", 25: "Mal", 50: "Normal", 75: "Bien", 100: "Muy bien" };
+const CIELO = { "Fair": "Despejado", "Clear": "Despejado", "Mostly Clear": "Casi despejado", "Partly Cloudy": "Parcialmente nublado", "Mostly Cloudy": "Muy nublado", "Cloudy": "Nublado", "Fog": "Niebla", "Mist": "Neblina", "Light Rain": "Lluvia débil", "Rain": "Lluvia", "Heavy Rain": "Lluvia fuerte", "Snow": "Nieve", "Windy": "Viento" };
+const GRUPOS = [
+  ["Tiempo y ritmo", [["duration", "Tiempo", hms], ["movingDuration", "En movimiento", hms], ["elapsedDuration", "Transcurrido", hms], ["averageSpeed", "Ritmo medio", ritmo], ["averageMovingSpeed", "Ritmo en movimiento", ritmo], ["avgGradeAdjustedSpeed", "Ritmo ajustado a pendiente", ritmo], ["maxSpeed", "Ritmo máximo", ritmo], ["fastestSplit_1000", "Mejor 1 km", hms], ["fastestSplit_1609", "Mejor milla", hms], ["fastestSplit_5000", "Mejor 5 km", hms]]],
+  ["Frecuencia cardiaca", [["averageHR", "FC media", unit("lpm")], ["maxHR", "FC máxima", unit("lpm")], ["minHR", "FC mínima", unit("lpm")], ["recoveryHeartRate", "Recuperación", unit("lpm")]]],
+  ["Dinámica de carrera", [["averageRunCadence", "Cadencia media", unit("ppm")], ["maxRunCadence", "Cadencia máxima", unit("ppm")], ["strideLength", "Zancada", (v) => v == null ? null : fmt(v / 100, 2) + " m"], ["groundContactTime", "Contacto con el suelo", unit("ms")], ["verticalOscillation", "Oscilación vertical", unit("cm", 1)], ["verticalRatio", "Ratio vertical", unit("%", 1)]]],
+  ["Potencia", [["averagePower", "Potencia media", unit("W")], ["normalizedPower", "Potencia normalizada", unit("W")], ["maxPower", "Potencia máxima", unit("W")], ["totalWork", "Trabajo total", (v) => v == null ? null : fmt(v * 4.184) + " kJ"]]],
+  ["Elevación", [["elevationGain", "Ascenso", unit("m")], ["elevationLoss", "Descenso", unit("m")], ["minElevation", "Altitud mínima", unit("m")], ["maxElevation", "Altitud máxima", unit("m")]]],
+  ["Entrenamiento", [["trainingEffect", "Efecto aeróbico", (v) => fmt(v, 1)], ["anaerobicTrainingEffect", "Efecto anaeróbico", (v) => fmt(v, 1)], ["trainingEffectLabel", "Beneficio principal", (v) => BENEFICIO[v] || null], ["activityTrainingLoad", "Carga de entrenamiento", (v) => fmt(v)], ["vo2max", "VO2max", (v) => fmt(v)], ["moderateIntensityMinutes", "Minutos moderados", unit("min")], ["vigorousIntensityMinutes", "Minutos intensos", unit("min")], ["directWorkoutRpe", "Esfuerzo percibido", (v) => fmt(v / 10) + " / 10"], ["directWorkoutFeel", "Sensaciones", (v) => SENSACIONES[v] || null]]],
+  ["Otros", [["calories", "Calorías", unit("kcal")], ["bmrCalories", "De ellas en reposo", unit("kcal")], ["steps", "Pasos", (v) => fmt(v)], ["waterEstimated", "Sudor estimado", unit("ml")]]],
+];
+function statGrid(pairs) {
+  const box = h("div", { class: "stats" });
+  for (const [label, value] of pairs) { const e = h("div"); e.append(h("span", null, label), h("b", null, value)); box.append(e); }
+  return box;
+}
+function lapTable(laps) {
+  const cols = [["Dist.", "distance", (v) => fmt(v / 1000, 2) + " km"], ["Tiempo", "duration", hms], ["Ritmo", "averageSpeed", (v) => v > 0.5 ? pace(1000 / v) : null], ["Ajust.", "avgGradeAdjustedSpeed", (v) => v > 0.5 ? pace(1000 / v) : null], ["FC", "averageHR", fmt], ["FC máx", "maxHR", fmt], ["Cad.", "averageRunCadence", (v) => fmt(v)], ["Pot. W", "averagePower", (v) => fmt(v)], ["Zancada m", "strideLength", (v) => fmt(v / 100, 2)], ["Contacto ms", "groundContactTime", (v) => fmt(v)], ["Osc. cm", "verticalOscillation", (v) => fmt(v, 1)], ["Ratio %", "verticalRatio", (v) => fmt(v, 1)], ["Sube m", "elevationGain", (v) => fmt(v)], ["Baja m", "elevationLoss", (v) => fmt(v)], ["kcal", "calories", (v) => fmt(v)]]
+    .filter(c => laps.some(l => l[c[1]] != null));
+  const tb = h("table"), head = h("tr");
+  head.append(h("th", null, "Vuelta"), ...cols.map(c => h("th", { class: "n" }, c[0])));
+  tb.append(head);
+  laps.forEach((l, i) => {
+    const tr = h("tr");
+    tr.append(h("td", null, String(i + 1)), ...cols.map(c => h("td", { class: "n" }, (l[c[1]] == null ? null : c[2](l[c[1]])) || "-")));
+    tb.append(tr);
+  });
+  const wrap = h("div", { class: "scroll", tabindex: 0 }); wrap.append(tb); return wrap;
+}
+function zoneBars(zones, u) {
+  const total = zones.reduce((a, z) => a + (z.s || 0), 0) || 1;
+  const box = h("div", { class: "bars" });
+  zones.forEach((z, i) => {
+    const row = h("div", { class: "bar" }), track = h("i"), fill = h("u");
+    fill.style.width = (z.s || 0) / total * 100 + "%"; fill.style.background = `var(--z${Math.min(z.z, 5)})`;
+    track.append(fill);
+    const next = zones[i + 1];
+    const range = z.desde == null ? "" : next && next.desde != null ? ` ${fmt(z.desde)}-${fmt(next.desde - 1)}` : ` ${fmt(z.desde)}+`;
+    row.append(h("span", { title: u }, "Z" + z.z + range), track, h("b", null, hms(z.s || 0) + " · " + Math.round((z.s || 0) / total * 100) + "%"));
+    box.append(row);
+  });
+  return box;
+}
+// [serie, título, color, valor a partir del dato, formato, invertir eje]
+const CHARTS = [
+  ["v", "Ritmo (/km)", "var(--brand)", (v) => v > 1 ? 1000 / v : null, pace, true],
+  ["hr", "Frecuencia cardiaca (lpm)", "var(--z5)", (v) => v || null, fmt],
+  ["ele", "Altitud (m)", "var(--plan)", (v) => v, fmt],
+  ["cad", "Cadencia (ppm)", "var(--force)", (v) => v > 60 ? v : null, fmt],
+  ["pot", "Potencia (W)", "var(--climb)", (v) => v || null, fmt],
+  ["zancada", "Longitud de zancada (m)", "var(--good)", (v) => v ? v / 100 : null, (v) => fmt(v, 2)],
+  ["contacto", "Tiempo de contacto con el suelo (ms)", "var(--warn)", (v) => v || null, fmt],
+  ["osc", "Oscilación vertical (cm)", "var(--force)", (v) => v || null, (v) => fmt(v, 1)],
+  ["ratio", "Ratio vertical (%)", "var(--climb)", (v) => v || null, (v) => fmt(v, 1)],
+];
+function lineChart(host, dist, values, color, format, invert, title) {
+  const pts = dist.map((d, i) => [d, values[i]]).filter(p => p[0] != null);
+  const sorted = pts.map(p => p[1]).filter(v => v != null).sort((a, b) => a - b);
+  if (sorted.length < 2) return false;
+  // el 2% de cada extremo (parones, saltos del sensor) no estira el eje
+  let lo = sorted[Math.floor(sorted.length * .02)], hi = sorted[Math.ceil(sorted.length * .98) - 1];
+  const pad = (hi - lo) * .1 || 1; lo -= pad; hi += pad;
+  const W = Math.max(280, host.clientWidth), H = 130, m = { l: 46, r: 6, t: 8, b: 20 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b, max = pts[pts.length - 1][0] || 1;
+  const x = (d) => m.l + d / max * iw;
+  const y = (v) => { const f = (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo); return m.t + (invert ? f : 1 - f) * ih; };
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title }, host);
+  const g = sv("g", { class: "grid axis" }, svg);
+  for (const v of [lo + pad, (lo + hi) / 2, hi - pad]) { sv("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g); sv("text", { x: m.l - 7, y: y(v) + 4, "text-anchor": "end" }, g, format(v)); }
+  const ax = sv("g", { class: "axis" }, svg);
+  const step = max > 12000 ? 5000 : max > 6000 ? 2000 : 1000;
+  for (let d = 0; d <= max; d += step) sv("text", { x: x(d), y: H - 4, "text-anchor": "middle" }, ax, d / 1000 + (d ? " km" : ""));
+  let path = "", pen = false;
+  for (const [d, v] of pts) { if (v == null) { pen = false; continue; } path += (pen ? "L" : "M") + x(d).toFixed(1) + " " + y(v).toFixed(1); pen = true; }
+  sv("path", { d: path, fill: "none", stroke: color, "stroke-width": 1.75, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+  const cross = sv("line", { y1: m.t, y2: m.t + ih, stroke: "var(--axis)", visibility: "hidden" }, svg);
+  const hit = sv("rect", { x: m.l, y: m.t, width: iw, height: ih, fill: "transparent" }, svg);
+  hit.addEventListener("pointermove", (ev) => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    let best = pts[0]; for (const p of pts) if (Math.abs(x(p[0]) - px) < Math.abs(x(best[0]) - px)) best = p;
+    cross.setAttribute("x1", x(best[0])); cross.setAttribute("x2", x(best[0])); cross.setAttribute("visibility", "visible");
+    tipShow(host, [h("div", { class: "t" }, "Km " + fmt(best[0] / 1000, 2)), tipRow(color, "ln", best[1] == null ? "-" : format(best[1]), title.split(" (")[0])], x(best[0]) * r.width / W, ev.clientY - r.top - 10);
+  });
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); tipHide(); });
+  return true;
+}
+
+let openKey = null;
+async function showRun(key) {
+  const runs = S.carreras || [], i = runs.findIndex(r => r.clave === key);
+  if (i < 0) return;
+  openKey = key;
+  const run = runs[i], dlg = $("detail"), body = $("d-body");
+  $("d-title").textContent = fdate(run.date);
+  $("d-sub").textContent = [run.start && run.start.slice(11, 16), run.type === "treadmill_running" || run.type === "indoor_running" ? "Cinta" : run.type === "trail_running" ? "Montaña" : "Carrera", run.source === "manual" ? "apuntada a mano" : null].filter(Boolean).join(" · ");
+  $("d-prev").disabled = i === runs.length - 1; $("d-next").disabled = i === 0;
+  $("d-prev").onclick = () => openRun(runs[i + 1].clave); $("d-next").onclick = () => openRun(runs[i - 1].clave);
+  body.replaceChildren(h("div", { class: "empty" }, "Cargando..."));
+  if (!dlg.open) dlg.showModal();
+  let d = null;
+  if (run.detalle) d = await fetch("detalle/" + encodeURIComponent(key) + ".json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+  if (openKey !== key) return; // se ha pasado a otra carrera mientras cargaba
+  body.replaceChildren(); dlg.scrollTop = 0;
+
+  const sum = d ? d.resumen : {};
+  const kpis = h("div", { class: "kpis" });
+  for (const [l, v] of [["Distancia", fmt(run.km, 2) + " km"], ["Tiempo", hms(run.duracion_s) || "-"], ["Ritmo medio", pace(run.pace_s_km) + " /km"], ["FC media", run.avg_hr ? fmt(run.avg_hr) + " lpm" : "-"]]) {
+    const e = h("div", { class: "pace" }); e.append(h("div", { class: "l" }, l), h("div", { class: "v num" }, v)); kpis.append(e);
+  }
+  body.append(kpis, h("h3", null, "Coach"), points(run.coach.puntos));
+  if (!d) {
+    body.append(h("div", { class: "empty" }, run.source === "manual" ? "Carrera apuntada a mano: no hay datos del reloj." : "El detalle aún no se ha descargado de Garmin. Llegará en la próxima sincronización desde tu ordenador."));
+    return;
+  }
+  const all = { ...sum, vo2max: run.vo2max };
+  for (const [title, fields] of GRUPOS) {
+    const pairs = fields.map(([k, label, f]) => [label, all[k] == null ? null : f(all[k])]).filter(p => p[1] != null);
+    if (pairs.length) body.append(h("h3", null, title), statGrid(pairs));
+  }
+  if (d.tiempo) {
+    const w = d.tiempo;
+    body.append(h("h3", null, "Clima"), statGrid([["Cielo", CIELO[w.cielo] || w.cielo], ["Temperatura", unit("°C")(w.temp_c)], ["Sensación", unit("°C")(w.sensacion_c)], ["Humedad", unit("%")(w.humedad)], ["Viento", unit("km/h")(w.viento_kmh)]].filter(p => p[1])));
+  }
+  if (d.parciales && d.parciales.length) body.append(h("h3", null, "Parciales"), lapTable(d.parciales));
+  if (d.zonas_fc) body.append(h("h3", null, "Tiempo en zonas de FC (Garmin)"), zoneBars(d.zonas_fc, "lpm"));
+  if (d.zonas_potencia) body.append(h("h3", null, "Tiempo en zonas de potencia"), zoneBars(d.zonas_potencia, "vatios"));
+  const series = d.series || {};
+  for (const [k, title, color, value, format, invert] of CHARTS) {
+    if (!series.dist || !series[k]) continue;
+    const head = h("h3", null, title), host = h("div", { class: "chart" });
+    body.append(head, host);
+    if (!lineChart(host, series.dist, series[k].map(v => v == null ? null : value(v)), color, format, invert, title)) { head.remove(); host.remove(); }
   }
 }
+// la carrera abierta va en la URL: se puede enlazar y el botón "atrás" la cierra
+function openRun(key) {
+  const hash = "#carrera=" + key;
+  if ($("detail").open) history.replaceState(history.state, "", hash); else history.pushState({ run: true }, "", hash);
+  showRun(key);
+}
+function syncHash() {
+  const m = location.hash.match(/^#carrera=(.+)$/);
+  if (m) showRun(decodeURIComponent(m[1])); else if ($("detail").open) $("detail").close();
+}
+window.addEventListener("popstate", syncHash);
+$("detail").addEventListener("close", () => {
+  openKey = null; tipHide();
+  if (!location.hash.startsWith("#carrera=")) return;
+  if (history.state && history.state.run) history.back(); else history.replaceState(null, "", location.pathname + location.search);
+});
+$("d-close").addEventListener("click", () => $("detail").close());
+$("detail").addEventListener("click", (ev) => { if (ev.target === $("detail")) $("detail").close(); });
+
 function renderWell() {
   const card = $("well-card");
   if (!S.bienestar || !S.bienestar.length) { card.hidden = true; return; }
@@ -812,10 +1059,10 @@ function renderWell() {
 }
 
 function renderCharts() { renderCum(); renderWeek(); renderInt(); renderWell(); }
-function renderAll() { renderTop(); renderCal(); renderNext(); renderZones(); renderRuns(); renderCharts(); }
+function renderAll() { renderTop(); renderCal(); renderNext(); renderZones(); renderRuns(); renderCoach(); renderCharts(); }
 
 fetch("summary.json", { cache: "no-store" }).then(r => r.json()).then(j => {
-  S = j; renderAll();
+  S = j; renderAll(); syncHash();
   let tmr, lastW = 0;
   new ResizeObserver(() => { const w = document.body.clientWidth; if (w === lastW) return; lastW = w; clearTimeout(tmr); tmr = setTimeout(renderCharts, 120); }).observe(document.body);
 }).catch(e => { document.body.append(h("p", { style: "padding:24px" }, "No se pudo cargar summary.json. Ejecuta `mil build` y abre el panel desde un servidor local (python -m http.server -d docs).")); console.error(e); });

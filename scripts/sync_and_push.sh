@@ -43,6 +43,8 @@ mil sync --dias "${MC_DIAS:-14}"
 
 git add data/activities.json data/profile.json data/summary.json plan 2>/dev/null || true
 git add -u data/diario.yaml 2>/dev/null || true
+# El detalle por carrera se sube automáticamente solo si la carpeta ya está en el repositorio.
+if [ -n "$(git ls-files data/detalle)" ]; then git add data/detalle; fi
 if git diff --cached --quiet; then
   echo "Sin cambios."
   exit 0

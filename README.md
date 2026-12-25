@@ -21,6 +21,14 @@ Importa `plan/mil-km.ics` en Google Calendar o Apple Calendar para ver cada sesi
 
 Antes de `mil plan`, edita `config.yaml`: si sabes tu 5K reciente, tu FC máxima o cuánto corres hoy por semana (`km_semana_actual`, por defecto 12), el plan queda calibrado desde el primer día. Lo que Garmin conozca tiene prioridad sobre lo que pongas, salvo `forzar: true`.
 
+## Detalle por carrera y coach
+
+En el panel, pulsa una carrera (en la lista o en el calendario) para ver lo que enseña Garmin Connect: tiempos y ritmos, pulso, dinámica de carrera, potencia, entrenamiento, clima, parciales, zonas y gráficas. Cada `mil sync` desde tu ordenador descarga el detalle de las carreras nuevas a `data/detalle/`; `mil detalles` baja de una vez el de las anteriores. Por intervals.icu solo llega el resumen hasta la siguiente sincronización desde tu ordenador.
+
+No se guardan GPS, lugar, nombre de la actividad ni Body Battery. Sí se publica el resto, incluida la curva de pulso.
+
+El coach comenta cada carrera (distancia frente al plan, intensidad, reparto del ritmo, deriva del pulso, cadencia) y da el consejo del día. Son reglas en `src/mil/coach.py`, se calculan en `mil build` y no envían nada a ningún servicio. No es consejo médico.
+
 ## El plan
 
 **Los 1000 km se completan el domingo 10 de octubre de 2027**, y quedan 6 semanas de margen (11 de octubre a 23 de noviembre) para lesión, enfermedad, viajes o simplemente una mala racha. El margen se configura con `margen_semanas` en `config.yaml` (0 lo desactiva).

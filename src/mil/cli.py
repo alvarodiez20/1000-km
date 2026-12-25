@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from . import analysis, exports, store
+from . import analysis, coach, detail, exports, store
 from . import zones as Z
 from .planner import generate_plan, resolve_profile
 from .replan import replan as do_replan
@@ -84,7 +84,8 @@ def _fetch_garmin(a, root: Path, cfg: dict, known: set[str], probe) -> dict:
         sys.exit(f"No se pudo iniciar sesión con los tokens guardados ({type(e).__name__}). Ejecuta `mil garmin-login` una vez desde tu ordenador. Si ves 429, espera unas horas.")
     valid = set(cfg.get("tipos_actividad") or garmin.TIPOS_DEFECTO)
     try:
-        return garmin.sync(client, a.dias, valid, with_zones=not a.sin_zonas, probe_dir=probe, known_ids=known)
+        res = garmin.sync(client, a.dias, valid, with_zones=not a.sin_zonas, probe_dir=probe, known_ids=known)
+        return {**res, "client": client}
     except RuntimeError as e:
         sys.exit(str(e))
 
@@ -118,6 +119,14 @@ def cmd_sync(a, root: Path, cfg: dict) -> None:
     fields["last_sync"] = dt.datetime.now().replace(microsecond=0).isoformat()
     fields["last_sync_src"] = a.fuente
     store.update_profile(fields, root)
+    if res.get("client"):
+        since = (dt.date.today() - dt.timedelta(days=a.dias)).isoformat()
+        recent = [x for x in store.load_activities(root) if x["date"] >= since]
+        try:
+            n = detail.fetch_missing(res["client"], recent, store.paths(root)["details"], log=res["log"])
+            print(f"Detalle descargado de {n} carreras.")
+        except RuntimeError as e:
+            print(f"Detalle pendiente: {e}")
     nombre = "intervals.icu" if a.fuente == "intervals" else "Garmin"
     print(f"{nombre}: {added} carreras nuevas, {updated} actualizadas, {nw} días de bienestar. Perfil: {sorted(res['profile'])}.")
     if res.get("raw"):
@@ -217,12 +226,54 @@ def cmd_resumen(a, root: Path, cfg: dict) -> None:
         print("!", al["texto"])
 
 
+def cmd_detalles(a, root: Path, cfg: dict) -> None:
+    from .sources import garmin
+    log: list[str] = []
+    try:
+        n = detail.fetch_missing(garmin.connect(), store.load_activities(root), store.paths(root)["details"], log=log)
+    except RuntimeError as e:
+        sys.exit(str(e))
+    print(f"Detalle descargado de {n} carreras.")
+    if log:
+        print("No disponible:", "; ".join(sorted(set(log))))
+
+
+def panel_runs(root: Path, cfg: dict, today: dt.date) -> tuple[list[dict], dict, list[dict]]:
+    """Todas las carreras para el panel (la más reciente primero), sus ficheros de detalle y el consejo."""
+    plan = read_json(store.paths(root)["plan"])
+    types = set(cfg.get("tipos_actividad") or [])
+    acts = sorted((x for x in store.load_activities(root) if not types or x["type"] in types),
+                  key=lambda x: x.get("start") or x["date"])
+    eff = resolve_profile(cfg, store.load_profile(root))
+    ceiling = Z.hr_zones(eff["fc_max"], eff["fc_reposo"], eff["fc_umbral"], eff["edad"]).easy_ceiling
+    planned = {d["date"]: d for d in plan["days"] if d["type"] == "run"}
+    key_of = lambda x: detail.detail_key(x.get("start") or x["date"])
+
+    runs, details, reviews = [], {}, {}
+    for i, x in enumerate(acts):
+        key = key_of(x)
+        det = read_json(store.paths(root)["details"] / f"{key}.json") if x.get("start") else None
+        reviews[key] = coach.review_run(x, det, acts[:i], planned.get(x["date"]), ceiling)
+        if det:
+            details[key] = det
+        runs.append({"clave": key, "date": x["date"], "start": x.get("start"), "type": x["type"], "source": x.get("source"),
+                     "km": round(x["distance_km"], 2), "duracion_s": x.get("duration_s"), "pace_s_km": x.get("pace_s_km"),
+                     "avg_hr": x.get("avg_hr"), "max_hr": x.get("max_hr"), "elev_gain_m": x.get("elev_gain_m"),
+                     "calories": x.get("calories"), "vo2max": x.get("vo2max"), "detalle": bool(det), "coach": reviews[key]})
+    advice = coach.advice(plan, acts, reviews, store.load_diary(root), today, ceiling, key_of)
+    return runs[::-1], details, advice
+
+
 def cmd_build(a, root: Path, cfg: dict) -> None:
     s = build_summary(root, cfg, private=a.privado)
     out = root / "docs"
     out.mkdir(exist_ok=True)
     shutil.copy(SITE_SRC / "index.html", out / "index.html")
-    write_json(out / "summary.json", s)
+    runs, details, advice = panel_runs(root, cfg, dt.date.today())
+    shutil.rmtree(out / "detalle", ignore_errors=True)
+    for key, det in details.items():
+        write_json(out / "detalle" / f"{key}.json", det)
+    write_json(out / "summary.json", {**s, "carreras": runs, "coach": advice})
     print(f"Panel en {out}/ (con bienestar: {s['con_bienestar']}). Ábrelo con: python -m http.server -d docs 8000")
 
 
@@ -266,6 +317,7 @@ def main(argv=None) -> None:
     p.add_argument("fechas", nargs="*", help="AAAA-MM-DD, una o varias (por defecto, hoy)")
     p.add_argument("--quitar", action="store_true", help="borra esos días")
     p.set_defaults(fn=cmd_escalada)
+    sub.add_parser("detalles", help="descarga de Garmin el detalle de las carreras que aún no lo tengan").set_defaults(fn=cmd_detalles)
     sub.add_parser("replan", help="redistribuye los km que faltan en las semanas que quedan").set_defaults(fn=cmd_replan)
     p = sub.add_parser("resumen", help="calcula data/summary.json y muestra el estado")
     p.add_argument("--privado", action="store_true")
