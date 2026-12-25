@@ -21,7 +21,7 @@
       "plan": 51.5
     },
     {
-      "actual": 67.3,
+      "actual": 77.9,
       "date": "2026-12-25",
       "plan": 60.0,
       "today": true
@@ -283,6 +283,10 @@
     },
     {
       "nivel": "aviso",
+      "texto": "El 2026-12-25 corriste 10.6 km, un 12% más que tu carrera más larga de los 30 días previos (9.5 km). Por encima del 10% sube el riesgo de lesión."
+    },
+    {
+      "nivel": "aviso",
       "texto": "Pasas el 62% del tiempo por encima de Z2 en las últimas 4 semanas. Objetivo 80/20: más fácil en los rodajes."
     }
   ],
@@ -357,19 +361,24 @@
     },
     "2026-12-24": {
       "escalada": true
+    },
+    "2026-12-25": {
+      "carreras": 1,
+      "km": 10.6,
+      "segundos": 4035
     }
   },
   "con_bienestar": false,
-  "delta_km": 7.3,
+  "delta_km": 17.9,
   "dias_restantes": 333,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 7.3 km por delante del plan."
+    "texto": "Vas 17.9 km por delante del plan."
   },
-  "faltan_km": 932.7,
+  "faltan_km": 922.1,
   "fin": "2027-11-23",
-  "generado": "2026-12-25T14:36:41",
-  "hecho_km": 67.3,
+  "generado": "2026-12-25T15:05:59",
+  "hecho_km": 77.9,
   "hoy": "2026-12-25",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
@@ -384,12 +393,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.6,
+  "necesario_semana_km": 19.4,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-25T12:26:34",
+    "last_sync": "2026-12-25T15:05:47",
     "vo2max": 50
   },
   "plan": {
@@ -444,7 +453,7 @@
     }
   },
   "plan_hasta_hoy_km": 60.0,
-  "proyeccion_km": 731.0,
+  "proyeccion_km": 742.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -505,15 +514,15 @@
     },
     {
       "kind": "carga",
-      "km": 11.5,
+      "km": 22.1,
       "monday": "2026-12-21",
       "phase": "A",
       "plan_km": 14.0,
-      "runs": 2,
+      "runs": 3,
       "shares": {
-        "easy": 0.383,
-        "hard": 0.312,
-        "moderate": 0.305
+        "easy": 0.23,
+        "hard": 0.218,
+        "moderate": 0.552
       },
       "week": 5
     },
@@ -1000,6 +1009,12 @@
   ],
   "ultimas_carreras": [
     {
+      "avg_hr": 156.0,
+      "date": "2026-12-25",
+      "km": 10.6,
+      "pace_s_km": 380.9
+    },
+    {
       "avg_hr": 158.0,
       "date": "2026-12-23",
       "km": 6.06,
@@ -1040,12 +1055,6 @@
       "date": "2026-12-01",
       "km": 7.68,
       "pace_s_km": 249.2
-    },
-    {
-      "avg_hr": 158.0,
-      "date": "2026-11-29",
-      "km": 8.08,
-      "pace_s_km": 387.9
     }
   ]
 }
