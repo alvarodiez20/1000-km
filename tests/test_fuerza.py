@@ -8,10 +8,18 @@ HTML = (pathlib.Path(__file__).resolve().parents[1] / "site" / "index.html").rea
 
 
 def test_every_exercise_has_a_drawing():
-    block = HTML[HTML.index("const FIGURAS"):HTML.index("function figure(")]
+    block = HTML[HTML.index("const FIGURAS"):HTML.index("const MUSCULOS")]
     drawn = set(re.findall(r"^  (\w+):", block, re.M))
     assert drawn == set(fuerza.EJERCICIOS)
     assert {e for _, rows in fuerza.RUTINAS.values() for e, _ in rows} == set(fuerza.EJERCICIOS)
+
+
+def test_every_exercise_is_explained():
+    block = HTML[HTML.index("const MUSCULOS"):HTML.index("const RITMO")]
+    known = set(re.findall(r"^  (\w+):", block, re.M))
+    for e in fuerza.EJERCICIOS.values():
+        assert e["para"] and e["ojo"] and len(e["pasos"]) == 3
+        assert e["musculos"] and set(e["musculos"]) <= known
 
 
 def test_week_lists_what_to_do_and_marks_what_is_done(cfg):

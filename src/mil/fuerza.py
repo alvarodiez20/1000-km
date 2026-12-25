@@ -2,23 +2,101 @@
 
 from __future__ import annotations
 
-# clave: (nombre, cómo se hace)
+def _e(nombre: str, musculos: str, para: str, pasos: list[str], ojo: str, por: str = "") -> dict:
+    return {"nombre": nombre, "musculos": musculos.split(), "para": para, "pasos": pasos, "ojo": ojo, "por": por}
+
+
 EJERCICIOS = {
-    "sentadilla_goblet": ("Sentadilla goblet", "Peso pegado al pecho. Cadera atrás y abajo, talones en el suelo, rodillas hacia las puntas. Sin peso, vale una mochila cargada."),
-    "peso_muerto_rumano": ("Peso muerto rumano", "Rodillas algo flexionadas. Lleva la cadera atrás con la espalda recta hasta notar la parte de atrás del muslo, y vuelve."),
-    "talones_lentos": ("Elevación de talones lenta", "Sube de puntillas y baja contando 3 segundos. Apóyate en una pared."),
-    "puente_una_pierna": ("Puente de glúteo a una pierna", "Boca arriba, un pie apoyado. Sube la cadera sin que se ladee y baja despacio."),
-    "plancha_lateral": ("Plancha lateral", "Codo debajo del hombro. Sube la cadera hasta quedar en línea y aguanta. Los dos lados."),
-    "sentadilla": ("Sentadilla o prensa", "Barra sobre la espalda (o prensa). Baja controlando y sube con decisión, sin redondear la espalda."),
-    "talones_recta": ("Talones con peso, rodilla recta", "De pie, sube del todo y baja despacio. Trabaja el gemelo."),
-    "talones_flexionada": ("Talones con peso, rodilla flexionada", "Sentado, peso sobre las rodillas, levanta los talones. Trabaja el sóleo."),
-    "zancada_bulgara": ("Zancada búlgara", "Pie de atrás en un banco. Baja recto hasta que la rodilla de atrás casi toque el suelo."),
-    "plancha": ("Plancha", "Antebrazos y puntas de los pies. Cuerpo en línea, sin hundir la cadera."),
-    "sentadilla_pesada": ("Sentadilla pesada", "Pocas repeticiones con bastante peso y técnica limpia. Deja siempre una o dos sin hacer."),
-    "peso_muerto": ("Peso muerto", "Barra pegada a las piernas, espalda recta. Empuja el suelo y ponte de pie."),
-    "talones_pesados": ("Elevación de talones pesada", "De pie con peso. Sube fuerte y baja despacio."),
-    "pogos": ("Saltos de pogo", "Saltitos cortos con las rodillas casi rectas, rebotando con el tobillo."),
-    "escalon_salto": ("Escalón con salto", "Un pie en el escalón: empuja, salta y aterriza suave. Cambia de pierna."),
+    "sentadilla_goblet": _e("Sentadilla goblet", "cuadriceps gluteos",
+        "Piernas fuertes para empujar en las cuestas y aguantar el frenazo de cada paso cuesta abajo.",
+        ["Pies algo más abiertos que la cadera, puntas un poco hacia fuera y el peso pegado al pecho. Sin pesa, vale una mochila cargada.",
+         "Coge aire y lleva la cadera atrás y abajo hasta que los muslos queden casi paralelos al suelo, o hasta donde llegues sin levantar los talones.",
+         "Empuja el suelo con todo el pie y sube soltando el aire."],
+        "Que las rodillas no se metan hacia dentro: siguen la dirección de las puntas."),
+    "peso_muerto_rumano": _e("Peso muerto rumano", "isquios gluteos lumbar",
+        "Refuerza la parte de atrás del muslo, que frena la pierna justo antes de apoyar, y el empuje de cadera al subir.",
+        ["De pie, el peso en las manos y las rodillas un poco flexionadas. Se quedan así todo el rato.",
+         "Lleva la cadera atrás, como para cerrar una puerta con el culo. El peso baja rozando las piernas y la espalda sigue recta.",
+         "Cuando notes que tira detrás del muslo (suele ser bajo la rodilla), aprieta los glúteos y vuelve."],
+        "No es una sentadilla ni hay que tocar el suelo: si la espalda se redondea, has bajado demasiado."),
+    "talones_lentos": _e("Elevación de talones lenta", "gemelo soleo",
+        "Prepara el gemelo y el tendón de Aquiles, que absorben y devuelven el golpe en cada zancada.",
+        ["De pie, pies al ancho de la cadera y una mano en la pared para el equilibrio.",
+         "Sube de puntillas todo lo que puedas y aguanta un segundo arriba.",
+         "Baja contando 3 segundos hasta apoyar el talón."],
+        "No rebotes ni te quedes a medio camino. Si se queda fácil, hazlo a una pierna."),
+    "puente_una_pierna": _e("Puente de glúteo a una pierna", "gluteos isquios",
+        "Un glúteo fuerte evita que la cadera se hunda en cada apoyo y que la rodilla se vaya hacia dentro.",
+        ["Boca arriba, un pie apoyado cerca del culo y la otra pierna estirada en el aire.",
+         "Empuja con el talón y sube la cadera hasta alinear hombros, cadera y rodilla.",
+         "Aprieta un segundo arriba y baja despacio, sin llegar a descansar."],
+        "La cadera no se ladea ni se arquea la zona lumbar. Si no sale, empieza con los dos pies.", "por pierna"),
+    "plancha_lateral": _e("Plancha lateral", "oblicuos gluteos",
+        "Sujeta el tronco y la cadera de lado, para no bambolearte cuando llega el cansancio o el terreno se complica.",
+        ["Tumbado de lado, codo justo debajo del hombro y piernas estiradas.",
+         "Sube la cadera hasta que el cuerpo sea una línea recta de la cabeza a los pies.",
+         "Aguanta respirando y cambia de lado."],
+        "No dejes que la cadera caiga o se vaya atrás. Versión fácil: rodillas apoyadas.", "por lado"),
+    "sentadilla": _e("Sentadilla o prensa", "cuadriceps gluteos",
+        "Más fuerza máxima: cada zancada te cuesta un porcentaje menor de lo que puedes hacer.",
+        ["Barra sobre la parte alta de la espalda, no en el cuello, o siéntate en la prensa con los pies al ancho de la cadera.",
+         "Baja controlando en unos 2 segundos, con el abdomen apretado.",
+         "Sube con decisión empujando con todo el pie."],
+        "Antes de cargar peso, que la técnica salga limpia. No redondees la espalda."),
+    "talones_recta": _e("Talones con peso, rodilla recta", "gemelo",
+        "Fuerza de gemelo para propulsarte, sobre todo en las subidas.",
+        ["De pie con una mancuerna o una mochila cargada y una mano en la pared.",
+         "Con la rodilla estirada, sube de puntillas del todo.",
+         "Baja despacio. Si puedes, con la punta en un escalón para ganar recorrido."],
+        "Sin doblar la rodilla para darte impulso."),
+    "talones_flexionada": _e("Talones con peso, rodilla flexionada", "soleo",
+        "El sóleo es de los músculos que más fuerza hacen al correr; con la rodilla doblada se trabaja más.",
+        ["Sentado, las puntas apoyadas y un peso sobre los muslos, cerca de las rodillas.",
+         "Sube los talones todo lo que puedas.",
+         "Aguanta un segundo arriba y baja despacio."],
+        "Aquí se puede con bastante peso: si salen 15 sin esfuerzo, añade."),
+    "zancada_bulgara": _e("Zancada búlgara", "cuadriceps gluteos",
+        "Correr es ir saltando de una pierna a otra: esto iguala las dos y prepara las bajadas.",
+        ["De espaldas a un banco o una silla firme, apoya el empeine del pie de atrás.",
+         "Baja recto, con el peso en el pie de delante, hasta que la rodilla de atrás casi toque el suelo.",
+         "Sube empujando con la pierna de delante."],
+        "Si el talón de delante se levanta, da un paso más largo. Empieza sin peso.", "por pierna"),
+    "plancha": _e("Plancha", "abdomen",
+        "Un tronco firme para no encorvarte al final de las tiradas largas ni con la mochila de monte.",
+        ["Antebrazos en el suelo con los codos bajo los hombros.",
+         "Estira las piernas y apóyate en las puntas, con el cuerpo en línea recta.",
+         "Aprieta abdomen y glúteos y respira."],
+        "La cadera ni se hunde ni sube en pico. Versión fácil: rodillas apoyadas."),
+    "sentadilla_pesada": _e("Sentadilla pesada", "cuadriceps gluteos",
+        "Fuerza máxima, que ayuda a gastar menos al mismo ritmo.",
+        ["Haz antes 2 o 3 series de calentamiento subiendo el peso.",
+         "Baja controlando con el abdomen apretado.",
+         "Sube con toda la intención, aunque la barra vaya lenta."],
+        "Deja siempre 1 o 2 repeticiones sin hacer. Sin soportes de seguridad, no cargues a tope."),
+    "peso_muerto": _e("Peso muerto", "gluteos isquios lumbar",
+        "Fuerza de toda la cadena de atrás para subir con potencia.",
+        ["Barra sobre el medio del pie; agáchate y cógela con la espalda recta.",
+         "Empuja el suelo con los pies y ponte de pie con la barra pegada a las piernas.",
+         "Bájala controlando, llevando primero la cadera atrás."],
+        "La espalda recta manda más que el peso. Si es tu primera vez, que alguien te mire."),
+    "talones_pesados": _e("Elevación de talones pesada", "gemelo soleo",
+        "Un tendón de Aquiles más resistente y más rígido, que devuelve mejor cada impulso.",
+        ["De pie con bastante peso y una mano de apoyo.",
+         "Sube fuerte hasta arriba del todo.",
+         "Baja en 2 o 3 segundos."],
+        "Mejor menos peso que recortar el recorrido."),
+    "pogos": _e("Saltos de pogo", "gemelo soleo",
+        "Enseña al tobillo a rebotar como un muelle: menos tiempo en el suelo y zancada más barata.",
+        ["De pie, rodillas casi rectas y manos libres.",
+         "Da saltitos rápidos y bajos, empujando solo con el tobillo.",
+         "Cae sobre la parte delantera del pie y vuelve a salir enseguida."],
+        "Calienta antes y hazlos sobre suelo firme. Si molesta el Aquiles, déjalos."),
+    "escalon_salto": _e("Escalón con salto", "cuadriceps gluteos gemelo",
+        "Potencia a una pierna para las rampas y los escalones del monte.",
+        ["Un pie sobre un escalón o banco bajo y estable.",
+         "Empuja con esa pierna y salta hacia arriba.",
+         "Aterriza suave, doblando la rodilla, y repite. Luego la otra."],
+        "Prioriza aterrizar bien antes que saltar mucho.", "por pierna"),
 }
 
 RUTINAS = {
@@ -35,11 +113,17 @@ def rutina_de_fase(fase: str) -> str:
     return fase if fase in ("A", "B") else "C"
 
 
+NOTAS = {
+    "A": "Calienta 5 minutos. Descansa 1 minuto entre series. Peso que te deje hacer 2 o 3 repeticiones más: esta fase es para aprender el gesto.",
+    "B": "Calienta 5 minutos. Descansa 2 minutos entre series. Sube el peso cuando completes todas las repeticiones con buena técnica.",
+    "C": "Calienta 10 minutos. Descansa 2 o 3 minutos entre series. Primero los saltos, estando fresco, y después las pesas.",
+}
+
+
 def descripcion(clave: str) -> str:
-    return ", ".join(f"{EJERCICIOS[e][0]} {series}" for e, series in RUTINAS[clave][1]) + "."
+    return ", ".join(f"{EJERCICIOS[e]['nombre']} {series}" for e, series in RUTINAS[clave][1]) + "."
 
 
 def catalogo() -> dict:
-    return {k: {"titulo": titulo, "ejercicios": [{"id": e, "nombre": EJERCICIOS[e][0], "como": EJERCICIOS[e][1], "series": s}
-                                                 for e, s in lista]}
+    return {k: {"titulo": titulo, "nota": NOTAS[k], "ejercicios": [{"id": e, "series": series, **EJERCICIOS[e]} for e, series in lista]}
             for k, (titulo, lista) in RUTINAS.items()}
