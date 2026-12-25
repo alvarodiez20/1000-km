@@ -37,35 +37,32 @@ def _fold(line: str) -> str:
     return "\r\n ".join(out)
 
 
-def to_ics(plan: dict, path: Path, include_rest: bool = False) -> int:
-    name = plan["meta"]["proyecto"]
+def to_ics(name: str, weeks: list[dict], races: list[dict], path: Path) -> int:
+    """Calendario con las carreras y una nota por semana (el lunes). Nada asignado a días sueltos."""
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//{name}//ES", "CALSCALE:GREGORIAN", f"X-WR-CALNAME:{_esc(name)}"]
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    n = 0
-    for d in plan["days"]:
-        if d["type"] == "rest" and not include_rest:
-            continue
-        if d["type"] == "reserve" and d["role"] != "M0":
-            continue
-        day = dt.date.fromisoformat(d["date"])
-        nxt = day + dt.timedelta(days=1)
-        icon = {"run": "Correr", "strength": "Fuerza", "reserve": "Margen"}.get(d["type"], "Descanso")
-        km = f" {d['km']:g} km" if d["km"] else ""
-        summary = f"{icon}: {d['title']}{km}"
-        desc = f"Semana {d['week']} ({d['phase_name']}). {d['description']}"
+    events = []
+    for w in weeks:
+        km = f"{w['km_min']}-{w['km_max']} km" if "km_min" in w else w["carrera"]
+        desc = w["foco"] + (f" Salida larga orientativa: {w['larga_km']} km." if w["larga_km"] else "")
+        events.append((w["lunes"], "semana", f"Semana {w['semana']}: {km} orientativos" if "km_min" in w else f"Semana de {km}", desc))
+    for r in races:
+        climb = f", {r['desnivel_m']} m de subida" if r.get("desnivel_m") else ""
+        events.append((r["fecha"], "carrera", f"Carrera: {r['nombre']} {r['km']} km", f"{r.get('lugar', '')}. {r['km']} km{climb}."))
+    for date, kind, summary, desc in sorted(events):
+        day = dt.date.fromisoformat(date)
         lines += [
             "BEGIN:VEVENT",
-            f"UID:{d['date']}-{d['type']}@{name.lower().replace(' ', '-')}",
+            f"UID:{date}-{kind}@{name.lower().replace(' ', '-')}",
             f"DTSTAMP:{stamp}",
             f"DTSTART;VALUE=DATE:{day.strftime('%Y%m%d')}",
-            f"DTEND;VALUE=DATE:{nxt.strftime('%Y%m%d')}",
+            f"DTEND;VALUE=DATE:{(day + dt.timedelta(days=1)).strftime('%Y%m%d')}",
             f"SUMMARY:{_esc(summary)}",
             f"DESCRIPTION:{_esc(desc)}",
             "TRANSP:TRANSPARENT",
             "END:VEVENT",
         ]
-        n += 1
     lines.append("END:VCALENDAR")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\r\n".join(_fold(l) for l in lines) + "\r\n", encoding="utf-8")
-    return n
+    return len(events)

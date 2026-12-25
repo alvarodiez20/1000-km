@@ -2,7 +2,7 @@ import datetime as dt
 
 import pytest
 
-from mil import analysis, exports, planner as P, store
+from mil import analysis, exports, planner as P, store, weekly
 from mil.demo import fake_activities
 from mil.replan import replan
 
@@ -19,7 +19,6 @@ def test_summary_and_spike_alert(cfg):
     assert s["hecho_km"] == 14.0 and s["faltan_km"] == 986.0
     assert any("más que tu carrera más larga" in a["texto"] for a in s["alertas"])
     assert s["semanas"][0]["shares"]["easy"] == pytest.approx(600 / 750)
-    assert len(s["proximos_7_dias"]) == 7
 
 
 def test_status_before_start(cfg):
@@ -96,9 +95,10 @@ def test_store_idempotent(tmp_path):
 
 def test_exports(cfg, tmp_path):
     plan = P.generate_plan(cfg)
-    n = exports.to_ics(plan, tmp_path / "x.ics")
+    weeks = weekly.guide(cfg, plan, [], dt.date(2026, 12, 25), 160)
+    n = exports.to_ics("MIL", weeks, weekly.races(cfg), tmp_path / "x.ics")
     txt = (tmp_path / "x.ics").read_bytes()
-    assert txt.startswith(b"BEGIN:VCALENDAR") and txt.count(b"BEGIN:VEVENT") == n > 250
+    assert txt.startswith(b"BEGIN:VCALENDAR") and txt.count(b"BEGIN:VEVENT") == n == len(weeks) + len(weekly.races(cfg))
     assert all(len(l) <= 75 for l in txt.split(b"\r\n"))
     exports.to_csv(plan, tmp_path / "x.csv")
     assert (tmp_path / "x.csv").read_text(encoding="utf-8").count("\n") == 367

@@ -189,7 +189,6 @@ def summarize(cfg: dict, plan: dict, acts: list[dict], wellness: dict, profile: 
             z4[i] += v
     sh4 = intensity_shares(z4)
 
-    upcoming = [r for r in plan["days"] if today <= to_date(r["date"]) <= today + dt.timedelta(days=6)]
     last_runs = [{"date": a["date"], "km": round(a["distance_km"], 2), "pace_s_km": a.get("pace_s_km"), "avg_hr": a.get("avg_hr")}
                  for a in mine[-8:][::-1]]
 
@@ -212,7 +211,6 @@ def summarize(cfg: dict, plan: dict, acts: list[dict], wellness: dict, profile: 
         "estado": status,
         "semanas": weeks_out, "acumulado": cum,
         "intensidad_4_semanas": {k: round(v, 3) for k, v in sh4.items()} if sh4 else None,
-        "proximos_7_dias": [{k: r[k] for k in ("date", "weekday", "type", "title", "km", "duration_min", "zone", "description")} for r in upcoming],
         "ultimas_carreras": last_runs,
         "calendario": calendar_days(acts, diary or {}, start.replace(day=1), today),
         "alertas": alerts + flags,

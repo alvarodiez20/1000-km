@@ -1,6 +1,6 @@
-"""Coach por reglas: comenta cada carrera y da el consejo del momento. Sin IA ni servicios externos.
+"""Coach por reglas: comenta lo que ya has corrido, sin decirte qué hacer cada día. Sin IA ni servicios externos.
 
-Se calcula al construir el panel (`mil build`) a partir de las carreras, su detalle y el plan.
+Se calcula al construir el panel (`mil build`) a partir de las carreras y su detalle.
 No es consejo médico: son reglas sencillas de entrenamiento.
 """
 
@@ -9,7 +9,7 @@ from __future__ import annotations
 import datetime as dt
 
 from .planner import PASO, SPIKE
-from .util import DIAS_LARGO, fmt_pace, to_date
+from .util import fmt_pace, to_date
 
 CADENCIA_BAJA = 160
 
@@ -58,18 +58,9 @@ def _mean(rows: list, i: int) -> float | None:
     return sum(x * d for x, d in vals) / w if w else None
 
 
-def review_run(run: dict, detail: dict | None, previous: list[dict], planned: dict | None, ceiling: int) -> dict:
+def review_run(run: dict, detail: dict | None, previous: list[dict], ceiling: int) -> dict:
     points: list[dict] = []
     km = run["distance_km"]
-
-    if planned and planned.get("km"):
-        ratio = km / planned["km"]
-        if ratio > 1.25:
-            points.append(_point("ojo", f"Tocaban {_km(planned['km'])} km y has hecho {_km(km)}. El plan ya sube poco a poco: no hace falta adelantarlo."))
-        elif ratio < 0.75:
-            points.append(_point("info", f"Tocaban {_km(planned['km'])} km y has hecho {_km(km)}. No pasa nada, y no los sumes a la siguiente."))
-        else:
-            points.append(_point("bien", f"Distancia en línea con el plan ({_km(planned['km'])} km)."))
 
     lo = to_date(run["date"]) - dt.timedelta(days=30)
     prev = [a["distance_km"] for a in previous if to_date(a["date"]) >= lo]
@@ -111,35 +102,13 @@ def review_run(run: dict, detail: dict | None, previous: list[dict], planned: di
     return {"nivel": nivel, "puntos": points, "fuerte": above is not None and above > 0.3}
 
 
-def advice(plan: dict, acts: list[dict], reviews: dict, diary: dict, today: dt.date, ceiling: int,
-           key_of) -> list[dict]:
-    """Consejos para hoy, del más urgente al más general. `key_of(run)` da la clave de su comentario."""
+def advice(acts: list[dict], reviews: dict, today: dt.date, ceiling: int, key_of) -> list[dict]:
+    """Observaciones generales. `key_of(run)` da la clave de su comentario."""
     out: list[dict] = []
     runs = sorted((a for a in acts if to_date(a["date"]) <= today), key=lambda a: a.get("start") or a["date"])
-    ran = {a["date"] for a in runs}
-    plan_runs = [d for d in plan["days"] if d["type"] == "run"]
-    yesterday = (today - dt.timedelta(days=1)).isoformat()
-
-    for d in plan_runs:
-        if d["date"] == yesterday and yesterday not in ran:
-            why = " y fuiste a escalar" if yesterday in (diary.get("escalada") or []) else ""
-            out.append(_point("info", f"Ayer tocaban {_km(d['km'])} km{why}. No los recuperes de golpe: sigue el plan desde la próxima sesión."))
-
-    if runs and (today - to_date(runs[-1]["date"])).days > 7:
-        out.append(_point("ojo", "Llevas más de una semana sin correr: vuelve con un rodaje corto y muy fácil antes de retomar el plan."))
-
+    if runs and (today - to_date(runs[-1]["date"])).days > 10:
+        out.append(_point("info", "Hace más de diez días de tu última carrera: cuando te apetezca volver, empieza corto y suave."))
     hard = sum(bool(reviews.get(key_of(a), {}).get("fuerte")) for a in runs[-3:])
     if hard >= 2:
         out.append(_point("ojo", f"{hard} de tus últimas 3 carreras fueron fuertes. Ahora mismo lo que más te hace mejorar es rodar despacio: menos de {ceiling} lpm."))
-
-    plan_ceiling = plan["meta"]["zonas_fc"]["techo_facil"]
-    if abs(plan_ceiling - ceiling) > 3:
-        out.append(_point("info", f"El plan aún marca {plan_ceiling} lpm como techo fácil, pero con tus datos actuales de Garmin salen {ceiling}. Ejecuta `mil replan` para actualizarlo, y confirma tu umbral con el test de 30 minutos."))
-
-    for d in plan_runs:
-        day = to_date(d["date"])
-        if day >= today and d["date"] not in ran:
-            when = "Hoy" if day == today else "Mañana" if (day - today).days == 1 else "El " + DIAS_LARGO[day.weekday()]
-            out.append(_point("bien", f"{when} toca {d['title'].lower()}: {_km(d['km'])} km en {d['zone'] or 'Z2'}, por debajo de {ceiling} lpm si es fácil."))
-            break
     return out

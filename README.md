@@ -10,14 +10,14 @@ Mil kilómetros, un año, cada día suma.
 uv venv && source .venv/bin/activate
 uv pip install -e ".[garmin,dev]"
 pytest -q                      # 35 pruebas, deben pasar
-mil plan                        # genera plan/plan.json, plan.csv y mil-km.ics
+mil plan                        # genera plan/plan.json, plan.csv y mil-km.ics (carreras y semanas)
 mil garmin-login                # UNA vez: email, contraseña y código MFA. Solo se guardan tokens
 mil sync --dias 60              # primera descarga: últimos 60 días
 mil replan                      # (opcional) ajusta el plan a tu nivel real
 mil build && python -m http.server -d docs 8000   # panel en http://localhost:8000
 ```
 
-Importa `plan/mil-km.ics` en Google Calendar o Apple Calendar para ver cada sesión en tu agenda.
+Importa `plan/mil-km.ics` en Google Calendar o Apple Calendar para tener las carreras y una nota orientativa por semana.
 
 Antes de `mil plan`, edita `config.yaml`: si sabes tu 5K reciente, tu FC máxima o cuánto corres hoy por semana (`km_semana_actual`, por defecto 12), el plan queda calibrado desde el primer día. Lo que Garmin conozca tiene prioridad sobre lo que pongas, salvo `forzar: true`.
 
@@ -27,7 +27,11 @@ En el panel, pulsa una carrera (en la lista o en el calendario) para ver lo que 
 
 No se guardan GPS, lugar, nombre de la actividad ni Body Battery. Sí se publica el resto, incluida la curva de pulso.
 
-El coach comenta cada carrera (distancia frente al plan, intensidad, reparto del ritmo, deriva del pulso, cadencia) y da el consejo del día. Son reglas en `src/mil/coach.py`, se calculan en `mil build` y no envían nada a ningún servicio. No es consejo médico.
+El coach comenta cada carrera (subidas bruscas de distancia, intensidad, reparto del ritmo, deriva del pulso, cadencia), sin decirte qué tocaba ni qué toca. Son reglas en `src/mil/coach.py`, se calculan en `mil build` y no envían nada a ningún servicio. No es consejo médico.
+
+## Guía semanal y carreras
+
+El panel no asigna sesiones a días concretos. Cada semana enseña un margen de kilómetros, una salida larga orientativa y un par de ideas. Las carreras se apuntan en `carreras:` de `config.yaml` (nombre, lugar, fecha, km y desnivel): salen en el calendario y la salida larga de la guía crece poco a poco hacia ellas, con descarga antes y después. El plan de abajo se sigue usando por dentro para medir el avance hacia los 1000 km.
 
 ## El plan
 

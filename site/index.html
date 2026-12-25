@@ -148,26 +148,18 @@
   .ev { font-size: 11.5px; font-weight: 600; line-height: 1.3; border-radius: 6px; padding: 2px 5px; white-space: nowrap; overflow: hidden; }
   .ev.run { background: var(--brand-soft); color: var(--brand-ink); }
   .ev.climb { background: var(--climb-soft); color: var(--climb); }
+  .ev.race { background: var(--brand); color: #fff; white-space: normal; }
+  .cell.future .ev.race { opacity: 1; }
+  .weeks { display: grid; gap: 6px; margin-top: 8px; }
+  .wk { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 9px 12px; border-radius: 12px; background: var(--sunk); font-size: 13.5px; }
+  .wk small { color: var(--ink2); }
+  .wk b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wk.race { background: var(--brand-soft); }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0; }
+  .tips { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
+  .tips li { margin: 4px 0; }
   .ev.off { background: var(--surface); color: var(--ink2); }
   .calsum { margin-top: 10px; font-size: 13px; color: var(--ink2); }
-
-  /* próximos días */
-  .days { display: grid; gap: 8px; margin-top: 6px; }
-  .day { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 2px 14px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--sunk); border: 1px solid transparent; position: relative; }
-  .day.today { background: var(--brand-soft); border-color: color-mix(in srgb, var(--brand) 35%, transparent); }
-  .day .date { grid-row: 1 / 3; text-align: center; line-height: 1.05; }
-  .day .date small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); }
-  .day .date b { font-family: var(--display); font-size: 26px; font-weight: 700; }
-  .day.today .date small { color: var(--brand-ink); }
-  .day .what { font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; }
-  .day .what .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-  .day .desc { color: var(--ink2); font-size: 13px; grid-column: 2 / 4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .day .km { font-family: var(--display); font-weight: 700; font-size: 20px; text-align: right; white-space: nowrap; }
-  .day .km small { font-family: var(--body); font-size: 12px; color: var(--ink2); font-weight: 500; margin-left: 2px; }
-  .day.rest { background: transparent; border: 1px dashed var(--axis); padding-top: 6px; padding-bottom: 6px; }
-  .day.rest .what { color: var(--ink2); font-weight: 500; }
-  .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--surface); color: var(--ink2); border: 1px solid var(--ring); white-space: nowrap; }
-  .badge.hoy { background: var(--brand); color: #fff; border-color: transparent; }
 
   /* zonas */
   .zones { display: grid; gap: 6px; margin-top: 10px; }
@@ -259,7 +251,6 @@
     .cell { min-height: 62px; padding: 4px 2px; align-items: center; border-radius: 9px; }
     .ev { font-size: 10px; padding: 1px 3px; max-width: 100%; }
     .ev .long { display: none; }
-    .day { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 10px; }
     .sync { font-size: 12px; }
   }
   @media (min-width: 481px) { .ev .short { display: none; } }
@@ -322,10 +313,10 @@
 
   <section class="card">
     <header>
-      <div><h2>Calendario</h2><div class="sub">Lo que has hecho cada día</div></div>
+      <div><h2>Calendario</h2><div class="sub">Lo que has hecho y las carreras que vienen</div></div>
       <div class="calnav"><button type="button" id="cal-prev" aria-label="Mes anterior">‹</button><b id="cal-month" aria-live="polite"></b><button type="button" id="cal-next" aria-label="Mes siguiente">›</button></div>
     </header>
-    <div class="legend"><span><i class="sw" style="background:var(--brand)"></i>Carrera</span><span><i class="sw" style="background:var(--climb)"></i>Escalada</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--sunk) 0 2px,var(--ink3) 2px 3px)"></i>Parón</span></div>
+    <div class="legend"><span><i class="sw" style="background:var(--brand-soft);outline:1px solid var(--brand)"></i>Salida</span><span><i class="sw" style="background:var(--brand)"></i>Carrera apuntada</span><span><i class="sw" style="background:var(--climb)"></i>Escalada</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--sunk) 0 2px,var(--ink3) 2px 3px)"></i>Parón</span></div>
     <div class="cal" id="cal"></div>
     <div class="calsum num" id="cal-sum"></div>
   </section>
@@ -349,8 +340,8 @@
 
   <div class="cols">
     <section class="card">
-      <header><div><h2>Próximos 7 días</h2><div class="sub">Lo que toca, con zona y duración</div></div></header>
-      <div class="days" id="next"></div>
+      <header><div><h2>Esta semana</h2><div class="sub">Orientación, no obligación: tú decides cuándo sales</div></div></header>
+      <div id="guide"></div>
     </section>
     <section class="card">
       <header><div><h2>Zonas y ritmos</h2><div class="sub" id="zsub"></div></div></header>
@@ -401,7 +392,6 @@
 "use strict";
 const NS = "http://www.w3.org/2000/svg";
 const MESES = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-const DIAS = { lunes: "lun", martes: "mar", "miércoles": "mié", jueves: "jue", viernes: "vie", "sábado": "sáb", domingo: "dom" };
 const FASES = { A: "Base aeróbica", B: "Umbral", C: "Potencia aeróbica", D: "Específica", E: "Final", R: "Margen" };
 const $ = (id) => document.getElementById(id);
 let S = null;
@@ -550,8 +540,10 @@ let calMonth = null; // meses desde el año 0
 const monthIndex = (iso) => Number(iso.slice(0, 4)) * 12 + Number(iso.slice(5, 7)) - 1;
 function chip(cls, long, short) { const e = h("div", { class: "ev " + cls }); e.append(h("span", { class: "long" }, long), h("span", { class: "short" }, short)); return e; }
 function renderCal() {
-  const first = monthIndex(S.inicio), last = Math.max(first, monthIndex(S.hoy < S.fin ? S.hoy : S.fin));
-  calMonth = Math.max(first, Math.min(last, calMonth == null ? last : calMonth));
+  const goals = S.objetivos || [];
+  const first = monthIndex(S.inicio), current = Math.max(first, monthIndex(S.hoy < S.fin ? S.hoy : S.fin));
+  const last = Math.max(current, ...goals.map(g => monthIndex(g.fecha)));
+  calMonth = Math.max(first, Math.min(last, calMonth == null ? current : calMonth));
   const year = Math.floor(calMonth / 12), month = calMonth % 12;
   $("cal-month").textContent = MESES_LARGOS[month] + " " + year;
   $("cal-prev").disabled = calMonth === first; $("cal-next").disabled = calMonth === last;
@@ -566,6 +558,7 @@ function renderCal() {
     const cell = h("div", { class: "cell" + (iso > S.hoy ? " future" : "") + (iso === S.hoy ? " today" : "") + (d.paron ? " paron" : "") });
     cell.append(h("div", { class: "n num" }, String(n)));
     const what = [];
+    for (const g of goals.filter(g => g.fecha === iso)) { cell.append(chip("race", g.nombre + " " + g.km + " km", g.km + "k")); what.push(g.nombre + ", " + g.km + " km"); }
     if (d.km) {
       sum.runs += d.carreras; sum.km += d.km;
       cell.append(chip("run", fmt(d.km, 1) + " km", fmt(d.km, 1)));
@@ -586,7 +579,7 @@ function renderCal() {
     box.append(cell);
   }
   const pl = (n, one, many) => n + " " + (n === 1 ? one : many);
-  $("cal-sum").textContent = [pl(sum.runs, "carrera", "carreras") + " (" + fmt(sum.km, 1) + " km)", pl(sum.climbs, "día de escalada", "días de escalada"), pl(sum.off, "día de parón", "días de parón")].join(" · ");
+  $("cal-sum").textContent = [pl(sum.runs, "salida", "salidas") + " (" + fmt(sum.km, 1) + " km)", pl(sum.climbs, "día de escalada", "días de escalada"), pl(sum.off, "día de parón", "días de parón")].join(" · ");
 }
 $("cal-prev").addEventListener("click", () => { calMonth--; renderCal(); });
 $("cal-next").addEventListener("click", () => { calMonth++; renderCal(); });
@@ -784,28 +777,41 @@ function renderInt() {
   sv("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, fdate(lastW.monday));
 }
 
-/* ------------------------------------------------------------ próximos días, zonas, carreras, recuperación */
-function renderNext() {
-  const box = $("next"); box.replaceChildren();
-  if (!S.proximos_7_dias.length) { box.append(h("div", { class: "empty" }, "No hay sesiones planificadas en los próximos 7 días.")); return; }
-  for (const r of S.proximos_7_dias) {
-    const isToday = r.date === S.hoy;
-    const row = h("div", { class: "day" + (isToday ? " today" : "") + (r.type === "rest" ? " rest" : "") });
-    const dt = h("div", { class: "date" }); dt.append(h("small", null, isToday ? "hoy" : (DIAS[r.weekday] || r.weekday.slice(0, 3))), h("b", { class: "num" }, String(Number(r.date.slice(8)))));
-    const what = h("div", { class: "what" });
-    const col = r.type === "run" ? "var(--brand)" : r.type === "strength" ? "var(--force)" : "var(--axis)";
-    const dot = h("span", { class: "dot" }); dot.style.background = col;
-    what.append(dot, h("span", null, r.title));
-    const right = h("div");
-    if (r.type === "run" && r.km) right.append(withUnit("km num", fmt(r.km, 1), "km"));
-    else if (r.type === "strength") right.append(h("span", { class: "badge" }, r.duration_min + " min"));
-    else if (r.type === "reserve") right.append(h("span", { class: "badge" }, "margen"));
-    row.append(dt, what, right);
-    if (r.type === "run") {
-      const d = h("div", { class: "desc" }); d.textContent = [r.zone, r.duration_min ? r.duration_min + " min" : "", r.description].filter(Boolean).join(" · ");
-      row.append(d);
-    } else if (r.type !== "rest" && r.description) row.append(h("div", { class: "desc" }, r.description));
-    box.append(row);
+/* ------------------------------------------------------------ guía semanal, zonas, carreras, recuperación */
+let allWeeks = false;
+function renderGuide() {
+  const box = $("guide"); box.replaceChildren();
+  const weeks = S.guia || [];
+  const goals = (S.objetivos || []).filter(g => g.fecha >= S.hoy);
+  if (goals.length) {
+    const g = h("div", { class: "goals" });
+    for (const r of goals) {
+      const e = h("div", { class: "pace" }), days = Math.round((t(r.fecha) - t(S.hoy)) / dayMs);
+      e.append(h("div", { class: "l" }, r.nombre + " · " + fshort(r.fecha)), withUnit("v num", r.km + " km", r.desnivel_m ? " +" + fmt(r.desnivel_m) + " m" : ""), h("div", { class: "l" }, days === 0 ? "es hoy" : "en " + days + " días"));
+      g.append(e);
+    }
+    box.append(g);
+  }
+  if (!weeks.length) { box.append(h("div", { class: "empty" }, "Sin guía para esta semana.")); return; }
+  const range = (w) => w.km_min == null ? "carrera" : w.km_min + "-" + w.km_max + " km";
+  const [now, ...rest] = weeks;
+  const head = h("div", { class: "pace" });
+  head.append(h("div", { class: "l" }, "Referencia de la semana"), h("div", { class: "v num" }, range(now)));
+  if (now.hecho_km != null) head.append(h("div", { class: "l" }, "Llevas " + fmt(now.hecho_km, 1) + " km en " + now.hecho_tiempo));
+  const tips = h("ul", { class: "tips" });
+  for (const x of now.consejos || []) tips.append(h("li", null, x));
+  box.append(head, h("div", { class: "sub" }, now.foco), tips, h("h3", null, "Semanas siguientes"));
+  const list = h("div", { class: "weeks" });
+  for (const w of allWeeks ? rest : rest.slice(0, 3)) {
+    const e = h("div", { class: "wk" + (w.carrera ? " race" : "") });
+    e.append(h("small", null, fshort(w.lunes)), h("span", null, w.foco + (w.larga_km ? " Larga de ~" + w.larga_km + " km." : "")), h("b", null, range(w)));
+    list.append(e);
+  }
+  box.append(list);
+  if (rest.length > 3) {
+    const more = h("button", { type: "button", class: "btn more" }, allWeeks ? "Ver menos" : "Ver todas hasta " + (goals.length ? goals[goals.length - 1].nombre : "el final"));
+    more.addEventListener("click", () => { allWeeks = !allWeeks; renderGuide(); });
+    box.append(more);
   }
 }
 function renderZones() {
@@ -1059,7 +1065,7 @@ function renderWell() {
 }
 
 function renderCharts() { renderCum(); renderWeek(); renderInt(); renderWell(); }
-function renderAll() { renderTop(); renderCal(); renderNext(); renderZones(); renderRuns(); renderCoach(); renderCharts(); }
+function renderAll() { renderTop(); renderCal(); renderGuide(); renderZones(); renderRuns(); renderCoach(); renderCharts(); }
 
 fetch("summary.json", { cache: "no-store" }).then(r => r.json()).then(j => {
   S = j; renderAll(); syncHash();

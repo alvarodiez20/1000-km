@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from . import analysis, coach, detail, exports, store
+from . import analysis, coach, detail, exports, store, weekly
 from . import zones as Z
 from .planner import generate_plan, resolve_profile
 from .replan import replan as do_replan
@@ -28,11 +28,17 @@ def load_cfg(root: Path) -> dict:
     return yaml.safe_load(p.read_text(encoding="utf-8"))
 
 
-def write_plan_files(plan: dict, root: Path) -> None:
+def easy_ceiling(cfg: dict, root: Path) -> int:
+    eff = resolve_profile(cfg, store.load_profile(root))
+    return Z.hr_zones(eff["fc_max"], eff["fc_reposo"], eff["fc_umbral"], eff["edad"]).easy_ceiling
+
+
+def write_plan_files(plan: dict, root: Path, cfg: dict) -> None:
     P = store.paths(root)
     write_json(P["plan"], plan)
     exports.to_csv(plan, root / "plan" / "plan.csv")
-    n = exports.to_ics(plan, root / "plan" / "mil-km.ics")
+    weeks = weekly.guide(cfg, plan, store.load_activities(root), dt.date.today(), easy_ceiling(cfg, root))
+    n = exports.to_ics(plan["meta"]["proyecto"], weeks, weekly.races(cfg), root / "plan" / "mil-km.ics")
     print(f"Plan escrito: plan/plan.json, plan/plan.csv y plan/mil-km.ics ({n} eventos).")
 
 
@@ -55,7 +61,7 @@ def cmd_plan(a, root: Path, cfg: dict) -> None:
     if existing and existing["meta"].get("replan") and not a.forzar:
         sys.exit("Ya hay un replan guardado. Usa --forzar para regenerar el plan desde cero (se pierde el replan).")
     plan = generate_plan(cfg, store.load_profile(root))
-    write_plan_files(plan, root)
+    write_plan_files(plan, root, cfg)
     print_plan_header(plan)
 
 
@@ -200,7 +206,7 @@ def cmd_replan(a, root: Path, cfg: dict) -> None:
     if not old:
         sys.exit("Primero genera el plan con `mil plan`.")
     plan = do_replan(cfg, old, store.load_activities(root), store.load_profile(root), dt.date.today())
-    write_plan_files(plan, root)
+    write_plan_files(plan, root, cfg)
     print_plan_header(plan)
     r = plan["meta"]["replan"]
     print(f"Replan desde {r['desde']}: llevas {r['km_hechos']} km, faltan {r['km_restantes']} km; base semanal {r['km_semana_base']} km.")
@@ -238,30 +244,30 @@ def cmd_detalles(a, root: Path, cfg: dict) -> None:
         print("No disponible:", "; ".join(sorted(set(log))))
 
 
-def panel_runs(root: Path, cfg: dict, today: dt.date) -> tuple[list[dict], dict, list[dict]]:
-    """Todas las carreras para el panel (la más reciente primero), sus ficheros de detalle y el consejo."""
+def panel_runs(root: Path, cfg: dict, today: dt.date) -> tuple[list[dict], dict, dict]:
+    """Todas las carreras para el panel (la más reciente primero), sus ficheros de detalle y el resto de datos propios."""
     plan = read_json(store.paths(root)["plan"])
     types = set(cfg.get("tipos_actividad") or [])
     acts = sorted((x for x in store.load_activities(root) if not types or x["type"] in types),
                   key=lambda x: x.get("start") or x["date"])
-    eff = resolve_profile(cfg, store.load_profile(root))
-    ceiling = Z.hr_zones(eff["fc_max"], eff["fc_reposo"], eff["fc_umbral"], eff["edad"]).easy_ceiling
-    planned = {d["date"]: d for d in plan["days"] if d["type"] == "run"}
+    ceiling = easy_ceiling(cfg, root)
     key_of = lambda x: detail.detail_key(x.get("start") or x["date"])
 
     runs, details, reviews = [], {}, {}
     for i, x in enumerate(acts):
         key = key_of(x)
         det = read_json(store.paths(root)["details"] / f"{key}.json") if x.get("start") else None
-        reviews[key] = coach.review_run(x, det, acts[:i], planned.get(x["date"]), ceiling)
+        reviews[key] = coach.review_run(x, det, acts[:i], ceiling)
         if det:
             details[key] = det
         runs.append({"clave": key, "date": x["date"], "start": x.get("start"), "type": x["type"], "source": x.get("source"),
                      "km": round(x["distance_km"], 2), "duracion_s": x.get("duration_s"), "pace_s_km": x.get("pace_s_km"),
                      "avg_hr": x.get("avg_hr"), "max_hr": x.get("max_hr"), "elev_gain_m": x.get("elev_gain_m"),
                      "calories": x.get("calories"), "vo2max": x.get("vo2max"), "detalle": bool(det), "coach": reviews[key]})
-    advice = coach.advice(plan, acts, reviews, store.load_diary(root), today, ceiling, key_of)
-    return runs[::-1], details, advice
+    extra = {"coach": coach.advice(acts, reviews, today, ceiling, key_of),
+             "guia": weekly.guide(cfg, plan, acts, today, ceiling),
+             "objetivos": weekly.races(cfg)}
+    return runs[::-1], details, extra
 
 
 def cmd_build(a, root: Path, cfg: dict) -> None:
@@ -269,11 +275,11 @@ def cmd_build(a, root: Path, cfg: dict) -> None:
     out = root / "docs"
     out.mkdir(exist_ok=True)
     shutil.copy(SITE_SRC / "index.html", out / "index.html")
-    runs, details, advice = panel_runs(root, cfg, dt.date.today())
+    runs, details, extra = panel_runs(root, cfg, dt.date.today())
     shutil.rmtree(out / "detalle", ignore_errors=True)
     for key, det in details.items():
         write_json(out / "detalle" / f"{key}.json", det)
-    write_json(out / "summary.json", {**s, "carreras": runs, "coach": advice})
+    write_json(out / "summary.json", {**s, "carreras": runs, **extra})
     print(f"Panel en {out}/ (con bienestar: {s['con_bienestar']}). Ábrelo con: python -m http.server -d docs 8000")
 
 

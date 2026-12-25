@@ -18,6 +18,19 @@ corredor:
   km_semana_actual: 12      # cuánto corres ahora por semana (semana 1 del plan)
   carrera_larga_reciente_km: null   # tu tirada más larga de los últimos 30 días (por defecto 40% de la semana 1)
 
+# Carreras apuntadas: salen en el calendario y la guía semanal prepara la salida larga hacia ellas.
+carreras:
+  - nombre: Trail Haciendo Sed
+    lugar: Poza de la Sal
+    fecha: 2027-02-14
+    km: 12
+    desnivel_m: 575
+  - nombre: TransPineda
+    lugar: Pineda de la Sierra
+    fecha: 2027-05-01
+    km: 21
+    desnivel_m: 1200
+
 # Días de la semana: lun mar mie jue vie sab dom
 dias:
   correr_3: [mar, jue, dom]

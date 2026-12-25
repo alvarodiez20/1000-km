@@ -1,6 +1,6 @@
 import datetime as dt
 
-from mil import coach, detail
+from mil import coach, detail, planner, weekly
 
 
 def test_detail_never_keeps_location_or_names():
@@ -23,18 +23,30 @@ def test_detail_key_matches_across_sources():
     assert detail.detail_key("2026-12-23 16:10:21") == detail.detail_key("2026-12-23T16:10:48") == "2026-12-23T1610"
 
 
-def test_coach_flags_a_hard_easy_run():
+def test_coach_flags_a_hard_run_without_prescribing():
     run = {"date": "2026-12-23", "distance_km": 6.0, "hr_zone_s": [0, 100, 500, 400, 0]}
-    r = coach.review_run(run, None, [], {"km": 4.0}, 160)
+    r = coach.review_run(run, None, [], 160)
     assert r["fuerte"] and r["nivel"] == "ojo"
-    assert any("Tocaban 4,0 km" in p["texto"] for p in r["puntos"])
+    assert not any("Tocaba" in p["texto"] for p in r["puntos"])
+    runs = [run, {**run, "date": "2026-12-24"}]
+    out = coach.advice(runs, {x["date"]: r for x in runs}, dt.date(2026, 12, 25), 160, lambda a: a["date"])
+    assert len(out) == 1 and "rodar despacio" in out[0]["texto"]
 
 
-def test_coach_advice_after_skipped_run_and_climbing():
-    plan = {"meta": {"zonas_fc": {"techo_facil": 160}}, "days": [
-        {"date": "2026-12-24", "type": "run", "km": 4.5, "title": "Rodaje", "zone": "Z2"},
-        {"date": "2026-12-27", "type": "run", "km": 5.5, "title": "Tirada larga", "zone": "Z2"}]}
-    out = coach.advice(plan, [{"date": "2026-12-23"}], {}, {"escalada": ["2026-12-24"]}, dt.date(2026, 12, 25), 160,
-                       lambda a: a["date"])
-    assert "escalar" in out[0]["texto"]
-    assert out[-1]["texto"].startswith("El domingo toca tirada larga")
+def test_weekly_guide_builds_towards_each_race(cfg):
+    plan = planner.generate_plan(cfg)
+    cfg = {**cfg, "carreras": [{"nombre": "Corta", "fecha": dt.date(2027, 2, 14), "km": 12, "desnivel_m": 575},
+                               {"nombre": "Larga", "fecha": "2027-05-01", "km": 21, "desnivel_m": 1200}]}
+    acts = [{"date": "2026-12-23", "distance_km": 6.0, "duration_s": 2375}]
+    weeks = weekly.guide(cfg, plan, acts, dt.date(2026, 12, 25), 160)
+    by_monday = {w["lunes"]: w for w in weeks}
+    assert weeks[0]["hecho_km"] == 6.0 and weeks[0]["consejos"]
+    assert by_monday["2027-02-08"]["carrera"] == "Corta" and by_monday["2027-02-15"]["tipo"] == "recuperar"
+    assert by_monday["2027-04-26"]["carrera"] == "Larga"
+    longs = [w["larga_km"] for w in weeks if w["tipo"] in ("preparar", "descarga")]
+    assert max(longs) == 18
+    steps = [b["larga_km"] - a["larga_km"] for a, b in zip(weeks, weeks[1:])
+             if a["tipo"] == b["tipo"] == "preparar"]
+    assert max(steps) <= 2
+    climbs = [w["desnivel_m"] for w in weeks if w["tipo"] == "preparar"]
+    assert climbs[0] <= 100 and max(climbs) == 780

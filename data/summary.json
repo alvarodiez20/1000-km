@@ -368,7 +368,7 @@
   },
   "faltan_km": 932.7,
   "fin": "2027-11-23",
-  "generado": "2026-12-25T12:39:18",
+  "generado": "2026-12-25T12:56:01",
   "hecho_km": 67.3,
   "hoy": "2026-12-25",
   "inicio": "2026-11-23",
@@ -444,78 +444,6 @@
     }
   },
   "plan_hasta_hoy_km": 60.0,
-  "proximos_7_dias": [
-    {
-      "date": "2026-12-25",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "viernes",
-      "zone": ""
-    },
-    {
-      "date": "2026-12-26",
-      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
-      "duration_min": 0,
-      "km": 0.0,
-      "title": "Descanso",
-      "type": "rest",
-      "weekday": "sábado",
-      "zone": ""
-    },
-    {
-      "date": "2026-12-27",
-      "description": "5.5 km en zona 2 (FC hasta 146 lpm) o a ritmo de conversación. Ritmo orientativo 6:38 a 7:18 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Constante, sin acelerar al final. Lleva agua si pasas de 75 min.",
-      "duration_min": 38,
-      "km": 5.5,
-      "title": "Tirada larga",
-      "type": "run",
-      "weekday": "domingo",
-      "zone": "Z2"
-    },
-    {
-      "date": "2026-12-28",
-      "description": "Descanso activo: paseo, movilidad suave y sueño largo.",
-      "duration_min": 0,
-      "km": 0.0,
-      "title": "Descanso",
-      "type": "rest",
-      "weekday": "lunes",
-      "zone": ""
-    },
-    {
-      "date": "2026-12-29",
-      "description": "4.5 km en zona 2 (FC hasta 160 lpm) o a ritmo de conversación. Ritmo orientativo 6:05 a 6:42 /km: manda la FC y las sensaciones, el ritmo es una consecuencia. Al final, 6 rectas de 20 s rápidas pero relajadas, andando 60 a 90 s entre ellas.",
-      "duration_min": 29,
-      "km": 4.5,
-      "title": "Rodaje fácil con rectas",
-      "type": "run",
-      "weekday": "martes",
-      "zone": "Z2"
-    },
-    {
-      "date": "2026-12-30",
-      "description": "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s.",
-      "duration_min": 25,
-      "km": 0.0,
-      "title": "Fuerza A: base",
-      "type": "strength",
-      "weekday": "miércoles",
-      "zone": ""
-    },
-    {
-      "date": "2026-12-31",
-      "description": "5 km en zona 2 (FC hasta 160 lpm) o a ritmo de conversación. Ritmo orientativo 6:05 a 6:42 /km: manda la FC y las sensaciones, el ritmo es una consecuencia.",
-      "duration_min": 32,
-      "km": 5.0,
-      "title": "Rodaje fácil",
-      "type": "run",
-      "weekday": "jueves",
-      "zone": "Z2"
-    }
-  ],
   "proyeccion_km": 731.0,
   "proyecto": "MIL",
   "semanas": [
