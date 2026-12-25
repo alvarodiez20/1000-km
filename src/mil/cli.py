@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from . import analysis, coach, detail, exports, routes, store, weekly
+from . import analysis, coach, detail, exports, fuerza, routes, store, weekly
 from . import zones as Z
 from .planner import generate_plan, resolve_profile
 from .replan import replan as do_replan
@@ -271,7 +271,8 @@ def panel_runs(root: Path, cfg: dict, today: dt.date) -> tuple[list[dict], dict,
                      "calories": x.get("calories"), "vo2max": x.get("vo2max"), "detalle": bool(det), "coach": reviews[key]})
     extra = {"coach": coach.advice(acts, reviews, today, ceiling, key_of),
              "guia": weekly.guide(cfg, plan, acts, today, ceiling),
-             "objetivos": weekly.races(cfg)}
+             "objetivos": weekly.races(cfg),
+             "fuerza": fuerza.catalogo()}
     return runs[::-1], details, extra
 
 

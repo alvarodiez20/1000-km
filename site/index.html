@@ -148,6 +148,24 @@
   .wk small { color: var(--ink2); }
   .wk b { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .wk.race { background: var(--brand-soft); }
+  .fact em { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); margin-top: 4px; }
+  .fact.done { background: var(--good-soft); }
+  .fact .btn { margin-top: 8px; font-size: 12px; }
+  .weeknote { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--good); }
+  .wk .todo { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink2); }
+  .exs { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-top: 10px; }
+  .ex { background: var(--sunk); border-radius: 14px; padding: 12px; }
+  .ex svg { display: block; width: 100%; height: auto; }
+  .ex strong { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; margin-top: 6px; }
+  .ex strong span { white-space: nowrap; color: var(--brand-ink); }
+  .ex p { margin: 4px 0 0; font-size: 13px; color: var(--ink2); }
+  .fig line, .fig polyline { fill: none; stroke: var(--ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .fig .far { stroke: var(--ink3); }
+  .fig .head { fill: var(--ink); }
+  .fig .kg { fill: var(--brand); opacity: .9; }
+  .fig .prop { fill: var(--axis); }
+  .fig .floor { stroke: var(--axis); stroke-width: 2; }
+  .fig text { fill: var(--ink3); font: 600 9px var(--body); }
   .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0; }
   .tips { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
   .tips li { margin: 4px 0; }
@@ -287,6 +305,13 @@
   .routenote { font-size: 12px; color: var(--ink2); margin-top: 4px; }
   .route { height: 300px; margin-top: 12px; border-radius: 12px; background: var(--surface); isolation: isolate; }
   @media (max-width: 480px) { .facts b { font-size: 20px; } .weekbig b { font-size: 46px; } .route { height: 240px; } }
+  @media (max-width: 560px) {
+    .facts { grid-template-columns: 1fr; }
+    .fact { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; grid-auto-flow: row dense; gap: 0 12px; align-items: center; text-align: left; padding: 10px 12px; }
+    .fact svg { grid-column: 1; grid-row: 1 / span 2; }
+    .fact b, .fact span { grid-column: 2; }
+    .fact em, .fact .btn { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+  }
 </style>
 </head>
 <body>
@@ -781,6 +806,98 @@ const PATHS = {
   pulso: "M3 12h4l2-6 4 12 2-6h6",
   fuerza: "M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10",
 };
+const ICONO_HACER = { larga: "ruta", suaves: "pulso", fuerza: "fuerza", carrera: "ruta" };
+
+/* ------------------------------------------------------------ dibujos de fuerza */
+// Cada ejercicio son dos posturas de perfil: h cabeza, s hombro, c cadera, k rodilla, a tobillo, t punta,
+// e codo, m mano; k2/a2/t2 la otra pierna; kg = pesa [x, y, radio]; caja = [x, y, ancho, alto].
+const DE_PIE = { h: [52, 14], s: [49, 27], c: [48, 51], k: [49, 71], a: [48, 89], t: [58, 91] };
+const SENTADO_ATRAS = { h: [52, 37], s: [47, 49], c: [35, 70], k: [57, 70], a: [48, 89], t: [58, 91] };
+const conBarra = (r) => [
+  { ...DE_PIE, e: [43, 40], m: [47, 29], kg: [45, 27, r] },
+  { ...SENTADO_ATRAS, e: [41, 61], m: [45, 51], kg: [43, 49, r] },
+];
+const talones = (peso) => [
+  { ...DE_PIE, e: [62, 36], m: [72, 34], pared: 74, kg: peso && [45, 40, peso] },
+  { h: [54, 8], s: [51, 21], c: [50, 45], k: [51, 65], a: [50, 83], t: [58, 91], e: [63, 31], m: [72, 29], pared: 74, kg: peso && [47, 34, peso] },
+];
+const FIGURAS = {
+  sentadilla_goblet: [
+    { ...DE_PIE, e: [54, 42], m: [60, 33], kg: [63, 33, 6] },
+    { ...SENTADO_ATRAS, e: [52, 64], m: [59, 55], kg: [62, 55, 6] },
+  ],
+  sentadilla: conBarra(8),
+  sentadilla_pesada: conBarra(11),
+  peso_muerto_rumano: [
+    { ...DE_PIE, e: [50, 40], m: [52, 53], kg: [53, 55, 7] },
+    { h: [68, 42], s: [58, 47], c: [35, 53], k: [47, 71], a: [48, 89], t: [58, 91], e: [58, 60], m: [58, 71], kg: [58, 73, 7] },
+  ],
+  peso_muerto: [
+    { h: [64, 41], s: [55, 49], c: [35, 66], k: [55, 70], a: [48, 89], t: [58, 91], e: [56, 65], m: [57, 80], kg: [57, 82, 9] },
+    { ...DE_PIE, e: [50, 40], m: [52, 53], kg: [53, 56, 9] },
+  ],
+  talones_lentos: talones(0),
+  talones_recta: talones(6),
+  talones_pesados: talones(9),
+  talones_flexionada: [
+    { h: [40, 27], s: [38, 39], c: [38, 63], k: [60, 63], a: [60, 88], t: [69, 91], e: [47, 52], m: [57, 57], kg: [59, 56, 6], caja: [24, 66, 24, 26] },
+    { h: [40, 27], s: [38, 39], c: [38, 63], k: [61, 57], a: [62, 82], t: [69, 91], e: [47, 49], m: [58, 51], kg: [60, 50, 6], caja: [24, 66, 24, 26] },
+  ],
+  puente_una_pierna: [
+    { h: [14, 83], s: [26, 87], c: [48, 87], k: [62, 70], a: [70, 89], t: [79, 91], e: [36, 90], m: [47, 90], k2: [68, 77], a2: [85, 67], t2: [89, 60] },
+    { h: [14, 83], s: [26, 87], c: [48, 70], k: [66, 66], a: [70, 89], t: [79, 91], e: [36, 90], m: [47, 90], k2: [66, 57], a2: [83, 47], t2: [88, 41] },
+  ],
+  plancha_lateral: [
+    { h: [18, 66], s: [29, 73], c: [52, 87], k: [70, 89], a: [88, 90], t: [92, 85], e: [29, 90], m: [42, 90] },
+    { h: [18, 61], s: [29, 68], c: [53, 76], k: [71, 83], a: [88, 89], t: [92, 84], e: [29, 90], m: [42, 90] },
+  ],
+  plancha: [
+    { h: [83, 61], s: [72, 68], c: [50, 80], k: [34, 90], a: [19, 85], t: [15, 79], e: [72, 90], m: [85, 90] },
+    { h: [83, 65], s: [72, 72], c: [49, 77], k: [32, 83], a: [16, 87], t: [14, 92], e: [72, 90], m: [85, 90] },
+  ],
+  zancada_bulgara: [
+    { h: [53, 15], s: [51, 27], c: [50, 50], k: [60, 69], a: [62, 89], t: [71, 91], k2: [38, 67], a2: [23, 69], e: [52, 41], m: [53, 54], kg: [53, 57, 5], caja: [10, 72, 20, 20] },
+    { h: [52, 33], s: [50, 45], c: [46, 69], k: [66, 70], a: [62, 89], t: [71, 91], k2: [37, 86], a2: [23, 69], e: [50, 58], m: [50, 70], kg: [50, 73, 5], caja: [10, 72, 20, 20] },
+  ],
+  pogos: [
+    { h: [52, 13], s: [50, 26], c: [48, 49], k: [51, 68], a: [49, 85], t: [56, 91], e: [52, 39], m: [58, 45] },
+    { h: [51, 2], s: [50, 15], c: [49, 38], k: [50, 58], a: [49, 76], t: [53, 84], e: [52, 28], m: [58, 34] },
+  ],
+  escalon_salto: [
+    { h: [53, 20], s: [50, 32], c: [45, 54], k: [63, 52], a: [61, 71], t: [70, 73], k2: [41, 72], a2: [37, 89], t2: [46, 91], e: [45, 44], m: [46, 55], caja: [53, 74, 30, 18] },
+    { h: [62, 1], s: [60, 13], c: [58, 36], k: [59, 53], a: [57, 68], t: [63, 72], k2: [72, 44], a2: [64, 56], t2: [69, 61], e: [70, 20], m: [72, 8], caja: [53, 74, 30, 18] },
+  ],
+};
+function figure(id, name) {
+  const svg = sv("svg", { class: "fig", viewBox: "0 -8 212 104", role: "img", "aria-label": name + ": postura inicial y final" });
+  (FIGURAS[id] || []).forEach((p, i) => {
+    const g = sv("g", { transform: `translate(${i * 112} 0)` }, svg);
+    const line = (cls, ...keys) => { if (keys.every(k => p[k])) sv("polyline", { class: cls, points: keys.map(k => p[k].join(",")).join(" ") }, g); };
+    sv("line", { class: "floor", x1: 4, x2: 96, y1: 94, y2: 94 }, g);
+    if (p.pared) sv("rect", { class: "prop", x: p.pared, y: 0, width: 4, height: 93 }, g);
+    if (p.caja) sv("rect", { class: "prop", x: p.caja[0], y: p.caja[1], width: p.caja[2], height: p.caja[3], rx: 2 }, g);
+    line("far", "c", "k2", "a2", "t2");
+    if (p.k2 && !p.t2) line("far", "c", "k2", "a2");
+    line("", "h", "s", "c", "k", "a", "t");
+    sv("circle", { class: "head", cx: p.h[0], cy: p.h[1], r: 7 }, g);
+    if (p.kg) sv("circle", { class: "kg", cx: p.kg[0], cy: p.kg[1], r: p.kg[2] }, g);
+    line("", "s", "e", "m");
+    sv("text", { x: 4, y: 2 }, g, String(i + 1));
+  });
+  sv("text", { x: 106, y: 52, "text-anchor": "middle", style: "font-size:14px" }, svg, "→");
+  return svg;
+}
+function exercises(routine) {
+  const box = h("div", { class: "exs" });
+  for (const x of routine.ejercicios) {
+    const card = h("div", { class: "ex" }), name = h("strong", null, x.nombre);
+    name.append(h("span", { class: "num" }, x.series));
+    card.append(figure(x.id, x.nombre), name, h("p", null, x.como));
+    box.append(card);
+  }
+  return box;
+}
+
 function fact(path, value, label) {
   const e = h("div", { class: "fact" });
   const svg = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
@@ -806,10 +923,23 @@ function renderGuide() {
     m.append(fill, band); box.append(m);
   }
   const facts = h("div", { class: "facts" });
-  if (now.larga_km) facts.append(fact("ruta", now.larga_km + " km", "larga" + (now.desnivel_m ? " · +" + now.desnivel_m + " m" : "")));
-  if (now.techo) facts.append(fact("pulso", "<" + now.techo, "lpm, casi todo"));
-  facts.append(fact("fuerza", "1-2", "ratos de fuerza"));
+  let gym = null;
+  for (const x of now.hacer || []) {
+    const e = fact(ICONO_HACER[x.que], x.valor, (x.que === "larga" ? "larga · " : x.que === "suaves" ? "suaves · " : "") + x.texto);
+    if (x.hecho) { e.classList.add("done"); e.append(h("em", null, "✓ hecho")); }
+    if (x.que === "fuerza") gym = { tile: e, rutina: x.rutina };
+    facts.append(e);
+  }
   box.append(facts);
+  if (now.aviso) box.append(h("div", { class: "weeknote" }, now.aviso));
+  const routine = gym && (S.fuerza || {})[gym.rutina];
+  if (routine) {
+    const ex = fold("Ejercicios · " + routine.titulo, exercises(routine));
+    const go = h("button", { type: "button", class: "btn" }, "Ver ejercicios");
+    go.addEventListener("click", () => { ex.open = true; ex.scrollIntoView({ block: "start", behavior: "smooth" }); });
+    gym.tile.append(go);
+    box.append(ex);
+  }
 
   const goals = (S.objetivos || []).filter(g => g.fecha >= S.hoy);
   if (goals.length) {
@@ -838,11 +968,13 @@ function renderGuide() {
       rng.append(i);
       e.append(rng, h("b", null, w.km_min + "-" + w.km_max + " km"));
     }
+    const todo = (w.hacer || []).filter(x => x.que !== "carrera").map(x => x.que === "larga" ? "Larga " + x.valor : x.que === "suaves" ? x.valor + " suaves" : x.valor);
+    e.append(h("span", { class: "todo" }, todo.join(" · ")));
     list.append(e);
   }
   const tips = h("ul", { class: "tips" });
   for (const x of now.consejos || []) tips.append(h("li", null, x));
-  box.append(fold("Consejos", tips), fold("Próximas semanas", list));
+  box.append(fold("Próximas semanas", list), fold("Consejos", tips));
 }
 function renderZones() {
   const p = S.plan, z = p.zonas_fc;

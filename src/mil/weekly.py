@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import datetime as dt
 
+from .fuerza import rutina_de_fase
+from .planner import fase
 from .util import fmt_hms, monday_of, to_date
 
 PASO_LARGA = 1.5  # km que puede crecer la salida larga de una semana a la siguiente
@@ -88,6 +90,7 @@ def guide(cfg: dict, plan: dict, acts: list[dict], today: dt.date, ceiling: int,
             if kind in ("preparar", "base"):
                 ref = km
         week.update(tipo=kind, foco=focus)
+        week["hacer"] = _todo(week, here, ceiling, rutina_de_fase(fase(w["week"])[0]))
         out.append(week)
 
     if out and out[0]["lunes"] == now.isoformat():
@@ -95,18 +98,65 @@ def guide(cfg: dict, plan: dict, acts: list[dict], today: dt.date, ceiling: int,
         done = [a for a in acts if now <= to_date(a["date"]) <= today]
         first["hecho_km"] = round(sum(a["distance_km"] for a in done), 1)
         first["hecho_tiempo"] = fmt_hms(sum(a.get("duration_s") or 0 for a in done))
+        _mark_done(first, [a["distance_km"] for a in done])
         first["techo"] = ceiling
-        first["consejos"] = _tips(first, pending, ceiling)
+        first["consejos"] = _tips(pending, ceiling)
     return out
 
 
-def _tips(week: dict, pending: list[dict], ceiling: int) -> list[str]:
-    tips = ["Sal los días que te apetezca; con 2 a 4 salidas en la semana suele bastar."]
-    if week["larga_km"]:
-        climb = f" con unos {week['desnivel_m']} m de subida" if week["desnivel_m"] else ""
-        tips.append(f"Si puedes, que una sea más larga: unos {week['larga_km']} km{climb}.")
-    tips.append(f"La mayoría suaves, por debajo de {ceiling} lpm (puedes hablar mientras corres). Como mucho una más animada.")
+def _span(lo: int, hi: int) -> str:
+    return f"{lo}-{hi}" if hi > lo else str(lo)
+
+
+def _todo(week: dict, race: dict | None, ceiling: int, routine: str) -> list[dict]:
+    """Lo que toca en la semana, sin días: salida larga (o carrera), rodajes suaves y fuerza."""
+    kind, long_km = week["tipo"], week["larga_km"] or 0
+    out: list[dict] = []
+    if kind == "carrera":
+        out.append({"que": "carrera", "valor": f"{race['km']} km", "texto": race["nombre"]})
+        out.append({"que": "suaves", "n": 2, "valor": "1-2 x 3-5 km", "texto": "muy suaves, antes de la carrera"})
+    else:
+        if long_km:
+            climb = f"+{week['desnivel_m']} m de subida" if week["desnivel_m"] else "a ritmo de charla"
+            out.append({"que": "larga", "km": long_km, "valor": f"{long_km} km", "texto": climb})
+        n = 2 if long_km and ((week["km_min"] + week["km_max"]) / 2 - long_km) / 2 <= 0.7 * long_km else 3
+        lo = max(3, round((week["km_min"] - long_km) / n))
+        hi = max(lo, round((week["km_max"] - long_km) / n))
+        if kind == "recuperar":
+            note = "muy suaves, o caminar"
+        elif kind == "preparar" and week["desnivel_m"]:
+            note = f"menos de {ceiling} lpm, una con cuestas"
+        else:
+            note = f"menos de {ceiling} lpm"
+        out.append({"que": "suaves", "n": n, "valor": f"{n} x {_span(lo, hi)} km", "texto": note})
+    if kind in ("carrera", "recuperar"):
+        value, note = "0-1", "ligera, sin agujetas"
+    elif kind in ("descarga", "afinar"):
+        value, note = "1-2", "con la mitad de series"
+    else:
+        value, note = "2", "unos 25 min cada una"
+    out.append({"que": "fuerza", "rutina": routine, "valor": f"{value} x fuerza {routine}", "texto": note})
+    return out
+
+
+def _mark_done(week: dict, kms: list[float]) -> None:
+    """Marca lo ya cumplido de la semana en curso. La fuerza no llega desde el reloj: no se marca."""
+    kms = sorted(kms, reverse=True)
+    for item in week["hacer"]:
+        if item["que"] == "larga":
+            item["hecho"] = bool(kms) and kms[0] >= 0.9 * item["km"]
+            if item["hecho"]:
+                kms = kms[1:]
+        elif item["que"] == "suaves":
+            item["hecho"] = len(kms) >= item["n"]
+    if week.get("km_max") and week["hecho_km"] >= week["km_max"]:
+        week["aviso"] = "Ya tienes los kilómetros de la semana: no hace falta sumar más."
+
+
+def _tips(pending: list[dict], ceiling: int) -> list[str]:
+    tips = ["Sal los días que te apetezca; el orden da igual, pero deja algún día entre salidas fuertes.",
+            f"Suave es poder hablar mientras corres: menos de {ceiling} lpm.",
+            "Evita la fuerza de piernas la víspera de la salida larga."]
     if any((r.get("desnivel_m") or 0) >= 300 for r in pending):
-        tips.append("Tus carreras son de monte: busca cuestas, sube andando rápido cuando pique y practica las bajadas.")
-    tips.append("Uno o dos ratos de fuerza de piernas (sentadilla, peso muerto, gemelos) ayudan mucho en las bajadas.")
+        tips.append("Tus carreras son de monte: sube andando rápido cuando pique y practica las bajadas.")
     return tips

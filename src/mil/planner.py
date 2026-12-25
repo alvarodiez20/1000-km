@@ -13,6 +13,7 @@ import datetime as dt
 import math
 from typing import Any
 
+from .fuerza import RUTINAS, descripcion, rutina_de_fase
 from . import zones as Z
 from .util import DIAS, DIAS_LARGO, dia_idx, fmt_pace, monday_of, to_date
 
@@ -49,13 +50,6 @@ FASES = [
     (48, "D", "Específica y consolidación"),
     (10_000, "E", "Cierre"),
 ]
-
-FUERZA = {
-    "A": ("Fuerza A: base", "Sentadilla goblet 3x10, peso muerto rumano 3x10, elevación de talones lenta (3 s bajando) 3x15, puente de glúteo a una pierna 3x12, plancha lateral 3x30 s."),
-    "B": ("Fuerza B: carga", "Sentadilla o prensa 3x6-8, peso muerto rumano 3x6-8, elevación de talones con peso 3x8 (rodilla recta) y 3x10 (rodilla flexionada), zancada búlgara 3x8, plancha 3x45 s."),
-    "C": ("Fuerza C: potencia", "Sentadilla pesada 3x5, peso muerto 3x5, elevación de talones pesada 3x6, saltos de pogo 3x20 s, escalón con salto 3x6. Todo con técnica limpia."),
-}
-
 
 def rnd(x: float) -> float:
     return round(x / PASO) * PASO
@@ -444,8 +438,8 @@ def describe_run(r, paces, zones) -> dict:
 
 def strength_session(week: int, kind: str, which: int) -> dict:
     code, _ = fase(week)
-    key = {"A": "A", "B": "B"}.get(code, "C")
-    title, desc = FUERZA[key]
+    key = rutina_de_fase(code)
+    title, desc = RUTINAS[key][0], descripcion(key)
     if kind in ("descarga", "test"):
         desc = "Descarga: mitad de series. " + desc
     return {"title": title, "description": desc, "duration_min": 25}

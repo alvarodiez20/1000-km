@@ -1,0 +1,29 @@
+import datetime as dt
+import pathlib
+import re
+
+from mil import fuerza, planner, weekly
+
+HTML = (pathlib.Path(__file__).resolve().parents[1] / "site" / "index.html").read_text(encoding="utf-8")
+
+
+def test_every_exercise_has_a_drawing():
+    block = HTML[HTML.index("const FIGURAS"):HTML.index("function figure(")]
+    drawn = set(re.findall(r"^  (\w+):", block, re.M))
+    assert drawn == set(fuerza.EJERCICIOS)
+    assert {e for _, rows in fuerza.RUTINAS.values() for e, _ in rows} == set(fuerza.EJERCICIOS)
+
+
+def test_week_lists_what_to_do_and_marks_what_is_done(cfg):
+    plan = planner.generate_plan(cfg)
+    cfg = {**cfg, "carreras": [{"nombre": "Corta", "fecha": "2027-02-14", "km": 12, "desnivel_m": 575}]}
+    acts = [{"date": d, "distance_km": km, "duration_s": 1800} for d, km in
+            (("2026-12-22", 5.4), ("2026-12-23", 6.1), ("2026-12-25", 10.6))]
+    now, *rest = weekly.guide(cfg, plan, acts, dt.date(2026, 12, 25), 160)
+    todo = {x["que"]: x for x in now["hacer"]}
+    assert set(todo) == {"larga", "suaves", "fuerza"}
+    assert todo["larga"]["hecho"] and todo["suaves"]["hecho"] and "hecho" not in todo["fuerza"]
+    assert todo["fuerza"]["rutina"] == "A"
+    assert all(w["hacer"] for w in rest)
+    race = next(w for w in rest if w["tipo"] == "carrera")
+    assert race["hacer"][0]["que"] == "carrera"
