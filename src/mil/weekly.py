@@ -95,6 +95,7 @@ def guide(cfg: dict, plan: dict, acts: list[dict], today: dt.date, ceiling: int,
         done = [a for a in acts if now <= to_date(a["date"]) <= today]
         first["hecho_km"] = round(sum(a["distance_km"] for a in done), 1)
         first["hecho_tiempo"] = fmt_hms(sum(a.get("duration_s") or 0 for a in done))
+        first["techo"] = ceiling
         first["consejos"] = _tips(first, pending, ceiling)
     return out
 

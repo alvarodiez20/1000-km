@@ -14,8 +14,9 @@ from .util import fmt_pace, to_date
 CADENCIA_BAJA = 160
 
 
-def _point(nivel: str, texto: str) -> dict:
-    return {"nivel": nivel, "texto": texto}
+def _point(nivel: str, corto: str, texto: str) -> dict:
+    """`corto` es lo que se ve en el panel; `texto`, la explicación que aparece al pulsar."""
+    return {"nivel": nivel, "corto": corto, "texto": texto}
 
 
 def _km(v: float) -> str:
@@ -65,24 +66,24 @@ def review_run(run: dict, detail: dict | None, previous: list[dict], ceiling: in
     lo = to_date(run["date"]) - dt.timedelta(days=30)
     prev = [a["distance_km"] for a in previous if to_date(a["date"]) >= lo]
     if prev and km > max(SPIKE * max(prev), max(prev) + PASO) + 0.05:
-        points.append(_point("ojo", f"Es un {int((km / max(prev) - 1) * 100)}% más larga que tu carrera más larga de los 30 días previos. Sube la distancia más despacio."))
+        points.append(_point("ojo", f"Salto de distancia: +{int((km / max(prev) - 1) * 100)}%", f"Es un {int((km / max(prev) - 1) * 100)}% más larga que tu carrera más larga de los 30 días previos. Sube la distancia más despacio."))
 
     above = share_above(run, detail, ceiling)
     if above is not None:
         pct = round(above * 100)
         if above > 0.3:
-            points.append(_point("ojo", f"{pct}% del tiempo por encima de {ceiling} lpm. Si era un rodaje fácil, fue demasiado fuerte: baja el ritmo o alterna un minuto andando."))
+            points.append(_point("ojo", f"{pct}% por encima de {ceiling} lpm", f"{pct}% del tiempo por encima de {ceiling} lpm. Si era un rodaje fácil, fue demasiado fuerte: baja el ritmo o alterna un minuto andando."))
         else:
-            points.append(_point("bien", f"Intensidad controlada: solo un {pct}% del tiempo por encima de {ceiling} lpm."))
+            points.append(_point("bien", "Intensidad controlada", f"Intensidad controlada: solo un {pct}% del tiempo por encima de {ceiling} lpm."))
 
     halves = _halves(detail)
     if halves:
         v1, v2 = _mean(halves[0], 3), _mean(halves[1], 3)
         diff = 1000 / v2 - 1000 / v1
         if v2 < v1 * 0.95:
-            points.append(_point("ojo", f"La segunda mitad fue {round(diff)} s/km más lenta: sal más tranquilo."))
+            points.append(_point("ojo", f"2ª mitad {round(diff)} s/km más lenta", f"La segunda mitad fue {round(diff)} s/km más lenta: sal más tranquilo."))
         elif v2 > v1 * 1.03:
-            points.append(_point("bien", f"Acabaste más rápido de lo que empezaste ({fmt_pace(1000 / v1)} y luego {fmt_pace(1000 / v2)} /km)."))
+            points.append(_point("bien", "Acabaste más rápido", f"Acabaste más rápido de lo que empezaste ({fmt_pace(1000 / v1)} y luego {fmt_pace(1000 / v2)} /km)."))
 
     halves = _halves(detail, warmup=300)
     if halves:
@@ -90,14 +91,14 @@ def review_run(run: dict, detail: dict | None, previous: list[dict], ceiling: in
         if ef[0] and ef[1]:
             drift = (ef[0] - ef[1]) / ef[0]
             if drift > 0.05:
-                points.append(_point("info", f"En la segunda mitad el pulso subió para el mismo ritmo (un {round(drift * 100)}%). Suele ser fatiga, calor, poca hidratación o base aeróbica por hacer."))
+                points.append(_point("info", f"Pulso +{round(drift * 100)}% al mismo ritmo", f"En la segunda mitad el pulso subió para el mismo ritmo (un {round(drift * 100)}%). Suele ser fatiga, calor, poca hidratación o base aeróbica por hacer."))
 
     cad = ((detail or {}).get("resumen") or {}).get("averageRunCadence")
     if cad and cad < CADENCIA_BAJA:
-        points.append(_point("info", f"Cadencia de {round(cad)} pasos por minuto. Probar a subirla un 5% con pasos más cortos suele aliviar la carga en la rodilla."))
+        points.append(_point("info", f"Cadencia {round(cad)}: pasos más cortos", f"Cadencia de {round(cad)} pasos por minuto. Probar a subirla un 5% con pasos más cortos suele aliviar la carga en la rodilla."))
 
     if not points:
-        points.append(_point("info", "Sin datos suficientes para comentar esta carrera."))
+        points.append(_point("info", "Sin datos para comentar", "Sin datos suficientes para comentar esta carrera."))
     nivel = "ojo" if any(p["nivel"] == "ojo" for p in points) else "bien"
     return {"nivel": nivel, "puntos": points, "fuerte": above is not None and above > 0.3}
 
@@ -107,8 +108,8 @@ def advice(acts: list[dict], reviews: dict, today: dt.date, ceiling: int, key_of
     out: list[dict] = []
     runs = sorted((a for a in acts if to_date(a["date"]) <= today), key=lambda a: a.get("start") or a["date"])
     if runs and (today - to_date(runs[-1]["date"])).days > 10:
-        out.append(_point("info", "Hace más de diez días de tu última carrera: cuando te apetezca volver, empieza corto y suave."))
+        out.append(_point("info", "Vuelve corto y suave", "Hace más de diez días de tu última carrera: cuando te apetezca volver, empieza corto y suave."))
     hard = sum(bool(reviews.get(key_of(a), {}).get("fuerte")) for a in runs[-3:])
     if hard >= 2:
-        out.append(_point("ojo", f"{hard} de tus últimas 3 carreras fueron fuertes. Ahora mismo lo que más te hace mejorar es rodar despacio: menos de {ceiling} lpm."))
+        out.append(_point("ojo", f"Rueda más despacio: menos de {ceiling} lpm", f"{hard} de tus últimas 3 carreras fueron fuertes. Ahora mismo lo que más te hace mejorar es rodar despacio: menos de {ceiling} lpm."))
     return out

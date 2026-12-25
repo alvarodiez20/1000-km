@@ -31,6 +31,7 @@ def test_coach_flags_a_hard_run_without_prescribing():
     runs = [run, {**run, "date": "2026-12-24"}]
     out = coach.advice(runs, {x["date"]: r for x in runs}, dt.date(2026, 12, 25), 160, lambda a: a["date"])
     assert len(out) == 1 and "rodar despacio" in out[0]["texto"]
+    assert all(len(p["corto"]) <= 45 for p in r["puntos"] + out)
 
 
 def test_weekly_guide_builds_towards_each_race(cfg):

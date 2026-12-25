@@ -74,7 +74,7 @@
   .sync.stale i { background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
 
   /* hero */
-  .hero { position: relative; overflow: hidden; margin-top: 18px; border-radius: 20px; background: var(--hero); color: var(--hero-ink); padding: 26px 26px 22px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 32px; isolation: isolate; }
+  .hero { grid-template-columns: 1fr !important; position: relative; overflow: hidden; margin-top: 18px; border-radius: 20px; background: var(--hero); color: var(--hero-ink); padding: 26px 26px 22px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px 32px; isolation: isolate; }
   .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 70%; height: 160%; background: radial-gradient(closest-side, rgba(255,90,31,.32), rgba(255,45,107,.10) 55%, transparent 75%); z-index: -1; }
   .hero .topo { position: absolute; right: -60px; top: -40px; width: 520px; height: 420px; z-index: -1; opacity: .9; pointer-events: none; }
   .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--hero-ink2); }
@@ -92,13 +92,6 @@
   .planmark { position: absolute; top: -9px; bottom: -9px; width: 2px; margin-left: -1px; background: var(--hero-ink); border-radius: 1px; opacity: .85; }
   .planmark span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--hero-ink2); white-space: nowrap; padding-bottom: 2px; }
   .ticks { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--hero-ink2); margin-top: 8px; }
-  .side { display: grid; gap: 10px; align-content: start; }
-  .stat { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 12px 14px; backdrop-filter: blur(6px); }
-  .stat .l { font-size: 12px; color: var(--hero-ink2); }
-  .stat .v { font-family: var(--display); font-weight: 700; font-size: 28px; line-height: 1.1; }
-  .stat .v small { font-family: var(--body); font-size: 13px; font-weight: 500; color: var(--hero-ink2); margin-left: 4px; }
-  .mini { height: 6px; border-radius: 3px; background: var(--hero-track); margin-top: 8px; overflow: hidden; }
-  .mini i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #ffb347, #ff5a1f); }
 
   /* tarjetas */
   .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 14px; }
@@ -176,7 +169,7 @@
   .note { margin-top: 12px; font-size: 12.5px; color: var(--warn); background: var(--warn-soft); border-radius: 10px; padding: 8px 10px; }
 
   /* últimas carreras */
-  .runs { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; margin-top: 8px; }
+  .runs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; }
   .run { background: var(--sunk); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; border: 1px solid transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
   .run:hover { border-color: var(--brand); }
   .run:focus-visible, .cell.click:focus-visible, .btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
@@ -218,7 +211,7 @@
   .run .dt { font-size: 12.5px; color: var(--ink2); }
   .run .k { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; }
   .run .k small { font-family: var(--body); font-size: 13px; color: var(--ink2); font-weight: 500; margin-left: 3px; }
-  .run .m { display: flex; gap: 14px; font-size: 13px; color: var(--ink2); }
+  .run .m { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 13px; color: var(--ink2); }
   .run .m b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 
   .alert { display: flex; gap: 10px; padding: 10px 12px; font-size: 14px; border-radius: 12px; background: var(--warn-soft); margin-top: 8px; }
@@ -236,14 +229,10 @@
 
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; padding: 22px 18px 18px; }
-    .side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .side .stat:first-child { grid-column: 1 / -1; }
     .cols { grid-template-columns: 1fr; gap: 0; }
   }
   @media (max-width: 480px) {
     .segs { gap: 2px; height: 14px; }
-    .side { grid-template-columns: 1fr 1fr; }
-    .stat .v { font-size: 24px; }
     .tiles { grid-template-columns: 1fr 1fr; }
     .tile .v { font-size: 27px; }
     .card { padding: 16px; }
@@ -254,6 +243,48 @@
     .sync { font-size: 12px; }
   }
   @media (min-width: 481px) { .ev .short { display: none; } }
+
+  /* plegables */
+  details.fold > summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; width: auto; margin: 0; min-height: 28px; color: var(--ink); font-size: 15px; font-weight: 650; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: "+"; font: 500 20px/1 var(--body); color: var(--ink2); }
+  details.fold[open] > summary::after { content: "−"; }
+  .dbody details.fold { border-top: 1px solid var(--grid); padding: 10px 0; }
+  .fold .tiles { margin-top: 12px; }
+  .fold h3:first-of-type { margin-top: 14px; }
+
+  /* esta semana */
+  .weekbig { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .weekbig b { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 56px; line-height: 1; }
+  .weekbig span { color: var(--ink2); font-size: 15px; }
+  .meter { position: relative; height: 10px; border-radius: 5px; background: var(--sunk); margin-top: 10px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg, #ffb347, #ff5a1f); }
+  .meter u { position: absolute; top: 0; bottom: 0; right: 0; background: var(--brand-soft); }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .fact { background: var(--sunk); border-radius: 14px; padding: 12px 8px; text-align: center; }
+  .fact svg { width: 20px; height: 20px; color: var(--brand); }
+  .fact b { display: block; font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1.15; }
+  .fact span { display: block; font-size: 12px; color: var(--ink2); }
+  button.goal { border: 1px solid transparent; background: var(--brand-soft); border-radius: 14px; padding: 10px 14px; font: inherit; color: inherit; text-align: left; cursor: pointer; display: flex; align-items: center; gap: 12px; }
+  button.goal:hover { border-color: var(--brand); }
+  button.goal > b { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 34px; line-height: 1; color: var(--brand-ink); text-align: center; }
+  button.goal > b small { display: block; font: 600 11px var(--body); }
+  button.goal strong { display: block; font-size: 14px; }
+  button.goal span span { font-size: 12.5px; color: var(--ink2); }
+  .wk { grid-template-columns: 52px minmax(0, 1fr) 76px; align-items: center; }
+  .wk .rng { height: 8px; border-radius: 4px; background: var(--surface); position: relative; }
+  .wk .rng i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--brand); opacity: .75; }
+  .wk em { font-style: normal; font-weight: 600; grid-column: 2 / 4; font-size: 13px; }
+  .wk b { text-align: right; }
+
+  /* coach en frases cortas */
+  .points { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); align-items: start; }
+  details.point { display: block; padding: 0; }
+  details.point > summary { list-style: none; display: flex; align-items: center; gap: 10px; width: auto; margin: 0; padding: 10px 12px; min-height: 40px; color: var(--ink); font-size: 14px; font-weight: 600; }
+  details.point > summary::-webkit-details-marker { display: none; }
+  details.point > summary i { flex: none; }
+  details.point p { margin: 0; padding: 0 12px 10px 30px; font-size: 13px; color: var(--ink2); }
+  @media (max-width: 480px) { .facts b { font-size: 20px; } .weekbig b { font-size: 46px; } }
 </style>
 </head>
 <body>
@@ -291,78 +322,62 @@
       <div class="big num"><span id="done">0</span><span class="unit">km</span><span class="of" id="of"></span></div>
       <div id="status"></div>
     </div>
-    <div class="side" id="side"></div>
     <div class="road">
       <div class="segs" id="segs" role="progressbar" aria-valuemin="0" aria-valuemax="100"></div>
       <div class="ticks num"><span>0</span><span>250</span><span>500</span><span>750</span><span>1000 km</span></div>
     </div>
   </section>
 
-  <section class="tiles" id="tiles" aria-label="Indicadores"></section>
-
-  <section class="card" id="alerts-card" hidden>
-    <header><h2>Avisos</h2></header>
-    <div id="alerts"></div>
+  <section class="card">
+    <header><h2>Esta semana</h2></header>
+    <div id="guide"></div>
   </section>
 
   <section class="card" id="coach-card" hidden>
-    <header><div><h2>Coach</h2><div class="sub">Reglas sencillas sobre tus datos, no es consejo médico</div></div></header>
-    <div class="points" id="coach"></div>
-    <div id="coach-last"></div>
+    <header><h2>Coach</h2></header>
+    <div id="coach"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="runs-card" hidden>
+    <header><h2>Tus salidas</h2></header>
+    <div class="runs" id="runs"></div>
+    <button type="button" class="btn more" id="runs-more" hidden></button>
+  </section>
+
+  <section class="card" id="cal-card">
     <header>
-      <div><h2>Calendario</h2><div class="sub">Lo que has hecho y las carreras que vienen</div></div>
+      <h2>Calendario</h2>
       <div class="calnav"><button type="button" id="cal-prev" aria-label="Mes anterior">‹</button><b id="cal-month" aria-live="polite"></b><button type="button" id="cal-next" aria-label="Mes siguiente">›</button></div>
     </header>
-    <div class="legend"><span><i class="sw" style="background:var(--brand-soft);outline:1px solid var(--brand)"></i>Salida</span><span><i class="sw" style="background:var(--brand)"></i>Carrera apuntada</span><span><i class="sw" style="background:var(--climb)"></i>Escalada</span><span><i class="sw" style="background:repeating-linear-gradient(45deg,var(--sunk) 0 2px,var(--ink3) 2px 3px)"></i>Parón</span></div>
     <div class="cal" id="cal"></div>
     <div class="calsum num" id="cal-sum"></div>
   </section>
 
-  <section class="card">
-    <header>
-      <div><h2>Kilómetros acumulados</h2><div class="sub">Real frente al plan, día a día hasta la meta</div></div>
-      <div class="legend"><span><i class="ln" style="border-color:var(--brand)"></i>Real</span><span><i class="ln dash" style="border-color:var(--plan)"></i>Plan</span></div>
-    </header>
+  <details class="card fold" id="fold-charts">
+    <summary>Progreso y gráficas</summary>
+    <div class="tiles" id="tiles"></div>
+    <h3>Kilómetros acumulados</h3>
+    <div class="legend"><span><i class="ln" style="border-color:var(--brand)"></i>Real</span><span><i class="ln dash" style="border-color:var(--plan)"></i>Plan</span></div>
     <div class="chart" id="c-cum"></div>
-  </section>
-
-  <section class="card">
-    <header>
-      <div><h2>Kilómetros por semana</h2><div class="sub">La forma del plan: bloques de carga y descarga por fase</div></div>
-      <div class="legend"><span><i class="sw" style="background:var(--brand)"></i>Real</span><span><i class="sw" style="background:var(--ghost);outline:1px solid var(--axis)"></i>Plan</span></div>
-    </header>
+    <h3>Kilómetros por semana</h3>
     <div class="chart" id="c-week"></div>
     <details><summary>Ver tabla semanal</summary><div id="t-week" style="overflow:auto;max-height:340px;margin-top:8px"></div></details>
-  </section>
-
-  <div class="cols">
-    <section class="card">
-      <header><div><h2>Esta semana</h2><div class="sub">Orientación, no obligación: tú decides cuándo sales</div></div></header>
-      <div id="guide"></div>
-    </section>
-    <section class="card">
-      <header><div><h2>Zonas y ritmos</h2><div class="sub" id="zsub"></div></div></header>
-      <div class="zones" id="zones"></div>
-      <div class="paces" id="paces"></div>
-      <div id="znote"></div>
-    </section>
-  </div>
-
-  <section class="card">
-    <header>
-      <div><h2>Intensidad por semana · 80/20</h2><div class="sub">Reparto del tiempo por zonas de FC. Objetivo: al menos el 80% fácil</div></div>
-      <div class="legend"><span><i class="sw" style="background:var(--o1)"></i>Fácil (Z1-Z2)</span><span><i class="sw" style="background:var(--o2)"></i>Moderado (Z3)</span><span><i class="sw" style="background:var(--o3)"></i>Duro (Z4-Z5)</span></div>
-    </header>
+    <h3>Intensidad · objetivo 80% fácil</h3>
+    <div class="legend"><span><i class="sw" style="background:var(--o1)"></i>Fácil</span><span><i class="sw" style="background:var(--o2)"></i>Moderado</span><span><i class="sw" style="background:var(--o3)"></i>Duro</span></div>
     <div class="chart" id="c-int"></div>
-  </section>
+  </details>
 
-  <section class="card" id="runs-card" hidden>
-    <header><div><h2>Carreras</h2><div class="sub">Pulsa una para ver todos sus datos</div></div></header>
-    <div class="runs" id="runs"></div>
-    <button type="button" class="btn more" id="runs-more" hidden></button>
+  <details class="card fold">
+    <summary>Zonas y ritmos</summary>
+    <div class="sub" id="zsub"></div>
+    <div class="zones" id="zones"></div>
+    <div class="paces" id="paces"></div>
+    <div id="znote"></div>
+  </details>
+
+  <section class="card" id="alerts-card" hidden>
+    <header><h2>Avisos de recuperación</h2></header>
+    <div id="alerts"></div>
   </section>
 
   <section class="card" id="well-card" hidden>
@@ -492,25 +507,6 @@ function renderTop() {
     pm.append(h("span", null, "plan")); segs.append(pm);
   }
 
-  // lateral
-  const side = $("side"); side.replaceChildren();
-  const cw = currentWeek();
-  if (cw) {
-    const s = h("div", { class: "stat" });
-    s.append(h("div", { class: "l" }, "Semana " + cw.week + " · " + (FASES[cw.phase] || cw.phase) + (cw.kind === "descarga" ? " · descarga" : "")));
-    s.append(withUnit("v num", fmt(cw.km || 0, 1), "/ " + fmt(cw.plan_km, 1) + " km"));
-    const m = h("div", { class: "mini" }); const i = h("i"); i.style.width = Math.min(100, (cw.km || 0) / (cw.plan_km || 1) * 100) + "%"; m.append(i); s.append(m);
-    side.append(s);
-  }
-  const s2 = h("div", { class: "stat" });
-  s2.append(h("div", { class: "l" }, "Completado"), withUnit("v num", fmt(pct, 1), "%"));
-  side.append(s2);
-  if (S.margen) {
-    const s3 = h("div", { class: "stat" });
-    s3.append(h("div", { class: "l" }, "Meta del plan"), withUnit("v", fshort(S.margen.fin_plan), "+ " + S.margen.semanas + " sem. de margen"));
-    side.append(s3);
-  }
-
   // tarjetas
   const up = S.delta_km >= 0;
   const tiles = [
@@ -528,10 +524,10 @@ function renderTop() {
     box.append(e);
   }
   const al = S.alertas || [];
-  $("alerts-card").hidden = al.length === 0;
+  $("alerts-card").hidden = !S.con_bienestar || al.length === 0;
   const a = $("alerts"); a.replaceChildren();
   for (const x of al) { const r = h("div", { class: "alert" }); r.append(h("span", { class: "i" }, "!"), h("span", null, x.texto)); a.append(r); }
-  const f = $("foot"); f.replaceChildren(h("b", null, S.proyecto), document.createTextNode(" · Cada día suma · Actualizado " + S.generado.replace("T", " ").slice(0, 16)));
+  const f = $("foot"); f.replaceChildren(h("b", null, S.proyecto), document.createTextNode(" · El coach no es consejo médico · Actualizado " + S.generado.replace("T", " ").slice(0, 16)));
 }
 
 /* ------------------------------------------------------------ calendario */
@@ -778,41 +774,73 @@ function renderInt() {
 }
 
 /* ------------------------------------------------------------ guía semanal, zonas, carreras, recuperación */
-let allWeeks = false;
+const PATHS = {
+  ruta: "M4 19c4 0 4-14 8-14s4 14 8 14",
+  pulso: "M3 12h4l2-6 4 12 2-6h6",
+  fuerza: "M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10",
+};
+function fact(path, value, label) {
+  const e = h("div", { class: "fact" });
+  const svg = sv("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" });
+  sv("path", { d: PATHS[path] }, svg);
+  e.append(svg, h("b", { class: "num" }, value), h("span", null, label));
+  return e;
+}
+function fold(title, ...content) { const d = h("details", { class: "fold" }); d.append(h("summary", null, title), ...content); return d; }
+const ETIQUETA = { descarga: "Descarga", afinar: "Baja el volumen", recuperar: "Recuperación" };
 function renderGuide() {
   const box = $("guide"); box.replaceChildren();
   const weeks = S.guia || [];
+  if (!weeks.length) { box.append(h("div", { class: "empty" }, "Sin guía para esta semana.")); return; }
+  const [now, ...rest] = weeks;
+  const done = now.hecho_km || 0;
+  const big = h("div", { class: "weekbig num" });
+  big.append(h("b", null, fmt(done, 1)), h("span", null, now.km_min == null ? "km · semana de carrera" : "de " + now.km_min + "-" + now.km_max + " km"));
+  box.append(big);
+  if (now.km_max) {
+    const m = h("div", { class: "meter" }), band = h("u"), fill = h("i");
+    band.style.width = (1 - now.km_min / now.km_max) * 100 + "%";
+    fill.style.width = Math.min(100, done / now.km_max * 100) + "%";
+    m.append(fill, band); box.append(m);
+  }
+  const facts = h("div", { class: "facts" });
+  if (now.larga_km) facts.append(fact("ruta", now.larga_km + " km", "larga" + (now.desnivel_m ? " · +" + now.desnivel_m + " m" : "")));
+  if (now.techo) facts.append(fact("pulso", "<" + now.techo, "lpm, casi todo"));
+  facts.append(fact("fuerza", "1-2", "ratos de fuerza"));
+  box.append(facts);
+
   const goals = (S.objetivos || []).filter(g => g.fecha >= S.hoy);
   if (goals.length) {
     const g = h("div", { class: "goals" });
     for (const r of goals) {
-      const e = h("div", { class: "pace" }), days = Math.round((t(r.fecha) - t(S.hoy)) / dayMs);
-      e.append(h("div", { class: "l" }, r.nombre + " · " + fshort(r.fecha)), withUnit("v num", r.km + " km", r.desnivel_m ? " +" + fmt(r.desnivel_m) + " m" : ""), h("div", { class: "l" }, days === 0 ? "es hoy" : "en " + days + " días"));
+      const days = Math.round((t(r.fecha) - t(S.hoy)) / dayMs);
+      const e = h("button", { type: "button", class: "goal" });
+      const left = h("b", { class: "num" }, String(days)); left.append(h("small", null, "días"));
+      const txt = h("span"); txt.append(h("strong", null, r.nombre), h("span", null, fshort(r.fecha) + " · " + r.km + " km" + (r.desnivel_m ? " · +" + fmt(r.desnivel_m) + " m" : "")));
+      e.append(left, txt);
+      e.addEventListener("click", () => { calMonth = monthIndex(r.fecha); renderCal(); $("cal-card").scrollIntoView({ block: "start" }); });
       g.append(e);
     }
     box.append(g);
   }
-  if (!weeks.length) { box.append(h("div", { class: "empty" }, "Sin guía para esta semana.")); return; }
-  const range = (w) => w.km_min == null ? "carrera" : w.km_min + "-" + w.km_max + " km";
-  const [now, ...rest] = weeks;
-  const head = h("div", { class: "pace" });
-  head.append(h("div", { class: "l" }, "Referencia de la semana"), h("div", { class: "v num" }, range(now)));
-  if (now.hecho_km != null) head.append(h("div", { class: "l" }, "Llevas " + fmt(now.hecho_km, 1) + " km en " + now.hecho_tiempo));
-  const tips = h("ul", { class: "tips" });
-  for (const x of now.consejos || []) tips.append(h("li", null, x));
-  box.append(head, h("div", { class: "sub" }, now.foco), tips, h("h3", null, "Semanas siguientes"));
+
+  const top = Math.max(1, ...rest.map(w => w.km_max || 0));
   const list = h("div", { class: "weeks" });
-  for (const w of allWeeks ? rest : rest.slice(0, 3)) {
+  for (const w of rest) {
     const e = h("div", { class: "wk" + (w.carrera ? " race" : "") });
-    e.append(h("small", null, fshort(w.lunes)), h("span", null, w.foco + (w.larga_km ? " Larga de ~" + w.larga_km + " km." : "")), h("b", null, range(w)));
+    e.append(h("small", null, fshort(w.lunes)));
+    if (w.carrera) e.append(h("em", null, w.carrera));
+    else {
+      const rng = h("div", { class: "rng", title: ETIQUETA[w.tipo] || "" }), i = h("i");
+      i.style.left = w.km_min / top * 100 + "%"; i.style.width = (w.km_max - w.km_min) / top * 100 + "%";
+      rng.append(i);
+      e.append(rng, h("b", null, w.km_min + "-" + w.km_max + " km"));
+    }
     list.append(e);
   }
-  box.append(list);
-  if (rest.length > 3) {
-    const more = h("button", { type: "button", class: "btn more" }, allWeeks ? "Ver menos" : "Ver todas hasta " + (goals.length ? goals[goals.length - 1].nombre : "el final"));
-    more.addEventListener("click", () => { allWeeks = !allWeeks; renderGuide(); });
-    box.append(more);
-  }
+  const tips = h("ul", { class: "tips" });
+  for (const x of now.consejos || []) tips.append(h("li", null, x));
+  box.append(fold("Consejos", tips), fold("Próximas semanas", list));
 }
 function renderZones() {
   const p = S.plan, z = p.zonas_fc;
@@ -838,7 +866,7 @@ function renderRuns() {
   const list = full.length ? full : (S.ultimas_carreras || []);
   $("runs-card").hidden = !list.length;
   const box = $("runs"); box.replaceChildren();
-  for (const r of allRuns ? list : list.slice(0, 8)) {
+  for (const r of allRuns ? list : list.slice(0, 4)) {
     const e = h(r.clave ? "button" : "div", { class: "run", type: "button" });
     e.append(h("div", { class: "dt" }, fdate(r.date)), withUnit("k num", fmt(r.km, 2), "km"));
     const m = h("div", { class: "m" });
@@ -850,26 +878,29 @@ function renderRuns() {
     box.append(e);
   }
   const more = $("runs-more");
-  more.hidden = list.length <= 8;
-  more.textContent = allRuns ? "Ver solo las últimas" : "Ver las " + list.length + " carreras";
+  more.hidden = list.length <= 4;
+  more.textContent = allRuns ? "Ver solo las últimas" : "Ver las " + list.length;
 }
 $("runs-more").addEventListener("click", () => { allRuns = !allRuns; renderRuns(); });
 
 /* ------------------------------------------------------------ coach */
 function points(list) {
   const box = h("div", { class: "points" });
-  for (const p of list) { const e = h("div", { class: "point " + p.nivel }); e.append(h("i", { "aria-hidden": "true" }), h("span", null, p.texto)); box.append(e); }
+  for (const p of list) {
+    const e = h("details", { class: "point " + p.nivel }), head = h("summary");
+    head.append(h("i", { "aria-hidden": "true" }), h("span", null, p.corto || p.texto));
+    e.append(head, h("p", null, p.texto)); box.append(e);
+  }
   return box;
 }
 function renderCoach() {
   const last = (S.carreras || [])[0];
-  $("coach-card").hidden = !(S.coach && S.coach.length) && !last;
-  $("coach").replaceChildren(...points(S.coach || []).childNodes);
-  const box = $("coach-last"); box.replaceChildren();
-  if (!last) return;
-  const open = h("button", { type: "button", class: "btn more" }, "Ver la carrera");
-  open.addEventListener("click", () => openRun(last.clave));
-  box.append(h("h3", null, "Tu última carrera · " + fshort(last.date)), points(last.coach.puntos), open);
+  const advice = S.coach || [];
+  // lo general y lo que mejorar de la última salida; el resto está en su ficha
+  const own = last ? last.coach.puntos.filter(p => p.nivel === "ojo") : [];
+  const list = advice.concat(own.length ? own : last ? last.coach.puntos.slice(0, 1) : []);
+  $("coach-card").hidden = !list.length;
+  $("coach").replaceChildren(points(list.slice(0, 3)));
 }
 
 /* ------------------------------------------------------------ ficha de una carrera */
@@ -988,28 +1019,44 @@ async function showRun(key) {
   }
   body.append(kpis, h("h3", null, "Coach"), points(run.coach.puntos));
   if (!d) {
-    body.append(h("div", { class: "empty" }, run.source === "manual" ? "Carrera apuntada a mano: no hay datos del reloj." : "El detalle aún no se ha descargado de Garmin. Llegará en la próxima sincronización desde tu ordenador."));
+    body.append(h("div", { class: "empty" }, run.source === "manual" ? "Apuntada a mano: no hay datos del reloj." : "El detalle llegará en la próxima sincronización."));
     return;
   }
-  const all = { ...sum, vo2max: run.vo2max };
+  const series = d.series || {};
+  // las gráficas se dibujan cuando se ven: dentro de un plegable cerrado no tienen ancho
+  const draw = (target, keys) => {
+    for (const [k, title, color, value, format, invert] of CHARTS) {
+      if (!keys.includes(k) || !series.dist || !series[k]) continue;
+      const head = h("h3", null, title), host = h("div", { class: "chart" });
+      target.append(head, host);
+      if (!lineChart(host, series.dist, series[k].map(v => v == null ? null : value(v)), color, format, invert, title)) { head.remove(); host.remove(); }
+    }
+  };
+  draw(body, ["v", "hr", "ele"]);
+
+  const gap = h("div"); gap.style.height = "16px"; body.append(gap);
+  if (d.parciales && d.parciales.length) body.append(fold("Parciales", lapTable(d.parciales)));
+
+  const all = { ...sum, vo2max: run.vo2max }, data = [];
   for (const [title, fields] of GRUPOS) {
     const pairs = fields.map(([k, label, f]) => [label, all[k] == null ? null : f(all[k])]).filter(p => p[1] != null);
-    if (pairs.length) body.append(h("h3", null, title), statGrid(pairs));
+    if (pairs.length) data.push(h("h3", null, title), statGrid(pairs));
   }
   if (d.tiempo) {
     const w = d.tiempo;
-    body.append(h("h3", null, "Clima"), statGrid([["Cielo", CIELO[w.cielo] || w.cielo], ["Temperatura", unit("°C")(w.temp_c)], ["Sensación", unit("°C")(w.sensacion_c)], ["Humedad", unit("%")(w.humedad)], ["Viento", unit("km/h")(w.viento_kmh)]].filter(p => p[1])));
+    data.push(h("h3", null, "Clima"), statGrid([["Cielo", CIELO[w.cielo] || w.cielo], ["Temperatura", unit("°C")(w.temp_c)], ["Sensación", unit("°C")(w.sensacion_c)], ["Humedad", unit("%")(w.humedad)], ["Viento", unit("km/h")(w.viento_kmh)]].filter(p => p[1])));
   }
-  if (d.parciales && d.parciales.length) body.append(h("h3", null, "Parciales"), lapTable(d.parciales));
-  if (d.zonas_fc) body.append(h("h3", null, "Tiempo en zonas de FC (Garmin)"), zoneBars(d.zonas_fc, "lpm"));
-  if (d.zonas_potencia) body.append(h("h3", null, "Tiempo en zonas de potencia"), zoneBars(d.zonas_potencia, "vatios"));
-  const series = d.series || {};
-  for (const [k, title, color, value, format, invert] of CHARTS) {
-    if (!series.dist || !series[k]) continue;
-    const head = h("h3", null, title), host = h("div", { class: "chart" });
-    body.append(head, host);
-    if (!lineChart(host, series.dist, series[k].map(v => v == null ? null : value(v)), color, format, invert, title)) { head.remove(); host.remove(); }
-  }
+  body.append(fold("Todos los datos", ...data));
+
+  const zones = [];
+  if (d.zonas_fc) zones.push(h("h3", null, "Frecuencia cardiaca (Garmin)"), zoneBars(d.zonas_fc, "lpm"));
+  if (d.zonas_potencia) zones.push(h("h3", null, "Potencia"), zoneBars(d.zonas_potencia, "vatios"));
+  if (zones.length) body.append(fold("Zonas", ...zones));
+
+  const more = fold("Más gráficas");
+  let drawn = false;
+  more.addEventListener("toggle", () => { if (more.open && !drawn) { drawn = true; draw(more, ["cad", "pot", "zancada", "contacto", "osc", "ratio"]); } });
+  body.append(more);
 }
 // la carrera abierta va en la URL: se puede enlazar y el botón "atrás" la cierra
 function openRun(key) {
@@ -1069,6 +1116,7 @@ function renderAll() { renderTop(); renderCal(); renderGuide(); renderZones(); r
 
 fetch("summary.json", { cache: "no-store" }).then(r => r.json()).then(j => {
   S = j; renderAll(); syncHash();
+  $("fold-charts").addEventListener("toggle", renderCharts);
   let tmr, lastW = 0;
   new ResizeObserver(() => { const w = document.body.clientWidth; if (w === lastW) return; lastW = w; clearTimeout(tmr); tmr = setTimeout(renderCharts, 120); }).observe(document.body);
 }).catch(e => { document.body.append(h("p", { style: "padding:24px" }, "No se pudo cargar summary.json. Ejecuta `mil build` y abre el panel desde un servidor local (python -m http.server -d docs).")); console.error(e); });
