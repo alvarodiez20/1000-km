@@ -280,7 +280,8 @@ def cmd_build(a, root: Path, cfg: dict) -> None:
     s = build_summary(root, cfg, private=a.privado)
     out = root / "docs"
     out.mkdir(exist_ok=True)
-    shutil.copy(SITE_SRC / "index.html", out / "index.html")
+    for name in ("index.html", "cuerpo.json", "cuerpo-LICENSE.txt"):
+        shutil.copy(SITE_SRC / name, out / name)
     runs, details, extra = panel_runs(root, cfg, dt.date.today())
     shutil.rmtree(out / "detalle", ignore_errors=True)
     for key, det in details.items():

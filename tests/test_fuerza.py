@@ -1,10 +1,12 @@
 import datetime as dt
+import json
 import pathlib
 import re
 
 from mil import fuerza, planner, weekly
 
-HTML = (pathlib.Path(__file__).resolve().parents[1] / "site" / "index.html").read_text(encoding="utf-8")
+SITE = pathlib.Path(__file__).resolve().parents[1] / "site"
+HTML = (SITE / "index.html").read_text(encoding="utf-8")
 
 
 def test_every_exercise_has_a_drawing():
@@ -20,6 +22,13 @@ def test_every_exercise_is_explained():
     for e in fuerza.EJERCICIOS.values():
         assert e["para"] and e["ojo"] and len(e["pasos"]) == 3
         assert e["musculos"] and set(e["musculos"]) <= known
+
+
+def test_every_muscle_is_on_the_body_map():
+    body = json.loads((SITE / "cuerpo.json").read_text(encoding="utf-8"))
+    groups = set(body["delante"]["musculos"]) | set(body["detras"]["musculos"])
+    block = HTML[HTML.index("const MUSCULOS"):HTML.index("const RITMO")]
+    assert set(re.findall(r'^  \w+: \["[^"]+", "(\w+)"', block, re.M)) <= groups
 
 
 def test_week_lists_what_to_do_and_marks_what_is_done(cfg):

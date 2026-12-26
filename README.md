@@ -31,7 +31,7 @@ El coach comenta cada carrera (subidas bruscas de distancia, intensidad, reparto
 
 ## Guía semanal y carreras
 
-El panel no asigna sesiones a días concretos. Cada semana enseña un margen de kilómetros y lo que toca en general: la salida larga, los rodajes suaves y la fuerza. En la semana en curso marca lo ya corrido y enseña los ejercicios de la fase con su animación, los músculos que trabaja, para qué sirve y cómo se hace (textos y rutinas en `src/mil/fuerza.py`). Las carreras se apuntan en `carreras:` de `config.yaml` (nombre, lugar, fecha, km y desnivel): salen en el calendario y la salida larga de la guía crece poco a poco hacia ellas, con descarga antes y después. El plan de abajo se sigue usando por dentro para medir el avance hacia los 1000 km.
+El panel no asigna sesiones a días concretos. Cada semana enseña un margen de kilómetros y lo que toca en general: la salida larga, los rodajes suaves y la fuerza. En la semana en curso marca lo ya corrido y enseña los ejercicios de la fase con su animación, un mapa de los músculos que trabaja, para qué sirve y cómo se hace (textos y rutinas en `src/mil/fuerza.py`). El mapa del cuerpo (`site/cuerpo.json`) sale de [@musclemap/assets](https://www.npmjs.com/package/@musclemap/assets), licencia MIT en `site/cuerpo-LICENSE.txt`. Las carreras se apuntan en `carreras:` de `config.yaml` (nombre, lugar, fecha, km y desnivel): salen en el calendario y la salida larga de la guía crece poco a poco hacia ellas, con descarga antes y después. El plan de abajo se sigue usando por dentro para medir el avance hacia los 1000 km.
 
 ## El plan
 

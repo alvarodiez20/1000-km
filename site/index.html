@@ -156,28 +156,47 @@
   .exnote { margin: 8px 0 0; font-size: 13.5px; }
   .exs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; align-items: start; }
   .ex { background: var(--sunk); border-radius: 14px; padding: 12px; min-width: 0; }
-  .ex svg { display: block; width: 100%; height: auto; max-height: 230px; }
-  .ex .stage { display: block; width: 100%; padding: 6px; border: 0; border-radius: 10px; background: var(--surface); cursor: pointer; position: relative; }
+  .ex .fig { display: block; width: 100%; height: auto; max-height: 250px; }
+  .ex .stage { display: block; width: 100%; padding: 6px; border: 0; border-radius: 12px; background: linear-gradient(180deg, var(--surface) 55%, var(--page)); cursor: pointer; position: relative; }
   .ex .stage::after { content: "Pausar"; position: absolute; top: 6px; right: 8px; font: 600 11px var(--body); color: var(--ink3); }
   .ex .stage[aria-pressed="true"]::after { content: "Seguir"; }
   .ex .stage:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .ex strong { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 15px; margin-top: 10px; }
   .ex strong span { white-space: nowrap; color: var(--brand-ink); }
+  .works { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
+  .works small { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); }
+  .map { display: flex; gap: 4px; flex: none; }
+  .map figure { margin: 0; width: 70px; text-align: center; }
+  .map svg { display: block; width: 100%; height: auto; }
+  .map figcaption { font-size: 10px; color: var(--ink3); }
+  .map .outline { fill: var(--grid); }
+  .map .off { fill: var(--axis); }
+  .map .on { fill: var(--brand); }
   .ex .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .ex .tags span { font-size: 11.5px; font-weight: 600; color: var(--brand-ink); background: var(--brand-soft); border-radius: 999px; padding: 2px 8px; }
+  .ex .tags span { font-size: 12px; font-weight: 600; color: var(--brand-ink); background: var(--brand-soft); border-radius: 999px; padding: 2px 8px; }
   .ex p, .ex ol { margin: 8px 0 0; font-size: 13.5px; }
   .ex ol { padding-left: 20px; color: var(--ink2); }
   .ex li { margin: 3px 0; }
   .ex .care { font-size: 13px; color: var(--ink2); border-top: 1px solid var(--grid); padding-top: 8px; }
-  .fig line { stroke: var(--ink); stroke-linecap: round; }
-  .fig line.far { stroke: var(--ink3); }
-  .fig line.arm { stroke: var(--ink); paint-order: stroke; }
-  .fig line.muscle { stroke: var(--brand); }
-  .fig .head { fill: var(--ink); }
-  .fig .kg { fill: var(--plan); stroke: var(--ink2); stroke-width: 1.5; opacity: .92; }
-  .fig .kghole { fill: var(--surface); }
+  .fig { --piel: #e9ad84; --piel2: #bd8763; --camiseta: #4d7ea8; --pantalon: #2f3645; --pantalon2: #222834; --zapa: #23232a; }
+  .fig .skin { fill: var(--piel); } .fig .skin.far { fill: var(--piel2); }
+  .fig .shirt { fill: var(--camiseta); }
+  .fig .shorts { fill: var(--pantalon); } .fig .shorts.far { fill: var(--pantalon2); }
+  .fig .shoe { fill: var(--zapa); stroke: var(--ink3); stroke-width: .5; }
+  .fig .hair { fill: #4a3328; }
+  .fig .eye { fill: #2a1a12; }
+  .fig .muscle { fill: #ff4d12; fill-opacity: .9; }
+  .fig .ghost { opacity: .16; }
+  .fig .ghost * { fill: var(--ink); stroke: none; }
+  .fig .iron { fill: #3b3d46; stroke: #8b8f9c; stroke-width: 1; }
+  .fig .handle { fill: none; stroke: #6b6f7c; stroke-width: 2; }
+  .fig .bar { stroke: #8b8f9c; stroke-width: 2.2; stroke-linecap: round; }
+  .fig .plate { fill: #3b3d46; fill-opacity: .72; stroke: #8b8f9c; stroke-width: 1.4; }
+  .fig .hub { fill: #d7d9df; }
   .fig .prop { fill: var(--axis); }
-  .fig line.floor { stroke: var(--axis); stroke-width: 2; }
+  .fig .wood { fill: #b98a55; } .fig .woodtop { fill: #d6aa72; }
+  .fig .shadow { fill: var(--ink); opacity: .09; }
+  .fig .floor { stroke: var(--axis); stroke-width: 1.2; }
   .fig text { fill: var(--ink3); font: 600 9px var(--body); }
   .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0; }
   .tips { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
@@ -881,16 +900,16 @@ const FIGURAS = {
     { h: [62, 1], s: [60, 13], c: [58, 36], k: [59, 53], a: [57, 68], t: [63, 72], k2: [72, 44], a2: [64, 56], t2: [69, 61], e: [70, 20], m: [72, 8], caja: [53, 74, 30, 18] },
   ],
 };
-// músculo: [nombre, segmento (de arriba abajo), lado (1 delante, -1 detrás), desde, hasta]
+// músculo: [nombre, zona del cuerpo, segmento (de arriba abajo), lado (1 delante, -1 detrás), desde, hasta, separación, radios]
 const MUSCULOS = {
-  cuadriceps: ["Cuádriceps", "c", "k", 1, .18, .85],
-  isquios: ["Isquios", "c", "k", -1, .3, .88],
-  gluteos: ["Glúteos", "c", "k", -1, 0, .3],
-  gemelo: ["Gemelo", "k", "a", -1, .05, .48],
-  soleo: ["Sóleo", "k", "a", -1, .42, .78],
-  abdomen: ["Abdomen", "s", "c", 1, .25, .95],
-  oblicuos: ["Oblicuos", "s", "c", -1, .3, .95],
-  lumbar: ["Lumbar", "s", "c", -1, .5, .95],
+  cuadriceps: ["Cuádriceps", "QUADS", "c", "k", 1, .2, .84, 2.6, 2.3, 1.2],
+  isquios: ["Isquios", "HAMSTRINGS", "c", "k", -1, .32, .86, 2.6, 2.2, 1.2],
+  gluteos: ["Glúteos", "GLUTES", "c", "k", -1, 0, .24, 2.7, 3, 2],
+  gemelo: ["Gemelo", "CALVES", "k", "a", -1, .1, .45, 2.1, 2, 1.1],
+  soleo: ["Sóleo", "CALVES", "k", "a", -1, .48, .76, 1.4, 1.3, .8],
+  abdomen: ["Abdomen", "CORE", "s", "c", 1, .38, .9, 3.6, 2, 1.8],
+  oblicuos: ["Oblicuos", "OBLIQUES", "s", "c", -1, .45, .9, 3, 2.1, 1.8],
+  lumbar: ["Lumbar", "BACK_LOWER", "s", "c", -1, .58, .95, 3.7, 2, 1.8],
 };
 // segundos por repetición y en qué momentos está en la postura 1, 1, 2, 2 y 1
 const RITMO = {
@@ -898,55 +917,136 @@ const RITMO = {
   plancha: [5, "0;.15;.3;.9;1"], plancha_lateral: [5, "0;.15;.3;.9;1"], escalon_salto: [2.2, "0;.2;.45;.6;1"],
 };
 const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-function segment(p, from, to) { return p[from] && p[to] ? { x1: p[from][0], y1: p[from][1], x2: p[to][0], y2: p[to][1] } : null; }
-// trozo del segmento pegado a su cara de delante o de atrás
-function muscle(p, key, width) {
-  const [, from, to, side, f0, f1] = MUSCULOS[key], s = segment(p, from, to);
-  if (!s) return null;
-  const dx = s.x2 - s.x1, dy = s.y2 - s.y1, len = Math.hypot(dx, dy) || 1, off = side * (width / 2 - 1.6);
-  const ox = dy / len * off, oy = -dx / len * off;
-  return { x1: s.x1 + dx * f0 + ox, y1: s.y1 + dy * f0 + oy, x2: s.x1 + dx * f1 + ox, y2: s.y1 + dy * f1 + oy };
+// forma de la pesa de cada ejercicio (por defecto, disco de barra)
+const PESAS = { sentadilla_goblet: "rusa", talones_recta: "mancuerna", talones_lentos: "mancuerna", talones_flexionada: "disco", zancada_bulgara: "mancuerna" };
+
+const n1 = (v) => +v.toFixed(1);
+const mix = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+// vector unitario hacia delante del cuerpo para un segmento que va de p (arriba) a q (abajo)
+const front = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [dy / l, -dx / l]; };
+const move = (p, v, d) => [p[0] + v[0] * d, p[1] + v[1] * d];
+// miembro que se estrecha: de p con radio r0 a q con radio r1, con los extremos redondos
+function capsule(p, q, r0, r1) {
+  const n = front(p, q), a = move(p, n, r0), b = move(q, n, r1), c = move(q, n, -r1), d = move(p, n, -r0);
+  return `M${a.map(n1)} L${b.map(n1)} A${r1},${r1} 0 0 1 ${c.map(n1)} L${d.map(n1)} A${r0},${r0} 0 0 1 ${a.map(n1)} Z`;
 }
-const ANCHO = { "h s": 5, "s c": 13, "c k": 11, "k a": 8, "a t": 5, "s e": 6.5, "e m": 5.5 };
-const widthOf = (from, to) => ANCHO[from + " " + to];
-// dibuja en g la postura A; si hay B, cada pieza va y vuelve entre las dos
-function drawPose(g, A, B, muscles, tempo) {
-  const put = (tag, cls, of, extra) => {
-    const a = of(A);
-    if (!a) return;
-    const el = sv(tag, { class: cls, ...a, ...extra }, g), b = B && of(B);
-    if (!b) return;
-    for (const attr in a) {
-      if (a[attr] === b[attr]) continue;
-      sv("animate", { attributeName: attr, values: [a, a, b, b, a].map(v => +v[attr].toFixed(1)).join(";"), keyTimes: tempo[1], dur: tempo[0] + "s", repeatCount: "indefinite" }, el);
-    }
-  };
-  const limb = (from, to, cls, width) => put("line", cls, (p) => segment(p, from, to), { "stroke-width": width || widthOf(from, to) });
-  const xy = (p, key) => p[key] ? { cx: p[key][0], cy: p[key][1] } : null;
-  sv("line", { class: "floor", x1: 2, x2: 98, y1: 95, y2: 95 }, g);
-  if (A.pared) sv("rect", { class: "prop", x: A.pared, y: 0, width: 4, height: 94 }, g);
-  if (A.caja) sv("rect", { class: "prop", x: A.caja[0], y: A.caja[1], width: A.caja[2], height: A.caja[3], rx: 2 }, g);
-  limb("c", "k2", "far", 9); limb("k2", "a2", "far", 7); limb("a2", "t2", "far", 4.5);
-  limb("k", "a"); limb("a", "t"); limb("c", "k"); limb("h", "s"); limb("s", "c");
-  for (const key of muscles) put("line", "muscle", (p) => muscle(p, key, widthOf(MUSCULOS[key][1], MUSCULOS[key][2])), { "stroke-width": 4.2 });
-  put("circle", "head", (p) => xy(p, "h"), { r: 7 });
-  if (A.kg) {
-    put("circle", "kg", (p) => xy(p, "kg"), { r: A.kg[2] });
-    put("circle", "kghole", (p) => xy(p, "kg"), { r: 1.8 });
+// pieza cuyos atributos salen de la postura; con una segunda postura va y vuelve entre las dos
+function piece(g, tag, cls, of, A, B, tempo, extra) {
+  const a = of(A);
+  if (!a) return null;
+  const el = sv(tag, { class: cls, ...a, ...extra }, g), b = B && of(B);
+  if (b) for (const attr in a) {
+    if (a[attr] === b[attr]) continue;
+    sv("animate", { attributeName: attr, values: [a, a, b, b, a].map(v => v[attr]).join(";"), keyTimes: tempo[1], calcMode: "spline", keySplines: "0 0 1 1;.45 0 .25 1;0 0 1 1;.45 0 .55 1", dur: tempo[0] + "s", repeatCount: "indefinite" }, el);
   }
-  limb("s", "e", "arm"); limb("e", "m", "arm");
+  return el;
+}
+function body(g, A, B, tempo, muscles, kind) {
+  const add = (tag, cls, of, extra) => piece(g, tag, cls, of, A, B, tempo, extra);
+  const limb = (cls, from, to, r0, r1) => add("path", cls, (p) => p[from] && p[to] ? { d: capsule(p[from], p[to], r0, r1) } : null);
+  const dot = (cls, key, r) => add("circle", cls, (p) => p[key] ? { cx: n1(p[key][0]), cy: n1(p[key][1]) } : null, { r });
+  const part = (cls, from, to, f0, f1, r0, r1, off) => add("path", cls, (p) => {
+    if (!p[from] || !p[to]) return null;
+    const n = front(p[from], p[to]);
+    return { d: capsule(move(mix(p[from], p[to], f0), n, off || 0), move(mix(p[from], p[to], f1), n, off || 0), r0, r1) };
+  });
+  const leg = (cls, c, k, a, t) => {
+    limb("skin" + cls, k, a, 3.9, 2.3);
+    part("skin" + cls, k, a, .06, .5, 3.3, 1.9, -1.4);          // bulto del gemelo
+    limb("shoe" + cls, a, t, 2.9, 2.2);
+    limb("skin" + cls, c, k, 5.7, 3.9);
+    part("shorts" + cls, c, k, 0, .56, 6.4, 5);
+  };
+  // la otra pierna: la del ejercicio o, si las dos hacen lo mismo, asomando por detrás
+  if (A.k2) leg(" far", "c", "k2", "a2", "t2");
+  else piece(sv("g", { transform: "translate(3.5 -1)" }, g), "path", "skin far", (p) => ({ d: capsule(p.c, p.k, 5.4, 3.8) }), A, B, tempo),
+       piece(g.lastChild, "path", "skin far", (p) => ({ d: capsule(p.k, p.a, 3.8, 2.2) }), A, B, tempo),
+       piece(g.lastChild, "path", "shoe far", (p) => ({ d: capsule(p.a, p.t, 2.8, 2.1) }), A, B, tempo);
+  leg("", "c", "k", "a", "t");
+  dot("shorts", "c", 6.3);
+  limb("shirt", "c", "s", 5.6, 7.1);
+  limb("skin", "s", "h", 3, 2.6);
+  // cabeza: pelo detrás y arriba, cara delante, según hacia dónde va el cuello
+  const head = (cls, fwd, up, r) => add("circle", cls, (p) => {
+    const n = front(p.h, p.s), u = [n[1], -n[0]];
+    const dir = u[0] * (p.h[0] - p.s[0]) + u[1] * (p.h[1] - p.s[1]) < 0 ? [-u[0], -u[1]] : u;
+    const q = move(move(p.h, n, fwd), dir, up);
+    return { cx: n1(q[0]), cy: n1(q[1]) };
+  }, { r });
+  head("hair", -1.2, 1.2, 6.5);
+  head("skin", .9, -.6, 5.6);
+  head("eye", 3.8, .2, .8);
+  for (const key of muscles) {
+    const [, , from, to, side, f0, f1, off, r0, r1] = MUSCULOS[key];
+    part("muscle", from, to, f0, f1, r0, r1, side * off);
+  }
+  if (A.kg && kind === "disco") {
+    dot("plate", "kg", A.kg[2]);
+    dot("hub", "kg", 2);
+  }
+  limb("skin", "s", "e", 3.4, 2.5);
+  part("shirt", "s", "e", 0, .45, 4.1, 3.3);
+  limb("skin", "e", "m", 2.6, 1.8);
+  dot("skin", "m", 2.4);
+  if (A.kg && kind === "rusa") {
+    add("circle", "handle", (p) => ({ cx: n1(p.kg[0] + 1), cy: n1(p.kg[1] - 3) }), { r: 3.4 });
+    add("circle", "iron", (p) => ({ cx: n1(p.kg[0] + 1), cy: n1(p.kg[1] + 2.5) }), { r: 5.4 });
+  }
+  if (A.kg && kind === "mancuerna") {
+    const r = Math.max(3.2, A.kg[2] * .55);
+    add("path", "bar", (p) => ({ d: `M${n1(p.m[0] - 4)},${n1(p.m[1])} L${n1(p.m[0] + 4)},${n1(p.m[1])}` }));
+    for (const dx of [-5, 5]) add("circle", "iron", (p) => ({ cx: n1(p.m[0] + dx), cy: n1(p.m[1]) }), { r });
+  }
+}
+function scenery(g, p) {
+  const xs = [p.a, p.a2, p.c, p.h].filter(Boolean).map(q => q[0]);
+  const lo = Math.min(...xs), hi = Math.max(...xs);
+  sv("ellipse", { class: "shadow", cx: (lo + hi) / 2, cy: 95, rx: (hi - lo) / 2 + 14, ry: 2.6 }, g);
+  sv("line", { class: "floor", x1: 2, x2: 98, y1: 95.5, y2: 95.5 }, g);
+  if (p.pared) sv("rect", { class: "prop", x: p.pared, y: -2, width: 5, height: 97, rx: 1.5 }, g);
+  if (p.caja) {
+    const [x, y, w, hh] = p.caja;
+    sv("rect", { class: "wood", x, y, width: w, height: hh, rx: 2 }, g);
+    sv("rect", { class: "woodtop", x, y, width: w, height: 3.5, rx: 1.75 }, g);
+  }
 }
 function figure(id, name, muscles) {
-  const [A, B] = FIGURAS[id], still = quieto(), tempo = RITMO[id] || RITMO.normal;
+  const [A, B] = FIGURAS[id], still = quieto(), tempo = RITMO[id] || RITMO.normal, kind = PESAS[id] || "disco";
   const svg = sv("svg", { class: "fig", viewBox: still ? "0 -9 212 108" : "0 -9 100 108", role: "img", "aria-label": name + (still ? ": postura inicial y final" : ": animación del movimiento") });
-  if (!still) { drawPose(svg, A, B, muscles, tempo); return svg; }
+  if (!still) {
+    scenery(svg, A);
+    body(sv("g", { class: "ghost", "aria-hidden": "true" }, svg), B, null, null, [], kind); // hasta dónde llegar
+    body(sv("g", null, svg), A, B, tempo, muscles, kind);
+    return svg;
+  }
   [A, B].forEach((p, i) => {
     const g = sv("g", { transform: `translate(${i * 112} 0)` }, svg);
-    drawPose(g, p, null, muscles);
+    scenery(g, p);
+    body(sv("g", null, g), p, null, null, muscles, kind);
     sv("text", { x: 4, y: 2 }, g, String(i + 1));
   });
   return svg;
 }
+
+/* mapa muscular: cuerpo de frente y de espalda (site/cuerpo.json, de @musclemap/assets, MIT) */
+let anatomia = null;
+const loadBody = () => anatomia || (anatomia = fetch("cuerpo.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { anatomia = null; throw e; }));
+function muscleMap(muscles) {
+  const box = h("div", { class: "map" });
+  const active = new Set(muscles.map(m => MUSCULOS[m][1]));
+  loadBody().then(data => {
+    for (const [view, label] of [["delante", "Delante"], ["detras", "Detrás"]]) {
+      const fig = h("figure"), names = muscles.map(m => MUSCULOS[m][0]).join(", ");
+      const svg = sv("svg", { viewBox: data.viewBox, role: "img", "aria-label": `Cuerpo, ${label.toLowerCase()}. Trabaja: ${names}` });
+      sv("path", { class: "outline", d: data[view].contorno }, svg);
+      for (const [group, d] of Object.entries(data[view].musculos)) sv("path", { class: active.has(group) ? "on" : "off", d }, svg);
+      fig.append(svg, h("figcaption", null, label));
+      box.append(fig);
+    }
+  }).catch(() => box.remove()); // sin el dibujo quedan las etiquetas
+  return box;
+}
+
 function exercises(routine) {
   const wrap = h("div"), box = h("div", { class: "exs" });
   wrap.append(h("p", { class: "exnote" }, routine.nota + " Agujetas, bien; dolor, para."), box);
@@ -966,11 +1066,14 @@ function exercises(routine) {
     }
     const tags = h("div", { class: "tags" });
     for (const m of x.musculos) tags.append(h("span", null, MUSCULOS[m][0]));
+    const works = h("div", { class: "works" }), label = h("div");
+    label.append(h("small", null, "Trabaja"), tags);
+    works.append(muscleMap(x.musculos), label);
     const why = h("p", { class: "why" }); why.append(h("b", null, "Para qué: "), document.createTextNode(x.para));
     const steps = h("ol");
     for (const step of x.pasos) steps.append(h("li", null, step));
     const care = h("p", { class: "care" }); care.append(h("b", null, "Ojo: "), document.createTextNode(x.ojo));
-    card.append(stage, name, tags, why, steps, care);
+    card.append(stage, name, works, why, steps, care);
     box.append(card);
   }
   return wrap;

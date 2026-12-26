@@ -48,6 +48,7 @@ def build_demo(root: Path, cfg: dict, site_src: Path, today: dt.date) -> Path:
     s = analysis.summarize(cfg, plan, acts, wellness, {"vo2max": 44, "last_sync": today.isoformat() + "T08:00:00"}, today, include_wellness=True)
     out = root / "docs-demo"
     out.mkdir(exist_ok=True)
-    shutil.copy(site_src / "index.html", out / "index.html")
+    for name in ("index.html", "cuerpo.json", "cuerpo-LICENSE.txt"):
+        shutil.copy(site_src / name, out / name)
     write_json(out / "summary.json", s)
     return out
