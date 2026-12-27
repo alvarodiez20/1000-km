@@ -22,14 +22,14 @@
     },
     {
       "actual": 77.9,
-      "date": "2026-12-26",
-      "plan": 60.0,
-      "today": true
-    },
-    {
-      "actual": null,
       "date": "2026-12-27",
       "plan": 65.5
+    },
+    {
+      "actual": 77.9,
+      "date": "2026-12-27",
+      "plan": 65.5,
+      "today": true
     },
     {
       "actual": null,
@@ -324,12 +324,12 @@
     "2026-12-14": {
       "carreras": 1,
       "km": 6.29,
-      "segundos": 2181
+      "segundos": 2203
     },
     "2026-12-15": {
       "carreras": 1,
       "km": 6.14,
-      "segundos": 2270
+      "segundos": 2276
     },
     "2026-12-16": {
       "paron": true
@@ -352,12 +352,12 @@
     "2026-12-22": {
       "carreras": 1,
       "km": 5.43,
-      "segundos": 1904
+      "segundos": 1907
     },
     "2026-12-23": {
       "carreras": 1,
       "km": 6.06,
-      "segundos": 2375
+      "segundos": 2376
     },
     "2026-12-24": {
       "escalada": true
@@ -365,21 +365,21 @@
     "2026-12-25": {
       "carreras": 1,
       "km": 10.6,
-      "segundos": 4017
+      "segundos": 4035
     }
   },
   "con_bienestar": false,
-  "delta_km": 17.9,
-  "dias_restantes": 332,
+  "delta_km": 12.4,
+  "dias_restantes": 331,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 17.9 km por delante del plan."
+    "texto": "Vas 12.4 km por delante del plan."
   },
   "faltan_km": 922.1,
   "fin": "2027-11-23",
-  "generado": "2026-12-26T02:16:02",
+  "generado": "2026-12-27T18:05:46",
   "hecho_km": 77.9,
-  "hoy": "2026-12-26",
+  "hoy": "2026-12-27",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.379,
@@ -393,12 +393,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.4,
+  "necesario_semana_km": 19.5,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-26T02:16:02",
+    "last_sync": "2026-12-27T18:05:46",
     "vo2max": 50
   },
   "plan": {
@@ -452,8 +452,8 @@
       "techo_facil": 160
     }
   },
-  "plan_hasta_hoy_km": 60.0,
-  "proyeccion_km": 740.0,
+  "plan_hasta_hoy_km": 65.5,
+  "proyeccion_km": 738.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -1012,31 +1012,31 @@
       "avg_hr": 156.0,
       "date": "2026-12-25",
       "km": 10.6,
-      "pace_s_km": 379.1
+      "pace_s_km": 380.9
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-23",
       "km": 6.06,
-      "pace_s_km": 391.7
+      "pace_s_km": 391.9
     },
     {
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
-      "pace_s_km": 350.7
+      "pace_s_km": 351.4
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
-      "pace_s_km": 369.8
+      "pace_s_km": 370.8
     },
     {
       "avg_hr": 161.0,
       "date": "2026-12-14",
       "km": 6.29,
-      "pace_s_km": 346.5
+      "pace_s_km": 350.1
     },
     {
       "avg_hr": null,
