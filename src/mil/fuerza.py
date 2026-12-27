@@ -142,6 +142,12 @@ NOTAS = {
 }
 
 
+# ejercicios en los que tiene sentido apuntar los kilos
+CON_PESO = {"sentadilla_goblet", "peso_muerto_rumano", "sentadilla", "talones_recta", "talones_flexionada",
+            "zancada_bulgara", "sentadilla_pesada", "peso_muerto", "talones_pesados"}
+DESCANSOS = {"A": 60, "B": 120, "C": 150}  # s entre series
+
+
 def descripcion(clave: str) -> str:
     return ", ".join(f"{EJERCICIOS[e]['nombre']} {series}" for e, series in RUTINAS[clave][1]) + "."
 
@@ -149,8 +155,8 @@ def descripcion(clave: str) -> str:
 def catalogo() -> dict:
     def ficha(e: str, series: str) -> dict:
         slug, order = DIBUJOS[e]
-        return {"id": e, "series": series, **EJERCICIOS[e], "tempo": TEMPOS.get(e, TEMPO),
+        return {"id": e, "series": series, **EJERCICIOS[e], "tempo": TEMPOS.get(e, TEMPO), "peso": e in CON_PESO,
                 "fotos": [f"ejercicios/{slug}-{i}.webp" for i in range(len(order))]}
 
-    return {k: {"titulo": titulo, "nota": NOTAS[k], "ejercicios": [ficha(e, series) for e, series in lista]}
+    return {k: {"titulo": titulo, "nota": NOTAS[k], "descanso": DESCANSOS[k], "ejercicios": [ficha(e, series) for e, series in lista]}
             for k, (titulo, lista) in RUTINAS.items()}

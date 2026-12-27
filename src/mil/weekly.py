@@ -135,7 +135,7 @@ def _todo(week: dict, race: dict | None, ceiling: int, routine: str) -> list[dic
         value, note = "1-2", "con la mitad de series"
     else:
         value, note = "2", "unos 25 min cada una"
-    out.append({"que": "fuerza", "rutina": routine, "valor": f"{value} x fuerza {routine}", "texto": note})
+    out.append({"que": "fuerza", "rutina": routine, "media": value != "2", "sesiones": 2 if value == "2" else 1, "valor": f"{value} x fuerza {routine}", "texto": note})
     return out
 
 

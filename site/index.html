@@ -150,20 +150,50 @@
   .wk.race { background: var(--brand-soft); }
   .fact em { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--good); margin-top: 4px; }
   .fact.done { background: var(--good-soft); }
-  .fact .btn { margin-top: 8px; font-size: 12px; }
+  .fact .acts { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+  .fact .acts .btn { font-size: 12px; }
+  .btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+  #gym { width: min(520px, calc(100vw - 16px)); }
+  #gym[open] { display: flex; flex-direction: column; }
+  #gym .dbody { flex: 1; overflow-y: auto; min-height: 0; padding-bottom: 12px; }
+  #gym .dhead { position: static; }
+  #gym .stage { aspect-ratio: 16 / 11; margin-top: 10px; }
+  .gsteps { display: flex; gap: 4px; margin-top: 12px; }
+  .gsteps i { flex: 1; height: 5px; border-radius: 3px; background: var(--sunk); }
+  .gsteps i.here { background: var(--axis); } .gsteps i.full { background: var(--good); }
+  .goalreps { font-family: var(--display); font-weight: 700; font-size: 26px; text-align: center; margin-top: 12px; }
+  .center { text-align: center; justify-content: center; }
+  .kg { display: grid; grid-template-columns: auto 90px; justify-content: center; align-items: center; gap: 4px 10px; margin-top: 8px; }
+  .kg label { font-size: 13px; color: var(--ink2); }
+  .kg input { min-height: 40px; width: 100%; border-radius: 10px; border: 1px solid var(--axis); background: var(--sunk); color: var(--ink); font: 600 18px var(--body); text-align: center; }
+  .kg span { grid-column: 1 / -1; text-align: center; font-size: 12px; color: var(--ink3); }
+  .sets { display: flex; justify-content: center; gap: 14px; margin-top: 14px; }
+  .set { width: 62px; height: 62px; border-radius: 50%; border: 2px solid var(--brand); background: transparent; color: var(--ink); font: 700 24px var(--display); cursor: pointer; }
+  .set[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff; }
+  .wide { display: block; width: 100%; margin-top: 8px; min-height: 44px; }
+  .ex.plain { background: none; padding: 0; }
+  .gfoot { border-top: 1px solid var(--grid); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); }
+  .gnav { display: flex; justify-content: space-between; gap: 8px; }
+  .gnav .btn { flex: 1; min-height: 46px; font-size: 14px; }
+  .timer { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 12px; margin-bottom: 10px; }
+  .timer[hidden] { display: none; }
+  .timer span { font-weight: 600; color: var(--ink2); }
+  .timer b { font-family: var(--display); font-size: 34px; line-height: 1; }
+  .timer > i { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--sunk); overflow: hidden; }
+  .timer u { display: block; height: 100%; background: var(--brand); }
   .weeknote { margin-top: 8px; font-size: 13.5px; font-weight: 600; color: var(--good); }
   .wk .todo { grid-column: 1 / -1; font-size: 12.5px; color: var(--ink2); }
   .exnote { margin: 8px 0 0; font-size: 13.5px; }
   .exs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; align-items: start; }
   .ex { background: var(--sunk); border-radius: 14px; padding: 12px; min-width: 0; }
-  .ex .stage { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 12px; background: #1b1a20; position: relative; overflow: hidden; }
-  .ex button.stage { cursor: pointer; }
-  .ex .stage img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; visibility: hidden; }
-  .ex .stage img.on { visibility: visible; }
-  .ex .stage.both img { width: calc(50% - 18px); }
-  .ex .stage.both img + img { left: auto; right: 14px; }
-  .ex .stage .hint { position: absolute; top: 8px; right: 10px; font: 600 11px var(--body); color: #a8a296; }
-  .ex .stage:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .stage { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 12px; background: #1b1a20; position: relative; overflow: hidden; }
+  button.stage { cursor: pointer; }
+  .stage img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; opacity: 0; transition: opacity .12s linear; }
+  .stage img.on { opacity: 1; }
+  .stage.both img { width: calc(50% - 18px); }
+  .stage.both img + img { left: auto; right: 14px; }
+  .stage .hint { position: absolute; top: 8px; right: 10px; font: 600 11px var(--body); color: #a8a296; }
+  .stage:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
   .credit { margin: 10px 0 0; font-size: 12px; color: var(--ink3); }
   .credit a { color: inherit; }
   .ex strong { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 15px; margin-top: 10px; }
@@ -183,11 +213,40 @@
   .ex ol { padding-left: 20px; color: var(--ink2); }
   .ex li { margin: 3px 0; }
   .ex .care { font-size: 13px; color: var(--ink2); border-top: 1px solid var(--grid); padding-top: 8px; }
-  .verdict { margin-top: 6px; font-weight: 600; font-size: 14px; color: var(--ink2); }
-  .verdict.up, td.up { color: var(--good); } .verdict.down, td.down { color: var(--warn); }
-  .pchart { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .verdict { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px; color: var(--ink2); background: var(--sunk); border-radius: 999px; padding: 4px 12px; }
+  .verdict.up { color: var(--good); background: var(--good-soft); } .verdict.down { color: var(--warn); background: var(--warn-soft); }
+  .pchart { display: block; width: 100%; height: auto; overflow: visible; }
+  .pchart .recent { fill: var(--brand-soft); opacity: .6; }
+  .pchart .lbl { fill: var(--ink3); font: 600 11px var(--body); }
+  .pchart .trend { fill: none; stroke: var(--brand); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
   .pchart .dot { fill: var(--surface); stroke: var(--brand); stroke-width: 2; cursor: pointer; }
   .pchart .dot:hover, .pchart .dot:focus-visible { fill: var(--brand); outline: none; }
+  .sigs { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; align-items: start; }
+  .sig { background: var(--sunk); border-radius: 14px; }
+  .sig.mejor { background: var(--good-soft); }
+  .sig summary { list-style: none; display: grid; gap: 2px; width: auto; margin: 0; padding: 10px 12px; color: var(--ink2); font-size: 12.5px; }
+  .sig summary::-webkit-details-marker { display: none; }
+  .sig .v { font-family: var(--display); font-weight: 700; font-size: 30px; line-height: 1.1; color: var(--ink); }
+  .sig .v small { font-family: var(--body); font-size: 12px; font-weight: 500; color: var(--ink2); }
+  .sig em { font-style: normal; font-size: 12px; }
+  .sig.mejor em { color: var(--good); font-weight: 600; } .sig.peor em { color: var(--warn); font-weight: 600; }
+  .sig p { margin: 0; padding: 0 12px 10px; font-size: 12.5px; color: var(--ink2); }
+  .tests { display: flex; align-items: flex-end; gap: 6px; margin-top: 10px; }
+  .test { flex: 1; max-width: 90px; display: grid; justify-items: center; gap: 3px; border: 0; background: none; color: var(--ink2); font: 12px var(--body); padding: 0; cursor: pointer; }
+  .test b { font-size: 13px; color: var(--ink); }
+  .test i { display: block; width: 100%; border-radius: 8px 8px 3px 3px; background: linear-gradient(180deg, #ffb347, #ff5a1f); }
+  .test small { font-size: 11px; color: var(--ink3); }
+  .bells { display: grid; gap: 12px; margin-top: 10px; }
+  .bell { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; font-size: 13px; color: var(--ink2); }
+  .bell .lab s { display: inline-block; text-decoration: none; font-weight: 700; font-size: 11px; border-radius: 6px; padding: 0 6px; margin-right: 6px; }
+  .bell strong { color: var(--ink); } .bell.up strong { color: var(--good); } .bell.down strong { color: var(--warn); }
+  .bell > i { grid-column: 1 / -1; position: relative; height: 12px; margin: 0 6px; }
+  .bell > i::before { content: ""; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: var(--grid); }
+  .bell u { position: absolute; top: 4px; height: 4px; border-radius: 2px; background: var(--axis); }
+  .bell.up u { background: var(--good); } .bell.down u { background: var(--warn); }
+  .bell b { position: absolute; top: 0; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; border: 2px solid var(--ink2); background: var(--surface); }
+  .bell b.ahora { background: var(--ink); border-color: var(--ink); }
+  .bell.up b.ahora { background: var(--good); border-color: var(--good); } .bell.down b.ahora { background: var(--warn); border-color: var(--warn); }
   #prog details.fold { border-top: 1px solid var(--grid); padding: 10px 0 0; margin-top: 10px; }
   .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0; }
   .tips { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
@@ -333,7 +392,8 @@
     .fact { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; grid-auto-flow: row dense; gap: 0 12px; align-items: center; text-align: left; padding: 10px 12px; }
     .fact svg { grid-column: 1; grid-row: 1 / span 2; }
     .fact b, .fact span { grid-column: 2; }
-    .fact em, .fact .btn { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
+    .fact em { grid-column: 2; margin: 0; }
+    .fact .acts { grid-column: 3; grid-row: 1 / span 3; flex-direction: column; margin: 0; }
   }
 </style>
 </head>
@@ -455,6 +515,17 @@
     </div>
   </div>
   <div class="dbody" id="d-body"></div>
+</dialog>
+<dialog id="gym" aria-labelledby="g-title">
+  <div class="dhead">
+    <div><h2 id="g-title"></h2><div class="sub" id="g-sub"></div></div>
+    <div><button type="button" class="btn" id="g-close">Cerrar</button></div>
+  </div>
+  <div class="dbody" id="g-body"></div>
+  <div class="gfoot">
+    <div class="timer" id="g-timer" role="timer" hidden></div>
+    <div class="gnav"><button type="button" class="btn" id="g-prev">‹ Anterior</button><button type="button" class="btn primary" id="g-next">Siguiente ›</button></div>
+  </div>
 </dialog>
 <div class="tip" id="tip" role="status"></div>
 
@@ -953,7 +1024,12 @@ function renderGuide() {
   for (const x of now.hacer || []) {
     const e = fact(ICONO_HACER[x.que], x.valor, (x.que === "larga" ? "larga · " : x.que === "suaves" ? "suaves · " : "") + x.texto);
     if (x.hecho) { e.classList.add("done"); e.append(h("em", null, "✓ hecho")); }
-    if (x.que === "fuerza") gym = { tile: e, rutina: x.rutina };
+    if (x.que === "fuerza") {
+      gym = { tile: e, rutina: x.rutina, media: x.media };
+      const n = sessionsThisWeek(now.lunes);
+      if (n >= x.sesiones) e.classList.add("done");
+      if (n) e.append(h("em", null, "✓ " + n + (n === 1 ? " entreno" : " entrenos")));
+    }
     facts.append(e);
   }
   box.append(facts);
@@ -961,10 +1037,14 @@ function renderGuide() {
   const routine = gym && (S.fuerza || {})[gym.rutina];
   if (routine) {
     const ex = fold("Ejercicios · " + routine.titulo, exercises(routine));
-    const go = h("button", { type: "button", class: "btn" }, "Ver ejercicios");
+    const acts = h("div", { class: "acts" }), start = h("button", { type: "button", class: "btn primary" }, "Entrenar"), go = h("button", { type: "button", class: "btn" }, "Ver ejercicios");
+    start.addEventListener("click", () => openGym(gym.rutina, gym.media));
     go.addEventListener("click", () => { ex.open = true; ex.scrollIntoView({ block: "start", behavior: "smooth" }); });
-    gym.tile.append(go);
+    acts.append(start, go);
+    gym.tile.append(acts);
     box.append(ex);
+    const log = gymLog();
+    if (log) box.append(fold("Lo que has levantado", log));
   }
 
   const goals = (S.objetivos || []).filter(g => g.fecha >= S.hoy);
@@ -1063,6 +1143,170 @@ function renderCoach() {
   $("coach").replaceChildren(points(list.slice(0, 3)));
 }
 
+/* ------------------------------------------------------------ modo entreno */
+// Series, descansos y kilos. Se guarda solo en este navegador (localStorage): no se sube ni se publica.
+const GUARDADO = "mil.fuerza";
+function gymData() {
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(GUARDADO)); } catch { /* sin almacenamiento o dato roto */ }
+  return { pesos: {}, sesiones: [], curso: null, ...d };
+}
+let gymMemory = null; // por si el navegador no deja guardar (modo privado)
+const gymLoad = () => gymMemory || gymData();
+function gymSave(d) { try { localStorage.setItem(GUARDADO, JSON.stringify(d)); gymMemory = null; } catch { gymMemory = d; } }
+const localDay = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const kilos = (v) => Number(v).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kg";
+const sessionsThisWeek = (monday) => gymLoad().sesiones.filter(s => t(s.fecha) >= t(monday) && t(s.fecha) < t(monday) + 7 * dayMs).length;
+const exerciseName = (id) => Object.values(S.fuerza || {}).flatMap(r => r.ejercicios).find(x => x.id === id)?.nombre || id;
+function gymLog() {
+  const d = gymLoad(), ids = Object.keys(d.pesos).filter(id => d.pesos[id].length);
+  if (!ids.length && !d.sesiones.length) return null;
+  const box = h("div");
+  if (ids.length) box.append(table(["Ejercicio", "Empezaste", "Última vez"], ids.map(id => {
+    const list = d.pesos[id];
+    return [exerciseName(id), kilos(list[0].kg), { text: kilos(list[list.length - 1].kg), cls: list[list.length - 1].kg > list[0].kg ? "up" : "" }];
+  })));
+  const last = d.sesiones[d.sesiones.length - 1];
+  box.append(h("p", { class: "sub" }, (last ? d.sesiones.length + (d.sesiones.length === 1 ? " entreno. " : " entrenos. ") + "El último, el " + fshort(last.fecha) + ". " : "") + "Guardado solo en este dispositivo."));
+  return box;
+}
+
+let G = null; // entreno abierto
+let countdown = null, timingSet = false;
+function stopTimer() { if (countdown) clearInterval(countdown); countdown = null; const e = $("g-timer"); if (e) { e.hidden = true; e.replaceChildren(); } }
+function startTimer(seconds, label, onEnd) {
+  stopTimer();
+  timingSet = !!onEnd;
+  const host = $("g-timer"), end = Date.now() + seconds * 1000;
+  const value = h("b", { class: "num" }), bar = h("u"), skip = h("button", { type: "button", class: "btn" }, "Saltar");
+  const track = h("i"); track.append(bar);
+  host.hidden = false; host.replaceChildren(h("span", null, label), value, skip, track);
+  skip.addEventListener("click", stopTimer);
+  const tick = () => {
+    const left = Math.max(0, (end - Date.now()) / 1000);
+    value.textContent = hms(Math.ceil(left));
+    bar.style.width = left / seconds * 100 + "%";
+    if (left > 0) return;
+    stopTimer();
+    navigator.vibrate?.(300);
+    if (onEnd) onEnd();
+  };
+  tick();
+  countdown = setInterval(tick, 200);
+}
+function openGym(key, half) {
+  const routine = S.fuerza[key], d = gymLoad(), today = localDay();
+  const saved = d.curso && d.curso.fecha === today && d.curso.rutina === key ? d.curso : null;
+  G = { key, routine, half, i: saved ? Math.min(saved.i, routine.ejercicios.length - 1) : 0, hechas: saved ? saved.hechas : {} };
+  const dlg = $("gym");
+  renderGym();
+  if (!dlg.open) dlg.showModal();
+  keepAwake();
+}
+// que la pantalla no se apague a mitad de serie; el navegador suelta el bloqueo al cambiar de app
+function keepAwake() { navigator.wakeLock?.request("screen").then(lock => { if ($("gym").open) G.lock = lock; else lock.release(); }).catch(() => {}); }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && $("gym").open) keepAwake(); });
+const setsOf = (x) => { const n = parseInt(x.series, 10); return G.half ? Math.ceil(n / 2) : n; };
+const totalSets = () => G.routine.ejercicios.reduce((a, x) => a + setsOf(x), 0);
+const doneSets = () => G.routine.ejercicios.reduce((a, x) => a + (G.hechas[x.id] || []).slice(0, setsOf(x)).filter(Boolean).length, 0);
+function keepGym() { const d = gymLoad(); d.curso = { fecha: localDay(), rutina: G.key, i: G.i, hechas: G.hechas }; gymSave(d); }
+function weightField(x) {
+  const d = gymLoad(), today = localDay(), list = d.pesos[x.id] || [];
+  const before = list.filter(p => p.fecha !== today).pop(), mine = list.find(p => p.fecha === today);
+  const box = h("div", { class: "kg" }), label = h("label", { for: "g-kg" }, "Peso (kg)");
+  const input = h("input", { id: "g-kg", type: "text", inputmode: "decimal", autocomplete: "off", placeholder: before ? String(before.kg).replace(".", ",") : "kg" });
+  if (mine) input.value = String(mine.kg).replace(".", ",");
+  input.addEventListener("change", () => {
+    const kg = Number(input.value.trim().replace(",", ".")), data = gymLoad();
+    const rest = (data.pesos[x.id] || []).filter(p => p.fecha !== today);
+    if (kg > 0 && kg < 1000) rest.push({ fecha: today, kg }); else input.value = "";
+    data.pesos[x.id] = rest;
+    gymSave(data);
+  });
+  box.append(label, input, h("span", null, before ? "La última vez: " + kilos(before.kg) + " (" + fshort(before.fecha) + ")" : "Apúntalo y la próxima vez lo verás aquí."));
+  return box;
+}
+function renderGym() {
+  if (timingSet) stopTimer();
+  const list = G.routine.ejercicios, x = list[G.i], body = $("g-body"), sets = setsOf(x);
+  const hold = / (\d+) s$|x(\d+) s$/.exec(x.series), seconds = hold ? Number(hold[1] || hold[2]) : 0;
+  const reps = x.series.split("x")[1];
+  $("g-title").textContent = x.nombre;
+  $("g-sub").textContent = G.routine.titulo + " · " + (G.i + 1) + " de " + list.length + (G.half ? " · media sesión" : "");
+  const progress = h("div", { class: "gsteps", "aria-hidden": "true" });
+  list.forEach((y, i) => progress.append(h("i", { class: (i === G.i ? "here " : "") + ((G.hechas[y.id] || []).slice(0, setsOf(y)).filter(Boolean).length >= setsOf(y) ? "full" : "") })));
+  const goal = h("div", { class: "goalreps num" }, sets + " series de " + reps + (seconds ? "" : " repeticiones") + (x.por ? " " + x.por : ""));
+  const row = h("div", { class: "sets" });
+  const done = G.hechas[x.id] || (G.hechas[x.id] = []);
+  const mark = (i, value) => {
+    done[i] = value;
+    keepGym();
+    renderSets();
+    stopTimer();
+    if (value && doneSets() < totalSets()) startTimer(G.routine.descanso, "Descansa");
+  };
+  const renderSets = () => {
+    row.replaceChildren();
+    for (let i = 0; i < sets; i++) {
+      const b = h("button", { type: "button", class: "set", "aria-pressed": String(!!done[i]) }, done[i] ? "✓" : String(i + 1));
+      b.setAttribute("aria-label", "Serie " + (i + 1) + (done[i] ? ", hecha" : ""));
+      b.addEventListener("click", () => mark(i, !done[i]));
+      row.append(b);
+    }
+    [...progress.children][G.i].classList.toggle("full", done.slice(0, sets).filter(Boolean).length >= sets);
+  };
+  body.replaceChildren(progress, demo(x), goal);
+  if (x.peso) body.append(weightField(x));
+  body.append(row, h("p", { class: "sub center" }, "Toca cada serie al terminarla y arranca el descanso."));
+  if (seconds) {
+    const go = h("button", { type: "button", class: "btn wide" }, "Cronómetro de " + seconds + " s");
+    go.addEventListener("click", () => startTimer(seconds, x.fotos.length === 1 ? "Aguanta" : "Dale", () => {
+      const next = done.slice(0, sets).findIndex(v => !v), free = next >= 0 ? next : done.length;
+      if (!x.por && free < sets) mark(free, true);
+    }));
+    body.append(go);
+  }
+  const how = h("ol");
+  for (const step of x.pasos) how.append(h("li", null, step));
+  const care = h("p", { class: "care" }); care.append(h("b", null, "Ojo: "), document.createTextNode(x.ojo));
+  const help = h("div", { class: "ex plain" }); help.append(how, care);
+  body.append(fold("Cómo se hace", help));
+  renderSets();
+  $("g-prev").disabled = G.i === 0;
+  $("g-next").textContent = G.i === list.length - 1 ? "Terminar" : "Siguiente ›";
+}
+function finishGym() {
+  stopTimer();
+  const done = doneSets(), total = totalSets(), today = localDay(), d = gymLoad();
+  const counts = done * 2 >= total; // con menos de la mitad se guarda para seguir luego
+  if (counts) {
+    d.sesiones = d.sesiones.filter(s => !(s.fecha === today && s.rutina === G.key)).concat({ fecha: today, rutina: G.key, series: done, de: total });
+    d.curso = null;
+    gymSave(d);
+  }
+  $("g-title").textContent = counts ? "Entreno hecho" : "Entreno a medias";
+  $("g-sub").textContent = G.routine.titulo;
+  const big = h("div", { class: "weekbig num center" }); big.append(h("b", null, String(done)), h("span", null, "de " + total + " series"));
+  const rows = G.routine.ejercicios.filter(x => x.peso).map(x => {
+    const list = d.pesos[x.id] || [], mine = list.find(p => p.fecha === today), before = list.filter(p => p.fecha !== today).pop();
+    return mine && [x.nombre, before ? kilos(before.kg) : "-", { text: kilos(mine.kg), cls: before && mine.kg > before.kg ? "up" : "" }];
+  }).filter(Boolean);
+  const body = $("g-body");
+  body.replaceChildren(big, h("p", { class: "sub center" }, counts ? "Guardado en este dispositivo. Las agujetas de mañana son normales; el dolor no." : "Queda guardado por hoy: puedes volver y terminarlo."));
+  if (rows.length) body.append(table(["Ejercicio", "Antes", "Hoy"], rows));
+  $("g-prev").disabled = false;
+  $("g-next").textContent = "Cerrar";
+  G.ended = true;
+}
+$("g-prev").addEventListener("click", () => { if (G.ended) G.ended = false; else G.i--; renderGym(); $("gym").scrollTop = 0; });
+$("g-next").addEventListener("click", () => {
+  if (G.ended) return $("gym").close();
+  if (G.i === G.routine.ejercicios.length - 1) return finishGym();
+  G.i++; keepGym(); renderGym(); $("gym").scrollTop = 0;
+});
+$("g-close").addEventListener("click", () => $("gym").close());
+$("gym").addEventListener("close", () => { stopTimer(); G.lock?.release().catch(() => {}); $("g-body").replaceChildren(); renderGuide(); });
+
 /* ------------------------------------------------------------ progreso */
 function table(head, rows) {
   const tb = h("table"), tr = h("tr");
@@ -1082,30 +1326,92 @@ function change(now, before, unidad, menor, ruido) {
   if (Math.abs(d) < ruido) return { text: "igual" };
   return { text: (d > 0 ? "+" : "") + fmt(d) + " " + unidad, cls: (d < 0) === menor ? "up" : "down" };
 }
-// un punto por carrera (arriba es más rápido) y la media de las cuatro últimas
-function paceChart(points) {
-  const W = 640, H = 170, m = { l: 46, r: 10, t: 12, b: 22 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+// un punto por carrera (arriba es más rápido), la media de las cuatro últimas y las 4 semanas recientes sombreadas
+function renderPace() {
+  const host = $("c-pace"), P = S.progreso;
+  if (!host || !P || !P.puntos.length) return;
+  host.replaceChildren();
+  const points = P.puntos;
+  const W = Math.max(280, host.clientWidth), H = 210, m = { l: 38, r: 10, t: 22, b: 24 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
   const xs = points.map(p => t(p.date)), t0 = Math.min(...xs), t1 = Math.max(...xs, t0 + dayMs);
-  const lo = Math.floor(Math.min(...points.map(p => p.ritmo)) / 15) * 15, hi = Math.ceil(Math.max(...points.map(p => p.ritmo)) / 15) * 15 || lo + 15;
+  const lo = Math.floor((Math.min(...points.map(p => p.ritmo)) - 5) / 15) * 15, hi = Math.ceil((Math.max(...points.map(p => p.ritmo)) + 5) / 15) * 15;
   const x = (v) => m.l + (v - t0) / (t1 - t0) * iw, y = (v) => m.t + (v - lo) / (hi - lo || 1) * ih;
-  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "pchart", role: "group", "aria-label": "Ritmo estimado a pulso suave en cada carrera" });
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "pchart", role: "group", "aria-label": "Ritmo estimado a pulso suave en cada carrera" }, host);
+  const from = Math.max(m.l, x(t(P.desde)));
+  if (from < W - m.r) {
+    sv("rect", { class: "recent", x: from, y: m.t, width: W - m.r - from, height: ih, rx: 6 }, svg);
+    sv("text", { class: "lbl", x: W - m.r - 4, y: m.t - 8, "text-anchor": "end" }, svg, "últimas 4 semanas");
+  }
+  sv("text", { class: "lbl", x: 0, y: m.t - 8 }, svg, "/km · arriba, más rápido");
   const g = sv("g", { class: "grid axis" }, svg);
-  for (const v of [lo, (lo + hi) / 2, hi]) { sv("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g); sv("text", { x: m.l - 7, y: y(v) + 4, "text-anchor": "end" }, g, pace(v)); }
+  const step = hi - lo > 75 ? 30 : 15;
+  for (let v = lo; v <= hi; v += step) { sv("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g); sv("text", { x: m.l - 6, y: y(v) + 4, "text-anchor": "end" }, g, pace(v)); }
   const ax = sv("g", { class: "axis" }, svg);
-  sv("text", { x: m.l, y: H - 4 }, ax, fshort(points[0].date));
-  sv("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }, ax, fshort(points[points.length - 1].date));
+  sv("text", { x: m.l, y: H - 6 }, ax, fshort(points[0].date));
+  sv("text", { x: W - m.r, y: H - 6, "text-anchor": "end" }, ax, fshort(points[points.length - 1].date));
   const trend = points.map((p, i) => { const w = points.slice(Math.max(0, i - 3), i + 1); return [x(t(p.date)), y(w.reduce((a, q) => a + q.ritmo, 0) / w.length)]; });
-  sv("path", { d: trend.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" "), fill: "none", stroke: "var(--brand)", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+  sv("path", { class: "trend", d: trend.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ") }, svg);
   for (const p of points) {
-    const dot = sv("circle", { cx: x(t(p.date)), cy: y(p.ritmo), r: 5, class: "dot", tabindex: 0, role: "button", "aria-label": `${fdate(p.date)}: ${pace(p.ritmo)} por km` }, svg);
-    sv("title", null, dot, `${fdate(p.date)} · ${pace(p.ritmo)} /km`);
-    dot.addEventListener("click", () => openRun(p.clave));
+    const dot = sv("circle", { cx: x(t(p.date)), cy: y(p.ritmo), r: 6, class: "dot", tabindex: 0, role: "button", "aria-label": `${fdate(p.date)}: ${pace(p.ritmo)} por km. Abrir carrera` }, svg);
+    const show = () => tipShow(host, [h("div", { class: "t" }, fdate(p.date)), tipRow("var(--brand)", "ln", pace(p.ritmo) + " /km", "A " + P.techo + " lpm")], x(t(p.date)), y(p.ritmo) - 20);
+    dot.addEventListener("pointerenter", show); dot.addEventListener("focus", show);
+    dot.addEventListener("pointerleave", tipHide); dot.addEventListener("blur", tipHide);
+    dot.addEventListener("click", () => { tipHide(); openRun(p.clave); });
     dot.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openRun(p.clave); } });
   }
-  return svg;
 }
-const UNIDAD = { deriva: " %", larga: " km", esfuerzo: "", cadencia: " ppm" };
-const DECIMALES = { deriva: 1, larga: 1, esfuerzo: 1, cadencia: 0 };
+const SENAL = { deriva: ["Pulso al final de la tirada", " %", 1], larga: ["Carrera más larga", " km", 1], esfuerzo: ["Esfuerzo que marcas", " /10", 1], cadencia: ["Cadencia", " ppm", 0] };
+function signalTile(s) {
+  const [name, unit_, dec] = SENAL[s.id];
+  // la deriva es una subida: por debajo de cero cuenta como que no sube
+  const val = (v) => v == null ? "-" : s.id === "deriva" ? (v > 0 ? "+" + fmt(v, dec) : "0") : fmt(v, dec);
+  const e = h("details", { class: "sig " + (s.tendencia || "") }), top = h("summary");
+  top.append(h("span", null, name), withUnit("v num", val(s.ahora), s.ahora == null ? "" : unit_),
+    h("em", null, s.antes == null ? "sin datos anteriores" : (s.tendencia === "mejor" ? "✓ mejor · " : s.tendencia === "peor" ? "peor · " : "igual · ") + "antes " + val(s.antes) + unit_));
+  e.append(top, h("p", null, s.porque));
+  return e;
+}
+// antes (hueco) y ahora (relleno) en un eje común; a la derecha siempre es mejor (menor valor)
+function dumbbells(rows, format, unit_, noise) {
+  const all = rows.flatMap(r => [r.antes, r.ahora]).filter(v => v != null);
+  const lo = Math.min(...all), hi = Math.max(...all), pos = (v) => hi === lo ? 50 : 4 + (hi - v) / (hi - lo) * 92;
+  const box = h("div", { class: "bells" });
+  for (const r of rows) {
+    const both = r.antes != null && r.ahora != null, d = both ? r.ahora - r.antes : null;
+    const cls = !both || Math.abs(d) < noise ? "" : d < 0 ? "up" : "down";
+    const row = h("div", { class: "bell " + cls }), track = h("i", { "aria-hidden": "true" });
+    if (both) { const bar = h("u"); bar.style.left = Math.min(pos(r.antes), pos(r.ahora)) + "%"; bar.style.width = Math.abs(pos(r.ahora) - pos(r.antes)) + "%"; track.append(bar); }
+    for (const k of ["antes", "ahora"]) if (r[k] != null) { const dot = h("b", { class: k }); dot.style.left = pos(r[k]) + "%"; track.append(dot); }
+    const text = h("span", { class: "num" });
+    text.append((r.antes == null ? "-" : format(r.antes)) + " → ", h("strong", null, r.ahora == null ? "-" : format(r.ahora)), unit_);
+    const label = h("span", { class: "lab" }, r.label);
+    if (r.chip) { const c = h("s", null, r.chip.text); c.style.background = `var(--z${r.chip.zona})`; c.style.color = `var(--zt${r.chip.zona})`; label.prepend(c); }
+    row.append(label, text, track);
+    box.append(row);
+  }
+  const key = h("div", { class: "legend" });
+  key.append(h("span", null, "○ antes"), h("span", null, "● ahora"), h("span", null, "más a la derecha, mejor"));
+  box.append(key);
+  return box;
+}
+function testBlock(P) {
+  const box = h("div");
+  box.append(h("p", { class: "sub" }, `Cuánto avanzas en 30 minutos llanos entre ${P.techo - 10} y ${P.techo} lpm. No hace falta apuntar nada: el panel reconoce las carreras que cumplen.`));
+  if (!P.pruebas.length) { box.append(h("div", { class: "empty" }, "Todavía no hay ninguna. Haz una este mes: llano, 30 minutos y sin pasarte de pulso.")); return box; }
+  const last = P.pruebas.slice(-6), top = Math.max(...last.map(p => p.km));
+  const bars = h("div", { class: "tests" });
+  for (const p of last) {
+    const b = h("button", { type: "button", class: "test" }), col = h("i");
+    col.style.height = Math.round(p.km / top * 70) + "px";
+    b.append(h("b", { class: "num" }, fmt(p.km, 2)), col, h("span", null, fshort(p.date)), h("small", null, p.lpm + " lpm"));
+    b.setAttribute("aria-label", `${fdate(p.date)}: ${fmt(p.km, 2)} km en 30 minutos a ${p.lpm} lpm. Abrir carrera`);
+    b.addEventListener("click", () => openRun(p.clave));
+    bars.append(b);
+  }
+  box.append(bars);
+  return box;
+}
+const mesCorto = (m) => MESES[Number(m.slice(5)) - 1] + " " + m.slice(0, 4);
 function renderProgress() {
   const P = S.progreso;
   $("prog-card").hidden = !P || !P.puntos.length;
@@ -1117,34 +1423,36 @@ function renderProgress() {
   box.append(big);
   if (now && before) {
     const d = now - before, clear = Math.abs(d) >= 8;
-    const text = d === 0 ? "Igual que antes" : Math.abs(d) + " s/km más " + (d < 0 ? "rápido" : "lento") + " que antes (" + pace(before) + ")" + (clear ? "" : ": aún dentro del ruido");
+    const text = d === 0 ? "Igual que antes" : (d < 0 ? "▲ " : "▼ ") + Math.abs(d) + " s/km más " + (d < 0 ? "rápido" : "lento") + " que antes (" + pace(before) + ")";
     box.append(h("div", { class: "verdict " + (clear ? (d < 0 ? "up" : "down") : "") }, text));
+    if (!clear && d) box.append(h("p", { class: "sub" }, "Menos de 8 s/km todavía puede ser el frío, el sueño o la casualidad."));
   }
-  box.append(h("p", { class: "sub" }, "La mejor señal: el mismo pulso te lleva más rápido. Cada punto es una carrera, ajustada a las cuestas; la línea, la media de las cuatro últimas."), paceChart(P.puntos));
+  box.append(h("div", { class: "chart", id: "c-pace" }));
 
-  const rows = P.senales.map(s => {
-    const show = (v) => v == null ? "-" : fmt(v, DECIMALES[s.id]) + UNIDAD[s.id];
-    const cls = s.tendencia === "mejor" ? "bien" : s.tendencia === "peor" ? "ojo" : "info";
-    const mark = s.tendencia === "mejor" ? " ✓" : "";
-    return { nivel: cls, corto: s.nombre + ": " + (s.antes == null ? "" : show(s.antes) + " → ") + show(s.ahora) + mark, texto: s.porque };
-  });
-  box.append(h("h3", null, "Otras señales"), points(rows));
+  const tiles = h("div", { class: "sigs" });
+  for (const s of P.senales) tiles.append(signalTile(s));
+  box.append(h("h3", null, "Otras señales"), tiles);
 
-  if (P.zonas.length) box.append(fold("Ritmo en cada zona de pulso", table(["Zona", "Antes", "Ahora", "Cambio"],
-    P.zonas.map(z => ["Z" + z.zona + " · " + (z.desde ? z.desde + "-" + z.hasta : "hasta " + z.hasta) + " lpm", pace(z.antes), pace(z.ahora), change(z.ahora, z.antes, "s/km", true, 8)])),
-    h("p", { class: "sub" }, "Mejorar es que el ritmo baje en la misma zona.")));
-  if (P.franjas.length) box.append(fold("Pulso a cada ritmo", table(["Ritmo (/km)", "Antes", "Ahora", "Cambio"],
-    P.franjas.map(b => [pace(b.desde) + " a " + pace(b.hasta), b.antes == null ? "-" : b.antes + " lpm", b.ahora == null ? "-" : b.ahora + " lpm", change(b.ahora, b.antes, "lpm", true, 4)])),
-    h("p", { class: "sub" }, "Mejorar es que el pulso baje al mismo ritmo. Solo cuentan las franjas con 10 minutos o más.")));
+  box.append(h("h3", null, "Prueba del mes"), testBlock(P));
+
+  const months = P.meses.slice(-12).reverse();
+  box.append(fold("Mes a mes", table(["Mes", "Ritmo a " + P.techo, "Km", "Más larga"],
+    months.map(m => [mesCorto(m.mes), pace(m.ritmo), fmt(m.km, 1), fmt(m.larga, 1)]))));
+  if (P.zonas.length) box.append(fold("Ritmo en cada zona de pulso", dumbbells(
+    P.zonas.map(z => ({ label: z.desde ? z.desde + "-" + z.hasta + " lpm" : "hasta " + z.hasta + " lpm", chip: { text: "Z" + z.zona, zona: z.zona }, antes: z.antes, ahora: z.ahora })), pace, " /km", 8)));
+  const both = P.franjas.filter(b => b.antes != null && b.ahora != null);
+  if (both.length) box.append(fold("Pulso a cada ritmo", dumbbells(
+    both.map(b => ({ label: pace(b.desde) + " a " + pace(b.hasta) + " /km", antes: b.antes, ahora: b.ahora })), (v) => fmt(v), " lpm", 4),
+    h("p", { class: "sub" }, "Solo cuentan las franjas con 10 minutos o más.")));
   const how = h("ul", { class: "tips" });
   for (const x of [
     "Primero en las sensaciones: el mismo recorrido te cuesta menos y hablas sin ahogarte. Responde en el reloj cómo ha ido cada salida.",
     "Después en el pulso: baja al mismo ritmo y ya no se dispara al final de las tiradas.",
     "Más tarde en el ritmo: a " + P.techo + " lpm vas más rápido y necesitas andar menos en las cuestas.",
-    "Prueba del mes: el mismo recorrido llano de 30 minutos sin pasar de " + P.techo + " lpm. Si llegas más lejos, has mejorado.",
-    "Ten paciencia: se ve en la tendencia de dos o tres meses. El frío, el calor, el sueño o el cansancio mueven el pulso de un día a otro.",
+    "Se ve en la tendencia de dos o tres meses. Un día suelto no dice nada.",
   ]) how.append(h("li", null, x));
   box.append(fold("Cómo lo vas a notar", how));
+  renderPace();
 }
 
 /* ------------------------------------------------------------ ficha de una carrera */
@@ -1389,7 +1697,7 @@ function renderWell() {
   hit.addEventListener("pointerleave", tipHide);
 }
 
-function renderCharts() { renderCum(); renderWeek(); renderInt(); renderWell(); }
+function renderCharts() { renderCum(); renderWeek(); renderInt(); renderWell(); renderPace(); }
 function renderAll() { renderTop(); renderCal(); renderGuide(); renderZones(); renderRuns(); renderCoach(); renderProgress(); renderCharts(); }
 
 fetch("summary.json", { cache: "no-store" }).then(r => r.json()).then(j => {
