@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from . import analysis, coach, detail, exports, fuerza, routes, store, weekly
+from . import analysis, coach, detail, exports, fuerza, progreso, routes, store, weekly
 from . import zones as Z
 from .planner import generate_plan, resolve_profile
 from .replan import replan as do_replan
@@ -28,9 +28,14 @@ def load_cfg(root: Path) -> dict:
     return yaml.safe_load(p.read_text(encoding="utf-8"))
 
 
-def easy_ceiling(cfg: dict, root: Path) -> int:
+def heart_zones(cfg: dict, root: Path) -> tuple[Z.HRZones, int]:
+    """Zonas de FC y pulso en reposo."""
     eff = resolve_profile(cfg, store.load_profile(root))
-    return Z.hr_zones(eff["fc_max"], eff["fc_reposo"], eff["fc_umbral"], eff["edad"]).easy_ceiling
+    return Z.hr_zones(eff["fc_max"], eff["fc_reposo"], eff["fc_umbral"], eff["edad"]), eff["fc_reposo"] or 60
+
+
+def easy_ceiling(cfg: dict, root: Path) -> int:
+    return heart_zones(cfg, root)[0].easy_ceiling
 
 
 def write_plan_files(plan: dict, root: Path, cfg: dict) -> None:
@@ -255,7 +260,8 @@ def panel_runs(root: Path, cfg: dict, today: dt.date) -> tuple[list[dict], dict,
     types = set(cfg.get("tipos_actividad") or [])
     acts = sorted((x for x in store.load_activities(root) if not types or x["type"] in types),
                   key=lambda x: x.get("start") or x["date"])
-    ceiling = easy_ceiling(cfg, root)
+    zones, rest = heart_zones(cfg, root)
+    ceiling = zones.easy_ceiling
     key_of = lambda x: detail.detail_key(x.get("start") or x["date"])
 
     runs, details, reviews = [], {}, {}
@@ -272,7 +278,8 @@ def panel_runs(root: Path, cfg: dict, today: dt.date) -> tuple[list[dict], dict,
     extra = {"coach": coach.advice(acts, reviews, today, ceiling, key_of),
              "guia": weekly.guide(cfg, plan, acts, today, ceiling),
              "objetivos": weekly.races(cfg),
-             "fuerza": fuerza.catalogo()}
+             "fuerza": fuerza.catalogo(),
+             "progreso": progreso.progress(acts, details, today, zones.ranges(), ceiling, rest, key_of)}
     return runs[::-1], details, extra
 
 
@@ -282,6 +289,7 @@ def cmd_build(a, root: Path, cfg: dict) -> None:
     out.mkdir(exist_ok=True)
     for name in ("index.html", "cuerpo.json", "cuerpo-LICENSE.txt"):
         shutil.copy(SITE_SRC / name, out / name)
+    shutil.copytree(SITE_SRC / "ejercicios", out / "ejercicios", dirs_exist_ok=True)
     runs, details, extra = panel_runs(root, cfg, dt.date.today())
     shutil.rmtree(out / "detalle", ignore_errors=True)
     for key, det in details.items():

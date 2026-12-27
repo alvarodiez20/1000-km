@@ -156,11 +156,16 @@
   .exnote { margin: 8px 0 0; font-size: 13.5px; }
   .exs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; margin-top: 10px; align-items: start; }
   .ex { background: var(--sunk); border-radius: 14px; padding: 12px; min-width: 0; }
-  .ex .fig { display: block; width: 100%; height: auto; max-height: 250px; }
-  .ex .stage { display: block; width: 100%; padding: 6px; border: 0; border-radius: 12px; background: linear-gradient(180deg, var(--surface) 55%, var(--page)); cursor: pointer; position: relative; }
-  .ex .stage::after { content: "Pausar"; position: absolute; top: 6px; right: 8px; font: 600 11px var(--body); color: var(--ink3); }
-  .ex .stage[aria-pressed="true"]::after { content: "Seguir"; }
+  .ex .stage { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; border-radius: 12px; background: #1b1a20; position: relative; overflow: hidden; }
+  .ex button.stage { cursor: pointer; }
+  .ex .stage img { position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px); object-fit: contain; visibility: hidden; }
+  .ex .stage img.on { visibility: visible; }
+  .ex .stage.both img { width: calc(50% - 18px); }
+  .ex .stage.both img + img { left: auto; right: 14px; }
+  .ex .stage .hint { position: absolute; top: 8px; right: 10px; font: 600 11px var(--body); color: #a8a296; }
   .ex .stage:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .credit { margin: 10px 0 0; font-size: 12px; color: var(--ink3); }
+  .credit a { color: inherit; }
   .ex strong { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 8px; font-size: 15px; margin-top: 10px; }
   .ex strong span { white-space: nowrap; color: var(--brand-ink); }
   .works { display: flex; align-items: center; gap: 12px; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: var(--surface); }
@@ -178,26 +183,12 @@
   .ex ol { padding-left: 20px; color: var(--ink2); }
   .ex li { margin: 3px 0; }
   .ex .care { font-size: 13px; color: var(--ink2); border-top: 1px solid var(--grid); padding-top: 8px; }
-  .fig { --piel: #e9ad84; --piel2: #bd8763; --camiseta: #4d7ea8; --pantalon: #2f3645; --pantalon2: #222834; --zapa: #23232a; }
-  .fig .skin { fill: var(--piel); } .fig .skin.far { fill: var(--piel2); }
-  .fig .shirt { fill: var(--camiseta); }
-  .fig .shorts { fill: var(--pantalon); } .fig .shorts.far { fill: var(--pantalon2); }
-  .fig .shoe { fill: var(--zapa); stroke: var(--ink3); stroke-width: .5; }
-  .fig .hair { fill: #4a3328; }
-  .fig .eye { fill: #2a1a12; }
-  .fig .muscle { fill: #ff4d12; fill-opacity: .9; }
-  .fig .ghost { opacity: .16; }
-  .fig .ghost * { fill: var(--ink); stroke: none; }
-  .fig .iron { fill: #3b3d46; stroke: #8b8f9c; stroke-width: 1; }
-  .fig .handle { fill: none; stroke: #6b6f7c; stroke-width: 2; }
-  .fig .bar { stroke: #8b8f9c; stroke-width: 2.2; stroke-linecap: round; }
-  .fig .plate { fill: #3b3d46; fill-opacity: .72; stroke: #8b8f9c; stroke-width: 1.4; }
-  .fig .hub { fill: #d7d9df; }
-  .fig .prop { fill: var(--axis); }
-  .fig .wood { fill: #b98a55; } .fig .woodtop { fill: #d6aa72; }
-  .fig .shadow { fill: var(--ink); opacity: .09; }
-  .fig .floor { stroke: var(--axis); stroke-width: 1.2; }
-  .fig text { fill: var(--ink3); font: 600 9px var(--body); }
+  .verdict { margin-top: 6px; font-weight: 600; font-size: 14px; color: var(--ink2); }
+  .verdict.up, td.up { color: var(--good); } .verdict.down, td.down { color: var(--warn); }
+  .pchart { display: block; width: 100%; height: auto; margin-top: 8px; }
+  .pchart .dot { fill: var(--surface); stroke: var(--brand); stroke-width: 2; cursor: pointer; }
+  .pchart .dot:hover, .pchart .dot:focus-visible { fill: var(--brand); outline: none; }
+  #prog details.fold { border-top: 1px solid var(--grid); padding: 10px 0 0; margin-top: 10px; }
   .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin: 8px 0; }
   .tips { margin: 8px 0 0; padding-left: 18px; font-size: 14px; }
   .tips li { margin: 4px 0; }
@@ -395,6 +386,11 @@
   <section class="card" id="coach-card" hidden>
     <header><h2>Coach</h2></header>
     <div id="coach"></div>
+  </section>
+
+  <section class="card" id="prog-card" hidden>
+    <header><div><h2>¿Voy mejorando?</h2><div class="sub">Últimas 4 semanas frente a las 8 anteriores</div></div></header>
+    <div id="prog"></div>
   </section>
 
   <section class="card" id="runs-card" hidden>
@@ -841,191 +837,46 @@ const PATHS = {
 const ICONO_HACER = { larga: "ruta", suaves: "pulso", fuerza: "fuerza", carrera: "ruta" };
 
 /* ------------------------------------------------------------ dibujos de fuerza */
-// Cada ejercicio son dos posturas de perfil: h cabeza, s hombro, c cadera, k rodilla, a tobillo, t punta,
-// e codo, m mano; k2/a2/t2 la otra pierna; kg = pesa [x, y, radio]; caja = [x, y, ancho, alto].
-const DE_PIE = { h: [52, 14], s: [49, 27], c: [48, 51], k: [49, 71], a: [48, 89], t: [58, 91] };
-const SENTADO_ATRAS = { h: [52, 37], s: [47, 49], c: [35, 70], k: [57, 70], a: [48, 89], t: [58, 91] };
-const conBarra = (r) => [
-  { ...DE_PIE, e: [43, 40], m: [47, 29], kg: [45, 27, r] },
-  { ...SENTADO_ATRAS, e: [41, 61], m: [45, 51], kg: [43, 49, r] },
-];
-const talones = (peso) => [
-  { ...DE_PIE, e: [62, 36], m: [72, 34], pared: 74, kg: peso && [45, 40, peso] },
-  { h: [54, 8], s: [51, 21], c: [50, 45], k: [51, 65], a: [50, 83], t: [58, 91], e: [63, 31], m: [72, 29], pared: 74, kg: peso && [47, 34, peso] },
-];
-const FIGURAS = {
-  sentadilla_goblet: [
-    { ...DE_PIE, e: [54, 42], m: [60, 33], kg: [63, 33, 6] },
-    { ...SENTADO_ATRAS, e: [52, 64], m: [59, 55], kg: [62, 55, 6] },
-  ],
-  sentadilla: conBarra(8),
-  sentadilla_pesada: conBarra(11),
-  peso_muerto_rumano: [
-    { ...DE_PIE, e: [50, 40], m: [52, 53], kg: [53, 55, 7] },
-    { h: [68, 42], s: [58, 47], c: [35, 53], k: [47, 71], a: [48, 89], t: [58, 91], e: [58, 60], m: [58, 71], kg: [58, 73, 7] },
-  ],
-  peso_muerto: [
-    { h: [64, 41], s: [55, 49], c: [35, 66], k: [55, 70], a: [48, 89], t: [58, 91], e: [56, 65], m: [57, 80], kg: [57, 82, 9] },
-    { ...DE_PIE, e: [50, 40], m: [52, 53], kg: [53, 56, 9] },
-  ],
-  talones_lentos: talones(0),
-  talones_recta: talones(6),
-  talones_pesados: talones(9),
-  talones_flexionada: [
-    { h: [40, 27], s: [38, 39], c: [38, 63], k: [60, 63], a: [60, 88], t: [69, 91], e: [47, 52], m: [57, 57], kg: [59, 56, 6], caja: [24, 66, 24, 26] },
-    { h: [40, 27], s: [38, 39], c: [38, 63], k: [61, 57], a: [62, 82], t: [69, 91], e: [47, 49], m: [58, 51], kg: [60, 50, 6], caja: [24, 66, 24, 26] },
-  ],
-  puente_una_pierna: [
-    { h: [14, 83], s: [26, 87], c: [48, 87], k: [62, 70], a: [70, 89], t: [79, 91], e: [36, 90], m: [47, 90], k2: [68, 77], a2: [85, 67], t2: [89, 60] },
-    { h: [14, 83], s: [26, 87], c: [48, 70], k: [66, 66], a: [70, 89], t: [79, 91], e: [36, 90], m: [47, 90], k2: [66, 57], a2: [83, 47], t2: [88, 41] },
-  ],
-  plancha_lateral: [
-    { h: [18, 66], s: [29, 73], c: [52, 87], k: [70, 89], a: [88, 90], t: [92, 85], e: [29, 90], m: [42, 90] },
-    { h: [18, 61], s: [29, 68], c: [53, 76], k: [71, 83], a: [88, 89], t: [92, 84], e: [29, 90], m: [42, 90] },
-  ],
-  plancha: [
-    { h: [83, 61], s: [72, 68], c: [50, 80], k: [34, 90], a: [19, 85], t: [15, 79], e: [72, 90], m: [85, 90] },
-    { h: [83, 65], s: [72, 72], c: [49, 77], k: [32, 83], a: [16, 87], t: [14, 92], e: [72, 90], m: [85, 90] },
-  ],
-  zancada_bulgara: [
-    { h: [53, 15], s: [51, 27], c: [50, 50], k: [60, 69], a: [62, 89], t: [71, 91], k2: [38, 67], a2: [23, 69], e: [52, 41], m: [53, 54], kg: [53, 57, 5], caja: [10, 72, 20, 20] },
-    { h: [52, 33], s: [50, 45], c: [46, 69], k: [66, 70], a: [62, 89], t: [71, 91], k2: [37, 86], a2: [23, 69], e: [50, 58], m: [50, 70], kg: [50, 73, 5], caja: [10, 72, 20, 20] },
-  ],
-  pogos: [
-    { h: [52, 13], s: [50, 26], c: [48, 49], k: [51, 68], a: [49, 85], t: [56, 91], e: [52, 39], m: [58, 45] },
-    { h: [51, 2], s: [50, 15], c: [49, 38], k: [50, 58], a: [49, 76], t: [53, 84], e: [52, 28], m: [58, 34] },
-  ],
-  escalon_salto: [
-    { h: [53, 20], s: [50, 32], c: [45, 54], k: [63, 52], a: [61, 71], t: [70, 73], k2: [41, 72], a2: [37, 89], t2: [46, 91], e: [45, 44], m: [46, 55], caja: [53, 74, 30, 18] },
-    { h: [62, 1], s: [60, 13], c: [58, 36], k: [59, 53], a: [57, 68], t: [63, 72], k2: [72, 44], a2: [64, 56], t2: [69, 61], e: [70, 20], m: [72, 8], caja: [53, 74, 30, 18] },
-  ],
-};
-// músculo: [nombre, zona del cuerpo, segmento (de arriba abajo), lado (1 delante, -1 detrás), desde, hasta, separación, radios]
-const MUSCULOS = {
-  cuadriceps: ["Cuádriceps", "QUADS", "c", "k", 1, .2, .84, 2.6, 2.3, 1.2],
-  isquios: ["Isquios", "HAMSTRINGS", "c", "k", -1, .32, .86, 2.6, 2.2, 1.2],
-  gluteos: ["Glúteos", "GLUTES", "c", "k", -1, 0, .24, 2.7, 3, 2],
-  gemelo: ["Gemelo", "CALVES", "k", "a", -1, .1, .45, 2.1, 2, 1.1],
-  soleo: ["Sóleo", "CALVES", "k", "a", -1, .48, .76, 1.4, 1.3, .8],
-  abdomen: ["Abdomen", "CORE", "s", "c", 1, .38, .9, 3.6, 2, 1.8],
-  oblicuos: ["Oblicuos", "OBLIQUES", "s", "c", -1, .45, .9, 3, 2.1, 1.8],
-  lumbar: ["Lumbar", "BACK_LOWER", "s", "c", -1, .58, .95, 3.7, 2, 1.8],
-};
-// segundos por repetición y en qué momentos está en la postura 1, 1, 2, 2 y 1
-const RITMO = {
-  normal: [3.6, "0;.12;.45;.62;1"], talones_lentos: [5, "0;.1;.25;.4;1"], pogos: [.6, "0;.1;.45;.55;1"],
-  plancha: [5, "0;.15;.3;.9;1"], plancha_lateral: [5, "0;.15;.3;.9;1"], escalon_salto: [2.2, "0;.2;.45;.6;1"],
+const MUSCULOS = { // [nombre, zona del mapa del cuerpo]
+  cuadriceps: ["Cuádriceps", "QUADS"],
+  isquios: ["Isquios", "HAMSTRINGS"],
+  gluteos: ["Glúteos", "GLUTES"],
+  gemelo: ["Gemelo", "CALVES"],
+  soleo: ["Sóleo", "CALVES"],
+  abdomen: ["Abdomen", "CORE"],
+  oblicuos: ["Oblicuos", "OBLIQUES"],
+  lumbar: ["Lumbar", "BACK_LOWER"],
 };
 const quieto = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-// forma de la pesa de cada ejercicio (por defecto, disco de barra)
-const PESAS = { sentadilla_goblet: "rusa", talones_recta: "mancuerna", talones_lentos: "mancuerna", talones_flexionada: "disco", zancada_bulgara: "mancuerna" };
-
-const n1 = (v) => +v.toFixed(1);
-const mix = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
-// vector unitario hacia delante del cuerpo para un segmento que va de p (arriba) a q (abajo)
-const front = (p, q) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; return [dy / l, -dx / l]; };
-const move = (p, v, d) => [p[0] + v[0] * d, p[1] + v[1] * d];
-// miembro que se estrecha: de p con radio r0 a q con radio r1, con los extremos redondos
-function capsule(p, q, r0, r1) {
-  const n = front(p, q), a = move(p, n, r0), b = move(q, n, r1), c = move(q, n, -r1), d = move(p, n, -r0);
-  return `M${a.map(n1)} L${b.map(n1)} A${r1},${r1} 0 0 1 ${c.map(n1)} L${d.map(n1)} A${r0},${r0} 0 0 1 ${a.map(n1)} Z`;
-}
-// pieza cuyos atributos salen de la postura; con una segunda postura va y vuelve entre las dos
-function piece(g, tag, cls, of, A, B, tempo, extra) {
-  const a = of(A);
-  if (!a) return null;
-  const el = sv(tag, { class: cls, ...a, ...extra }, g), b = B && of(B);
-  if (b) for (const attr in a) {
-    if (a[attr] === b[attr]) continue;
-    sv("animate", { attributeName: attr, values: [a, a, b, b, a].map(v => v[attr]).join(";"), keyTimes: tempo[1], calcMode: "spline", keySplines: "0 0 1 1;.45 0 .25 1;0 0 1 1;.45 0 .55 1", dur: tempo[0] + "s", repeatCount: "indefinite" }, el);
-  }
-  return el;
-}
-function body(g, A, B, tempo, muscles, kind) {
-  const add = (tag, cls, of, extra) => piece(g, tag, cls, of, A, B, tempo, extra);
-  const limb = (cls, from, to, r0, r1) => add("path", cls, (p) => p[from] && p[to] ? { d: capsule(p[from], p[to], r0, r1) } : null);
-  const dot = (cls, key, r) => add("circle", cls, (p) => p[key] ? { cx: n1(p[key][0]), cy: n1(p[key][1]) } : null, { r });
-  const part = (cls, from, to, f0, f1, r0, r1, off) => add("path", cls, (p) => {
-    if (!p[from] || !p[to]) return null;
-    const n = front(p[from], p[to]);
-    return { d: capsule(move(mix(p[from], p[to], f0), n, off || 0), move(mix(p[from], p[to], f1), n, off || 0), r0, r1) };
-  });
-  const leg = (cls, c, k, a, t) => {
-    limb("skin" + cls, k, a, 3.9, 2.3);
-    part("skin" + cls, k, a, .06, .5, 3.3, 1.9, -1.4);          // bulto del gemelo
-    limb("shoe" + cls, a, t, 2.9, 2.2);
-    limb("skin" + cls, c, k, 5.7, 3.9);
-    part("shorts" + cls, c, k, 0, .56, 6.4, 5);
+// ilustración del ejercicio: pasa por sus posturas de ida y vuelta, y se pausa al tocarla
+function demo(x) {
+  const hold = x.fotos.length === 1, both = !hold && quieto();
+  const shown = both ? [x.fotos[0], x.fotos[x.fotos.length - 1]] : x.fotos;
+  const stage = h(hold || both ? "div" : "button", { class: "stage" + (both ? " both" : "") });
+  const imgs = shown.map((src, i) => h("img", { src, loading: "lazy", alt: i ? "" : x.nombre + ": ilustración del movimiento", class: i && !both ? "" : "on" }));
+  stage.append(...imgs);
+  if (hold) stage.append(h("span", { class: "hint" }, "Aguanta"));
+  if (hold || both) return stage;
+  const hint = h("span", { class: "hint" }, "Pausar");
+  stage.append(hint);
+  stage.setAttribute("type", "button");
+  stage.setAttribute("aria-pressed", "false");
+  stage.setAttribute("aria-label", "Pausar o reanudar: " + x.nombre);
+  const last = imgs.length - 1, cycle = [0, 1, last, 1];
+  let step = 0, timer = null;
+  const tick = () => {
+    imgs.forEach((im, i) => im.classList.toggle("on", i === cycle[step]));
+    timer = setTimeout(() => { if (!stage.isConnected) return; step = (step + 1) % cycle.length; tick(); }, x.tempo[step]);
   };
-  // la otra pierna: la del ejercicio o, si las dos hacen lo mismo, asomando por detrás
-  if (A.k2) leg(" far", "c", "k2", "a2", "t2");
-  else piece(sv("g", { transform: "translate(3.5 -1)" }, g), "path", "skin far", (p) => ({ d: capsule(p.c, p.k, 5.4, 3.8) }), A, B, tempo),
-       piece(g.lastChild, "path", "skin far", (p) => ({ d: capsule(p.k, p.a, 3.8, 2.2) }), A, B, tempo),
-       piece(g.lastChild, "path", "shoe far", (p) => ({ d: capsule(p.a, p.t, 2.8, 2.1) }), A, B, tempo);
-  leg("", "c", "k", "a", "t");
-  dot("shorts", "c", 6.3);
-  limb("shirt", "c", "s", 5.6, 7.1);
-  limb("skin", "s", "h", 3, 2.6);
-  // cabeza: pelo detrás y arriba, cara delante, según hacia dónde va el cuello
-  const head = (cls, fwd, up, r) => add("circle", cls, (p) => {
-    const n = front(p.h, p.s), u = [n[1], -n[0]];
-    const dir = u[0] * (p.h[0] - p.s[0]) + u[1] * (p.h[1] - p.s[1]) < 0 ? [-u[0], -u[1]] : u;
-    const q = move(move(p.h, n, fwd), dir, up);
-    return { cx: n1(q[0]), cy: n1(q[1]) };
-  }, { r });
-  head("hair", -1.2, 1.2, 6.5);
-  head("skin", .9, -.6, 5.6);
-  head("eye", 3.8, .2, .8);
-  for (const key of muscles) {
-    const [, , from, to, side, f0, f1, off, r0, r1] = MUSCULOS[key];
-    part("muscle", from, to, f0, f1, r0, r1, side * off);
-  }
-  if (A.kg && kind === "disco") {
-    dot("plate", "kg", A.kg[2]);
-    dot("hub", "kg", 2);
-  }
-  limb("skin", "s", "e", 3.4, 2.5);
-  part("shirt", "s", "e", 0, .45, 4.1, 3.3);
-  limb("skin", "e", "m", 2.6, 1.8);
-  dot("skin", "m", 2.4);
-  if (A.kg && kind === "rusa") {
-    add("circle", "handle", (p) => ({ cx: n1(p.kg[0] + 1), cy: n1(p.kg[1] - 3) }), { r: 3.4 });
-    add("circle", "iron", (p) => ({ cx: n1(p.kg[0] + 1), cy: n1(p.kg[1] + 2.5) }), { r: 5.4 });
-  }
-  if (A.kg && kind === "mancuerna") {
-    const r = Math.max(3.2, A.kg[2] * .55);
-    add("path", "bar", (p) => ({ d: `M${n1(p.m[0] - 4)},${n1(p.m[1])} L${n1(p.m[0] + 4)},${n1(p.m[1])}` }));
-    for (const dx of [-5, 5]) add("circle", "iron", (p) => ({ cx: n1(p.m[0] + dx), cy: n1(p.m[1]) }), { r });
-  }
-}
-function scenery(g, p) {
-  const xs = [p.a, p.a2, p.c, p.h].filter(Boolean).map(q => q[0]);
-  const lo = Math.min(...xs), hi = Math.max(...xs);
-  sv("ellipse", { class: "shadow", cx: (lo + hi) / 2, cy: 95, rx: (hi - lo) / 2 + 14, ry: 2.6 }, g);
-  sv("line", { class: "floor", x1: 2, x2: 98, y1: 95.5, y2: 95.5 }, g);
-  if (p.pared) sv("rect", { class: "prop", x: p.pared, y: -2, width: 5, height: 97, rx: 1.5 }, g);
-  if (p.caja) {
-    const [x, y, w, hh] = p.caja;
-    sv("rect", { class: "wood", x, y, width: w, height: hh, rx: 2 }, g);
-    sv("rect", { class: "woodtop", x, y, width: w, height: 3.5, rx: 1.75 }, g);
-  }
-}
-function figure(id, name, muscles) {
-  const [A, B] = FIGURAS[id], still = quieto(), tempo = RITMO[id] || RITMO.normal, kind = PESAS[id] || "disco";
-  const svg = sv("svg", { class: "fig", viewBox: still ? "0 -9 212 108" : "0 -9 100 108", role: "img", "aria-label": name + (still ? ": postura inicial y final" : ": animación del movimiento") });
-  if (!still) {
-    scenery(svg, A);
-    body(sv("g", { class: "ghost", "aria-hidden": "true" }, svg), B, null, null, [], kind); // hasta dónde llegar
-    body(sv("g", null, svg), A, B, tempo, muscles, kind);
-    return svg;
-  }
-  [A, B].forEach((p, i) => {
-    const g = sv("g", { transform: `translate(${i * 112} 0)` }, svg);
-    scenery(g, p);
-    body(sv("g", null, g), p, null, null, muscles, kind);
-    sv("text", { x: 4, y: 2 }, g, String(i + 1));
+  stage.addEventListener("click", () => {
+    const stop = stage.getAttribute("aria-pressed") !== "true";
+    stage.setAttribute("aria-pressed", String(stop));
+    hint.textContent = stop ? "Seguir" : "Pausar";
+    clearTimeout(timer);
+    if (!stop) tick();
   });
-  return svg;
+  queueMicrotask(tick); // cuando la ficha ya está en la página
+  return stage;
 }
 
 /* mapa muscular: cuerpo de frente y de espalda (site/cuerpo.json, de @musclemap/assets, MIT) */
@@ -1053,17 +904,7 @@ function exercises(routine) {
   for (const x of routine.ejercicios) {
     const card = h("div", { class: "ex" }), name = h("strong", null, x.nombre);
     name.append(h("span", { class: "num" }, x.series.replace("x", " x ") + (x.por ? " " + x.por : "")));
-    const svg = figure(x.id, x.nombre, x.musculos);
-    let stage = svg;
-    if (!quieto()) {
-      stage = h("button", { type: "button", class: "stage", "aria-label": "Pausar o reanudar: " + x.nombre, "aria-pressed": "false" });
-      stage.append(svg);
-      stage.addEventListener("click", () => {
-        const stop = stage.getAttribute("aria-pressed") !== "true";
-        stage.setAttribute("aria-pressed", String(stop));
-        if (stop) svg.pauseAnimations(); else svg.unpauseAnimations();
-      });
-    }
+    const stage = demo(x);
     const tags = h("div", { class: "tags" });
     for (const m of x.musculos) tags.append(h("span", null, MUSCULOS[m][0]));
     const works = h("div", { class: "works" }), label = h("div");
@@ -1076,6 +917,10 @@ function exercises(routine) {
     card.append(stage, name, works, why, steps, care);
     box.append(card);
   }
+  const credit = h("p", { class: "credit" });
+  const link = (href, text) => h("a", { href, target: "_blank", rel: "noopener" }, text);
+  credit.append("Ilustraciones: ", link("https://bryllim.com", "Workout Guide (Bryl Lim)"), " y ", link("https://github.com/everkinetic/data", "Everkinetic"), ", ", link("https://creativecommons.org/licenses/by-sa/4.0/", "CC BY-SA 4.0"), ", recortadas y reducidas.");
+  wrap.append(credit);
   return wrap;
 }
 
@@ -1216,6 +1061,90 @@ function renderCoach() {
   const list = advice.concat(own.length ? own : last ? last.coach.puntos.slice(0, 1) : []);
   $("coach-card").hidden = !list.length;
   $("coach").replaceChildren(points(list.slice(0, 3)));
+}
+
+/* ------------------------------------------------------------ progreso */
+function table(head, rows) {
+  const tb = h("table"), tr = h("tr");
+  head.forEach((c, i) => tr.append(h("th", i ? { class: "n" } : null, c)));
+  tb.append(tr);
+  for (const row of rows) {
+    const r = h("tr");
+    row.forEach((c, i) => r.append(h("td", i ? { class: "n " + (c.cls || "") } : null, c.text != null ? c.text : c)));
+    tb.append(r);
+  }
+  const wrap = h("div", { class: "scroll" }); wrap.append(tb); return wrap;
+}
+// cambio entre dos valores; `menor` indica que bajar es bueno y `ruido` lo que no cuenta como cambio
+function change(now, before, unidad, menor, ruido) {
+  if (now == null || before == null) return { text: "-" };
+  const d = now - before;
+  if (Math.abs(d) < ruido) return { text: "igual" };
+  return { text: (d > 0 ? "+" : "") + fmt(d) + " " + unidad, cls: (d < 0) === menor ? "up" : "down" };
+}
+// un punto por carrera (arriba es más rápido) y la media de las cuatro últimas
+function paceChart(points) {
+  const W = 640, H = 170, m = { l: 46, r: 10, t: 12, b: 22 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const xs = points.map(p => t(p.date)), t0 = Math.min(...xs), t1 = Math.max(...xs, t0 + dayMs);
+  const lo = Math.floor(Math.min(...points.map(p => p.ritmo)) / 15) * 15, hi = Math.ceil(Math.max(...points.map(p => p.ritmo)) / 15) * 15 || lo + 15;
+  const x = (v) => m.l + (v - t0) / (t1 - t0) * iw, y = (v) => m.t + (v - lo) / (hi - lo || 1) * ih;
+  const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "pchart", role: "group", "aria-label": "Ritmo estimado a pulso suave en cada carrera" });
+  const g = sv("g", { class: "grid axis" }, svg);
+  for (const v of [lo, (lo + hi) / 2, hi]) { sv("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v) }, g); sv("text", { x: m.l - 7, y: y(v) + 4, "text-anchor": "end" }, g, pace(v)); }
+  const ax = sv("g", { class: "axis" }, svg);
+  sv("text", { x: m.l, y: H - 4 }, ax, fshort(points[0].date));
+  sv("text", { x: W - m.r, y: H - 4, "text-anchor": "end" }, ax, fshort(points[points.length - 1].date));
+  const trend = points.map((p, i) => { const w = points.slice(Math.max(0, i - 3), i + 1); return [x(t(p.date)), y(w.reduce((a, q) => a + q.ritmo, 0) / w.length)]; });
+  sv("path", { d: trend.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" "), fill: "none", stroke: "var(--brand)", "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+  for (const p of points) {
+    const dot = sv("circle", { cx: x(t(p.date)), cy: y(p.ritmo), r: 5, class: "dot", tabindex: 0, role: "button", "aria-label": `${fdate(p.date)}: ${pace(p.ritmo)} por km` }, svg);
+    sv("title", null, dot, `${fdate(p.date)} · ${pace(p.ritmo)} /km`);
+    dot.addEventListener("click", () => openRun(p.clave));
+    dot.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openRun(p.clave); } });
+  }
+  return svg;
+}
+const UNIDAD = { deriva: " %", larga: " km", esfuerzo: "", cadencia: " ppm" };
+const DECIMALES = { deriva: 1, larga: 1, esfuerzo: 1, cadencia: 0 };
+function renderProgress() {
+  const P = S.progreso;
+  $("prog-card").hidden = !P || !P.puntos.length;
+  if ($("prog-card").hidden) return;
+  const box = $("prog"); box.replaceChildren();
+  const now = P.ritmo_ref.ahora, before = P.ritmo_ref.antes;
+  const big = h("div", { class: "weekbig num" });
+  big.append(h("b", null, pace(now || before)), h("span", null, "/km a " + P.techo + " lpm" + (now ? "" : " (antes)")));
+  box.append(big);
+  if (now && before) {
+    const d = now - before, clear = Math.abs(d) >= 8;
+    const text = d === 0 ? "Igual que antes" : Math.abs(d) + " s/km más " + (d < 0 ? "rápido" : "lento") + " que antes (" + pace(before) + ")" + (clear ? "" : ": aún dentro del ruido");
+    box.append(h("div", { class: "verdict " + (clear ? (d < 0 ? "up" : "down") : "") }, text));
+  }
+  box.append(h("p", { class: "sub" }, "La mejor señal: el mismo pulso te lleva más rápido. Cada punto es una carrera, ajustada a las cuestas; la línea, la media de las cuatro últimas."), paceChart(P.puntos));
+
+  const rows = P.senales.map(s => {
+    const show = (v) => v == null ? "-" : fmt(v, DECIMALES[s.id]) + UNIDAD[s.id];
+    const cls = s.tendencia === "mejor" ? "bien" : s.tendencia === "peor" ? "ojo" : "info";
+    const mark = s.tendencia === "mejor" ? " ✓" : "";
+    return { nivel: cls, corto: s.nombre + ": " + (s.antes == null ? "" : show(s.antes) + " → ") + show(s.ahora) + mark, texto: s.porque };
+  });
+  box.append(h("h3", null, "Otras señales"), points(rows));
+
+  if (P.zonas.length) box.append(fold("Ritmo en cada zona de pulso", table(["Zona", "Antes", "Ahora", "Cambio"],
+    P.zonas.map(z => ["Z" + z.zona + " · " + (z.desde ? z.desde + "-" + z.hasta : "hasta " + z.hasta) + " lpm", pace(z.antes), pace(z.ahora), change(z.ahora, z.antes, "s/km", true, 8)])),
+    h("p", { class: "sub" }, "Mejorar es que el ritmo baje en la misma zona.")));
+  if (P.franjas.length) box.append(fold("Pulso a cada ritmo", table(["Ritmo (/km)", "Antes", "Ahora", "Cambio"],
+    P.franjas.map(b => [pace(b.desde) + " a " + pace(b.hasta), b.antes == null ? "-" : b.antes + " lpm", b.ahora == null ? "-" : b.ahora + " lpm", change(b.ahora, b.antes, "lpm", true, 4)])),
+    h("p", { class: "sub" }, "Mejorar es que el pulso baje al mismo ritmo. Solo cuentan las franjas con 10 minutos o más.")));
+  const how = h("ul", { class: "tips" });
+  for (const x of [
+    "Primero en las sensaciones: el mismo recorrido te cuesta menos y hablas sin ahogarte. Responde en el reloj cómo ha ido cada salida.",
+    "Después en el pulso: baja al mismo ritmo y ya no se dispara al final de las tiradas.",
+    "Más tarde en el ritmo: a " + P.techo + " lpm vas más rápido y necesitas andar menos en las cuestas.",
+    "Prueba del mes: el mismo recorrido llano de 30 minutos sin pasar de " + P.techo + " lpm. Si llegas más lejos, has mejorado.",
+    "Ten paciencia: se ve en la tendencia de dos o tres meses. El frío, el calor, el sueño o el cansancio mueven el pulso de un día a otro.",
+  ]) how.append(h("li", null, x));
+  box.append(fold("Cómo lo vas a notar", how));
 }
 
 /* ------------------------------------------------------------ ficha de una carrera */
@@ -1461,7 +1390,7 @@ function renderWell() {
 }
 
 function renderCharts() { renderCum(); renderWeek(); renderInt(); renderWell(); }
-function renderAll() { renderTop(); renderCal(); renderGuide(); renderZones(); renderRuns(); renderCoach(); renderCharts(); }
+function renderAll() { renderTop(); renderCal(); renderGuide(); renderZones(); renderRuns(); renderCoach(); renderProgress(); renderCharts(); }
 
 fetch("summary.json", { cache: "no-store" }).then(r => r.json()).then(j => {
   S = j; renderAll(); syncHash();

@@ -50,5 +50,6 @@ def build_demo(root: Path, cfg: dict, site_src: Path, today: dt.date) -> Path:
     out.mkdir(exist_ok=True)
     for name in ("index.html", "cuerpo.json", "cuerpo-LICENSE.txt"):
         shutil.copy(site_src / name, out / name)
+    shutil.copytree(site_src / "ejercicios", out / "ejercicios", dirs_exist_ok=True)
     write_json(out / "summary.json", s)
     return out

@@ -1,4 +1,4 @@
-"""Rutinas de fuerza por fase. Los dibujos de cada ejercicio están en site/index.html (FIGURAS)."""
+"""Rutinas de fuerza por fase. Los dibujos están en site/ejercicios/ (ver scripts/importar_dibujos.py)."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ EJERCICIOS = {
         "Antes de cargar peso, que la técnica salga limpia. No redondees la espalda."),
     "talones_recta": _e("Talones con peso, rodilla recta", "gemelo",
         "Fuerza de gemelo para propulsarte, sobre todo en las subidas.",
-        ["De pie con una mancuerna o una mochila cargada y una mano en la pared.",
+        ["De pie con una mano en la pared: a una pierna, o a dos con una mancuerna o mochila cargada.",
          "Con la rodilla estirada, sube de puntillas del todo.",
          "Baja despacio. Si puedes, con la punta en un escalón para ganar recorrido."],
         "Sin doblar la rodilla para darte impulso."),
@@ -87,7 +87,7 @@ EJERCICIOS = {
         "Mejor menos peso que recortar el recorrido."),
     "pogos": _e("Saltos de pogo", "gemelo soleo",
         "Enseña al tobillo a rebotar como un muelle: menos tiempo en el suelo y zancada más barata.",
-        ["De pie, rodillas casi rectas y manos libres.",
+        ["De pie, rodillas casi rectas. Como saltar a la comba, con cuerda o sin ella.",
          "Da saltitos rápidos y bajos, empujando solo con el tobillo.",
          "Cae sobre la parte delantera del pie y vuelve a salir enseguida."],
         "Calienta antes y hazlos sobre suelo firme. Si molesta el Aquiles, déjalos."),
@@ -113,6 +113,28 @@ def rutina_de_fase(fase: str) -> str:
     return fase if fase in ("A", "B") else "C"
 
 
+# ejercicio: (dibujo de Workout Guide, orden de sus fotogramas desde la postura inicial)
+DIBUJOS = {
+    "sentadilla_goblet": ("goblet-squat", (3, 2, 1)),
+    "peso_muerto_rumano": ("dumbbell-romanian-deadlift", (3, 2, 1)),
+    "talones_lentos": ("calf-raise", (3, 2, 1)),
+    "puente_una_pierna": ("single-leg-glute-bridge", (3, 2, 1)),
+    "plancha_lateral": ("side-plank", (2,)),
+    "sentadilla": ("squat", (1, 2, 3)),
+    "talones_recta": ("single-leg-calf-raise", (3, 2, 1)),
+    "talones_flexionada": ("seated-calf-raise", (3, 2, 1)),
+    "zancada_bulgara": ("bulgarian-split-squat", (3, 2, 1)),
+    "plancha": ("plank", (1,)),
+    "sentadilla_pesada": ("squat", (1, 2, 3)),
+    "peso_muerto": ("deadlift", (3, 2, 1)),
+    "talones_pesados": ("standing-calf-raise", (3, 2, 1)),
+    "pogos": ("jump-rope", (3, 2, 1)),
+    "escalon_salto": ("step-up", (3, 1, 2)),
+}
+# milisegundos en: postura inicial, intermedia, final e intermedia de vuelta
+TEMPOS = {"talones_lentos": (500, 250, 900, 1500), "pogos": (170, 130, 170, 130), "escalon_salto": (700, 300, 500, 300)}
+TEMPO = (900, 350, 900, 350)
+
 NOTAS = {
     "A": "Calienta 5 minutos. Descansa 1 minuto entre series. Peso que te deje hacer 2 o 3 repeticiones más: esta fase es para aprender el gesto.",
     "B": "Calienta 5 minutos. Descansa 2 minutos entre series. Sube el peso cuando completes todas las repeticiones con buena técnica.",
@@ -125,5 +147,10 @@ def descripcion(clave: str) -> str:
 
 
 def catalogo() -> dict:
-    return {k: {"titulo": titulo, "nota": NOTAS[k], "ejercicios": [{"id": e, "series": series, **EJERCICIOS[e]} for e, series in lista]}
+    def ficha(e: str, series: str) -> dict:
+        slug, order = DIBUJOS[e]
+        return {"id": e, "series": series, **EJERCICIOS[e], "tempo": TEMPOS.get(e, TEMPO),
+                "fotos": [f"ejercicios/{slug}-{i}.webp" for i in range(len(order))]}
+
+    return {k: {"titulo": titulo, "nota": NOTAS[k], "ejercicios": [ficha(e, series) for e, series in lista]}
             for k, (titulo, lista) in RUTINAS.items()}

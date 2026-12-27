@@ -10,14 +10,15 @@ HTML = (SITE / "index.html").read_text(encoding="utf-8")
 
 
 def test_every_exercise_has_a_drawing():
-    block = HTML[HTML.index("const FIGURAS"):HTML.index("const MUSCULOS")]
-    drawn = set(re.findall(r"^  (\w+):", block, re.M))
-    assert drawn == set(fuerza.EJERCICIOS)
+    assert set(fuerza.DIBUJOS) == set(fuerza.EJERCICIOS)
     assert {e for _, rows in fuerza.RUTINAS.values() for e, _ in rows} == set(fuerza.EJERCICIOS)
+    for routine in fuerza.catalogo().values():
+        for x in routine["ejercicios"]:
+            assert all((SITE / f).is_file() for f in x["fotos"]), x["id"]
 
 
 def test_every_exercise_is_explained():
-    block = HTML[HTML.index("const MUSCULOS"):HTML.index("const RITMO")]
+    block = HTML[HTML.index("const MUSCULOS"):HTML.index("const quieto")]
     known = set(re.findall(r"^  (\w+):", block, re.M))
     for e in fuerza.EJERCICIOS.values():
         assert e["para"] and e["ojo"] and len(e["pasos"]) == 3
@@ -27,7 +28,7 @@ def test_every_exercise_is_explained():
 def test_every_muscle_is_on_the_body_map():
     body = json.loads((SITE / "cuerpo.json").read_text(encoding="utf-8"))
     groups = set(body["delante"]["musculos"]) | set(body["detras"]["musculos"])
-    block = HTML[HTML.index("const MUSCULOS"):HTML.index("const RITMO")]
+    block = HTML[HTML.index("const MUSCULOS"):HTML.index("const quieto")]
     assert set(re.findall(r'^  \w+: \["[^"]+", "(\w+)"', block, re.M)) <= groups
 
 

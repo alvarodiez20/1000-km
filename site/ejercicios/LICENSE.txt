@@ -1,0 +1,19 @@
+Ilustraciones de ejercicios: Workout Guide, de Bryl Lim (https://bryllim.com), con arte adaptado de
+Everkinetic (https://github.com/everkinetic/data).
+Licencia: Creative Commons Atribución-CompartirIgual 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+Cambios: recortadas, reducidas y convertidas a WebP. Estas copias se comparten con la misma licencia.
+
+- bulgarian-split-squat
+- calf-raise
+- deadlift (a partir de https://github.com/everkinetic/data/blob/main/dist/svg/0099-tension.svg)
+- dumbbell-romanian-deadlift
+- goblet-squat
+- jump-rope
+- plank
+- seated-calf-raise (a partir de https://github.com/everkinetic/data/blob/main/dist/svg/0279-tension.svg)
+- side-plank (a partir de https://github.com/everkinetic/data/blob/main/dist/svg/0113-tension.svg)
+- single-leg-calf-raise
+- single-leg-glute-bridge
+- squat (a partir de https://github.com/everkinetic/data/blob/main/dist/svg/0122-tension.svg)
+- standing-calf-raise (a partir de https://github.com/everkinetic/data/blob/main/dist/svg/0282-tension.svg)
+- step-up (a partir de https://github.com/everkinetic/data/blob/main/dist/svg/0137-tension.svg)
