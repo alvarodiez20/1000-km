@@ -27,8 +27,8 @@
     },
     {
       "actual": 77.9,
-      "date": "2026-12-27",
-      "plan": 65.5,
+      "date": "2026-12-28",
+      "plan": 67.3,
       "today": true
     },
     {
@@ -287,7 +287,7 @@
     },
     {
       "nivel": "aviso",
-      "texto": "Pasas el 62% del tiempo por encima de Z2 en las últimas 4 semanas. Objetivo 80/20: más fácil en los rodajes."
+      "texto": "Pasas el 53% del tiempo por encima de Z2 en las últimas 4 semanas. Objetivo 80/20: más fácil en los rodajes."
     }
   ],
   "calendario": {
@@ -369,22 +369,22 @@
     }
   },
   "con_bienestar": false,
-  "delta_km": 12.4,
-  "dias_restantes": 331,
+  "delta_km": 10.6,
+  "dias_restantes": 330,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 12.4 km por delante del plan."
+    "texto": "Vas 10.6 km por delante del plan."
   },
   "faltan_km": 922.1,
   "fin": "2027-11-23",
-  "generado": "2026-12-27T21:05:49",
+  "generado": "2026-12-28T00:05:43",
   "hecho_km": 77.9,
-  "hoy": "2026-12-27",
+  "hoy": "2026-12-28",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
-    "easy": 0.379,
-    "hard": 0.221,
-    "moderate": 0.4
+    "easy": 0.465,
+    "hard": 0.19,
+    "moderate": 0.345
   },
   "margen": {
     "desde": "2027-10-11",
@@ -392,13 +392,13 @@
     "hasta": "2027-11-23",
     "semanas": 6
   },
-  "media_4_semanas_km": 14.0,
-  "necesario_semana_km": 19.5,
+  "media_4_semanas_km": 14.4,
+  "necesario_semana_km": 19.6,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-27T21:05:49",
+    "last_sync": "2026-12-28T00:05:43",
     "vo2max": 50
   },
   "plan": {
@@ -452,8 +452,8 @@
       "techo_facil": 160
     }
   },
-  "plan_hasta_hoy_km": 65.5,
-  "proyeccion_km": 738.0,
+  "plan_hasta_hoy_km": 67.3,
+  "proyeccion_km": 758.0,
   "proyecto": "MIL",
   "semanas": [
     {
@@ -528,7 +528,7 @@
     },
     {
       "kind": "carga",
-      "km": null,
+      "km": 0.0,
       "monday": "2026-12-28",
       "phase": "A",
       "plan_km": 15.0,
