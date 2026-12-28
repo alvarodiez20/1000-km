@@ -27,8 +27,8 @@
     },
     {
       "actual": 83.6,
-      "date": "2026-12-28",
-      "plan": 67.3,
+      "date": "2026-12-29",
+      "plan": 71.8,
       "today": true
     },
     {
@@ -329,7 +329,7 @@
     "2026-12-15": {
       "carreras": 1,
       "km": 6.14,
-      "segundos": 2270
+      "segundos": 2276
     },
     "2026-12-16": {
       "paron": true
@@ -352,12 +352,12 @@
     "2026-12-22": {
       "carreras": 1,
       "km": 5.43,
-      "segundos": 1904
+      "segundos": 1907
     },
     "2026-12-23": {
       "carreras": 1,
       "km": 6.06,
-      "segundos": 2375
+      "segundos": 2376
     },
     "2026-12-24": {
       "escalada": true
@@ -365,26 +365,26 @@
     "2026-12-25": {
       "carreras": 1,
       "km": 10.6,
-      "segundos": 4017
+      "segundos": 4035
     },
     "2026-12-28": {
       "carreras": 1,
       "km": 5.67,
-      "segundos": 2205
+      "segundos": 2208
     }
   },
   "con_bienestar": false,
-  "delta_km": 16.3,
-  "dias_restantes": 330,
+  "delta_km": 11.8,
+  "dias_restantes": 329,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 16.3 km por delante del plan."
+    "texto": "Vas 11.8 km por delante del plan."
   },
   "faltan_km": 916.4,
   "fin": "2027-11-23",
-  "generado": "2026-12-28T23:36:03",
+  "generado": "2026-12-29T00:05:43",
   "hecho_km": 83.6,
-  "hoy": "2026-12-28",
+  "hoy": "2026-12-29",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.465,
@@ -398,12 +398,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.4,
-  "necesario_semana_km": 19.4,
+  "necesario_semana_km": 19.5,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-28T23:36:03",
+    "last_sync": "2026-12-29T00:05:43",
     "vo2max": 51
   },
   "plan": {
@@ -457,9 +457,10 @@
       "techo_facil": 160
     }
   },
-  "plan_hasta_hoy_km": 67.3,
-  "proyeccion_km": 764.0,
+  "plan_hasta_hoy_km": 71.8,
+  "proyeccion_km": 762.0,
   "proyecto": "MIL",
+  "repositorio": "alvarodiez20/1000-km",
   "semanas": [
     {
       "kind": "carga",
@@ -1021,31 +1022,31 @@
       "avg_hr": 154.0,
       "date": "2026-12-28",
       "km": 5.67,
-      "pace_s_km": 388.7
+      "pace_s_km": 389.2
     },
     {
       "avg_hr": 156.0,
       "date": "2026-12-25",
       "km": 10.6,
-      "pace_s_km": 379.1
+      "pace_s_km": 380.9
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-23",
       "km": 6.06,
-      "pace_s_km": 391.7
+      "pace_s_km": 391.9
     },
     {
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
-      "pace_s_km": 350.7
+      "pace_s_km": 351.4
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-15",
       "km": 6.14,
-      "pace_s_km": 369.8
+      "pace_s_km": 370.8
     },
     {
       "avg_hr": 161.0,
