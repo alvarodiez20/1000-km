@@ -24,7 +24,7 @@
     --o1: #ffc9ae; --o2: #ff7f4d; --o3: #b8290a;
     --z1: #ffe1d2; --z2: #ffb38f; --z3: #ff8352; --z4: #ef4d1b; --z5: #a8260a;
     --zt1: #5a2410; --zt2: #5a2410; --zt3: #3a1406; --zt4: #fff; --zt5: #fff;
-    --climb: #0f8b8d; --climb-soft: rgba(15,139,141,.14); --force: #7c5cff; --good: #1f8a3b; --good-soft: rgba(31,138,59,.12); --warn: #a86400; --warn-soft: rgba(230,150,0,.14);
+    --climb: #0f8b8d; --climb-soft: rgba(15,139,141,.14); --force: #7c5cff; --force-soft: rgba(124,92,255,.13); --good: #1f8a3b; --good-soft: rgba(31,138,59,.12); --warn: #a86400; --warn-soft: rgba(230,150,0,.14);
     --hero: #141210; --hero-ink: #f7f4ee; --hero-ink2: #a8a296; --hero-track: rgba(255,255,255,.09);
   }
   @media (prefers-color-scheme: dark) {
@@ -39,7 +39,7 @@
       --o1: #5e2814; --o2: #e0592a; --o3: #ffb593;
       --z1: #3b1f15; --z2: #6e2f17; --z3: #b5461c; --z4: #ff6a35; --z5: #ffb593;
     --zt1: #ffb593; --zt2: #ffd2bd; --zt3: #fff; --zt4: #2a1006; --zt5: #2a1006;
-      --climb: #3cc7c9; --climb-soft: rgba(60,199,201,.16); --force: #9b84ff; --good: #4fcf6f; --good-soft: rgba(79,207,111,.14); --warn: #ffbf3d; --warn-soft: rgba(255,191,61,.13);
+      --climb: #3cc7c9; --climb-soft: rgba(60,199,201,.16); --force: #9b84ff; --force-soft: rgba(155,132,255,.18); --good: #4fcf6f; --good-soft: rgba(79,207,111,.14); --warn: #ffbf3d; --warn-soft: rgba(255,191,61,.13);
       --hero: #19171c; --hero-ink: #f7f4ee; --hero-ink2: #a19d94; --hero-track: rgba(255,255,255,.08);
     }
   }
@@ -54,7 +54,7 @@
     --o1: #5e2814; --o2: #e0592a; --o3: #ffb593;
     --z1: #3b1f15; --z2: #6e2f17; --z3: #b5461c; --z4: #ff6a35; --z5: #ffb593;
     --zt1: #ffb593; --zt2: #ffd2bd; --zt3: #fff; --zt4: #2a1006; --zt5: #2a1006;
-    --climb: #3cc7c9; --climb-soft: rgba(60,199,201,.16); --force: #9b84ff; --good: #4fcf6f; --good-soft: rgba(79,207,111,.14); --warn: #ffbf3d; --warn-soft: rgba(255,191,61,.13);
+    --climb: #3cc7c9; --climb-soft: rgba(60,199,201,.16); --force: #9b84ff; --force-soft: rgba(155,132,255,.18); --good: #4fcf6f; --good-soft: rgba(79,207,111,.14); --warn: #ffbf3d; --warn-soft: rgba(255,191,61,.13);
     --hero: #19171c; --hero-ink: #f7f4ee; --hero-ink2: #a19d94; --hero-track: rgba(255,255,255,.08);
   }
   * { box-sizing: border-box; }
@@ -142,6 +142,23 @@
   .ev.run { background: var(--brand-soft); color: var(--brand-ink); }
   .ev.climb { background: var(--climb-soft); color: var(--climb); }
   .ev.race { background: var(--brand); color: #fff; white-space: normal; }
+  .ev.train { background: var(--force-soft); color: var(--force); }
+  #day { width: min(420px, calc(100vw - 16px)); }
+  .marks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .mark { display: grid; justify-items: center; gap: 6px; min-height: 92px; align-content: center; padding: 10px; border-radius: 14px; border: 2px solid var(--axis); background: transparent; color: var(--ink); font: 600 14px var(--body); cursor: pointer; }
+  .mark i { font: 700 24px/1 var(--display); font-style: normal; color: var(--ink3); }
+  .mark[aria-pressed="true"] { border-color: var(--good); background: var(--good-soft); }
+  .mark[aria-pressed="true"] i { color: var(--good); }
+  .mark:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .connect { margin-top: 16px; border-top: 1px solid var(--grid); padding-top: 12px; font-size: 13.5px; }
+  .connect p { margin: 0 0 8px; }
+  .connect div { display: flex; gap: 8px; }
+  .connect input { flex: 1; min-width: 0; min-height: 40px; border-radius: 10px; border: 1px solid var(--axis); background: var(--sunk); color: var(--ink); font: 16px var(--body); padding: 0 10px; }
+  .connect ol { padding-left: 20px; color: var(--ink2); margin: 8px 0 0; }
+  .connect a { color: var(--brand-ink); }
+  .daystate { margin-top: 12px; font-size: 13px; color: var(--ink2); text-align: center; }
+  .daystate.bad { color: var(--warn); }
+  .linkbtn { border: 0; background: none; color: var(--ink3); font: 12px var(--body); text-decoration: underline; cursor: pointer; display: block; margin: 14px auto 0; }
   .cell.future .ev.race { opacity: 1; }
   .weeks { display: grid; gap: 6px; margin-top: 8px; }
   .wk { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 9px 12px; border-radius: 12px; background: var(--sunk); font-size: 13.5px; }
@@ -439,7 +456,7 @@
   </section>
 
   <section class="card">
-    <header><h2>Esta semana</h2></header>
+    <header><h2>Esta semana</h2><button type="button" class="btn" id="log-today" hidden>Apuntar hoy</button></header>
     <div id="guide"></div>
   </section>
 
@@ -515,6 +532,17 @@
     </div>
   </div>
   <div class="dbody" id="d-body"></div>
+</dialog>
+<dialog id="day" aria-labelledby="day-title">
+  <div class="dhead">
+    <div><h2 id="day-title"></h2><div class="sub" id="day-sub"></div></div>
+    <div>
+      <button type="button" class="btn" id="day-prev" aria-label="Día anterior">‹</button>
+      <button type="button" class="btn" id="day-next" aria-label="Día siguiente">›</button>
+      <button type="button" class="btn" id="day-close">Cerrar</button>
+    </div>
+  </div>
+  <div class="dbody" id="day-body"></div>
 </dialog>
 <dialog id="gym" aria-labelledby="g-title">
   <div class="dhead">
@@ -663,7 +691,7 @@ const monthIndex = (iso) => Number(iso.slice(0, 4)) * 12 + Number(iso.slice(5, 7
 function chip(cls, long, short) { const e = h("div", { class: "ev " + cls }); e.append(h("span", { class: "long" }, long), h("span", { class: "short" }, short)); return e; }
 function renderCal() {
   const goals = S.objetivos || [];
-  const first = monthIndex(S.inicio), current = Math.max(first, monthIndex(S.hoy < S.fin ? S.hoy : S.fin));
+  const now = today(), first = monthIndex(S.inicio), current = Math.max(first, monthIndex(now < S.fin ? now : S.fin));
   const last = Math.max(current, ...goals.map(g => monthIndex(g.fecha)));
   calMonth = Math.max(first, Math.min(last, calMonth == null ? current : calMonth));
   const year = Math.floor(calMonth / 12), month = calMonth % 12;
@@ -672,12 +700,13 @@ function renderCal() {
   const box = $("cal"); box.replaceChildren();
   for (const d of ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]) box.append(h("div", { class: "wd" }, d));
   for (let i = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7; i > 0; i--) box.append(h("div"));
-  const sum = { runs: 0, km: 0, climbs: 0, off: 0 };
+  const sum = { runs: 0, km: 0, climbs: 0, trains: 0, off: 0 };
   const days = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
   for (let n = 1; n <= days; n++) {
     const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(n).padStart(2, "0")}`;
     const d = S.calendario[iso] || {};
-    const cell = h("div", { class: "cell" + (iso > S.hoy ? " future" : "") + (iso === S.hoy ? " today" : "") + (d.paron ? " paron" : "") });
+    const cell = h("div", { class: "cell" + (iso > now ? " future" : "") + (iso === now ? " today" : "") + (d.paron ? " paron" : ""), "data-iso": iso });
+    const climbed = isMarked(iso, "escalada"), trained = isMarked(iso, "entreno");
     cell.append(h("div", { class: "n num" }, String(n)));
     const what = [];
     for (const g of goals.filter(g => g.fecha === iso)) { cell.append(chip("race", g.nombre + " " + g.km + " km", g.km + "k")); what.push(g.nombre + ", " + g.km + " km"); }
@@ -686,25 +715,176 @@ function renderCal() {
       cell.append(chip("run", fmt(d.km, 1) + " km", fmt(d.km, 1)));
       what.push("Carrera: " + fmt(d.km, 2) + " km" + (d.segundos ? " en " + Math.round(d.segundos / 60) + " min" : ""));
     }
-    if (d.escalada) { sum.climbs++; cell.append(chip("climb", "Escalada", "Esc")); what.push("Escalada"); }
+    if (climbed) { sum.climbs++; cell.append(chip("climb", "Roco", "Roc")); what.push("Rocódromo"); }
+    if (trained) { sum.trains++; cell.append(chip("train", "Fuerza", "Fza")); what.push("Entreno de fuerza"); }
     if (d.paron) {
       sum.off++; what.push("Parón, sin deporte");
-      if (!d.km && !d.escalada) cell.append(chip("off", "Parón", "Par"));
+      if (!d.km && !climbed && !trained) cell.append(chip("off", "Parón", "Par"));
     }
     const run = (S.carreras || []).find(r => r.date === iso);
-    if (run) {
+    const open = S.repositorio && iso >= S.inicio && iso <= now ? () => openDay(iso) : run ? () => openRun(run.clave) : null;
+    if (open) {
       cell.classList.add("click"); cell.setAttribute("role", "button");
-      cell.addEventListener("click", () => openRun(run.clave));
-      cell.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); openRun(run.clave); } });
+      cell.addEventListener("click", open);
+      cell.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(); } });
     }
-    if (what.length) { const label = fdate(iso) + ". " + what.join(". "); cell.setAttribute("title", label); cell.setAttribute("aria-label", label); cell.setAttribute("tabindex", "0"); }
+    const label = [fdate(iso), ...what].join(". ");
+    if (what.length) cell.setAttribute("title", label);
+    if (what.length || open) { cell.setAttribute("aria-label", label); cell.setAttribute("tabindex", "0"); }
     box.append(cell);
   }
   const pl = (n, one, many) => n + " " + (n === 1 ? one : many);
-  $("cal-sum").textContent = [pl(sum.runs, "salida", "salidas") + " (" + fmt(sum.km, 1) + " km)", pl(sum.climbs, "día de escalada", "días de escalada"), pl(sum.off, "día de parón", "días de parón")].join(" · ");
+  $("cal-sum").textContent = [pl(sum.runs, "salida", "salidas") + " (" + fmt(sum.km, 1) + " km)", pl(sum.climbs, "día de rocódromo", "días de rocódromo"), pl(sum.trains, "de fuerza", "de fuerza"), pl(sum.off, "día de parón", "días de parón")].join(" · ");
 }
 $("cal-prev").addEventListener("click", () => { calMonth--; renderCal(); });
 $("cal-next").addEventListener("click", () => { calMonth++; renderCal(); });
+
+/* ------------------------------------------------------------ diario */
+// Rocódromo y entrenos, día a día. Se guardan en data/diario.yaml del repositorio con la API de GitHub.
+// El token (de grano fino, solo Contents de este repositorio) queda en este navegador y solo viaja a api.github.com.
+const TOKEN = "mil.github";
+const MARCAS = [["escalada", "Rocódromo", "rocódromo"], ["entreno", "Entreno de fuerza", "entreno"]];
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const pending = new Map(); // lo pulsado y aún sin confirmar por GitHub
+let tokenMemory = null, saving = Promise.resolve(), dayOpen = null, dayError = "";
+const token = () => { try { return localStorage.getItem(TOKEN) || tokenMemory; } catch { return tokenMemory; } };
+function setToken(v) { tokenMemory = v; try { if (v) localStorage.setItem(TOKEN, v); else localStorage.removeItem(TOKEN); } catch { /* solo en memoria */ } }
+const today = () => localDay() > S.hoy ? localDay() : S.hoy; // el panel puede haberse generado ayer
+const isoAdd = (iso, n) => new Date(t(iso) + n * dayMs).toISOString().slice(0, 10);
+function isMarked(iso, key) {
+  const p = pending.get(key + " " + iso);
+  if (p) return p.on;
+  // los entrenos hechos con el botón "Entrenar" de este dispositivo también cuentan
+  return !!S.calendario[iso]?.[key] || (key === "entreno" && gymLoad().sesiones.some(s => s.fecha === iso));
+}
+
+// Lee o cambia una lista del YAML sin tocar el resto (parones, cabecera, lo escrito a mano).
+function diarySection(text, key) {
+  const lines = text.replace(/\n*$/, "").split("\n");
+  let start = lines.findIndex(l => l.startsWith(key + ":"));
+  if (start < 0) start = lines.push(key + ":") - 1;
+  let end = start + 1;
+  while (end < lines.length && !/^[^\s#-]/.test(lines[end])) end++;
+  const dates = new Set(lines.slice(start, end).flatMap(l => l.replace(/#.*/, "").match(/\d{4}-\d{2}-\d{2}/g) || []));
+  return { lines, start, end, dates };
+}
+function diaryEdit(text, key, iso, on) {
+  const { lines, start, end, dates } = diarySection(text, key);
+  if (on) dates.add(iso); else dates.delete(iso);
+  const comments = lines.slice(start + 1, end).filter(l => /^\s*(#|$)/.test(l));
+  const block = dates.size ? [key + ":", ...[...dates].sort().map(d => "- '" + d + "'")] : [key + ": []"];
+  lines.splice(start, end - start, ...block, ...comments);
+  return lines.join("\n") + "\n";
+}
+function applyDiary(text) {
+  for (const [key] of MARCAS) {
+    for (const iso in S.calendario) delete S.calendario[iso][key];
+    for (const iso of diarySection(text, key).dates) (S.calendario[iso] ||= {})[key] = true;
+  }
+}
+
+async function github(method, body) {
+  const url = "https://api.github.com/repos/" + S.repositorio + "/contents/data/diario.yaml";
+  const r = await fetch(url, { method, cache: "no-store", body: body && JSON.stringify(body), headers: { Authorization: "Bearer " + token(), Accept: "application/vnd.github+json" } })
+    .catch(() => { throw new Error("Sin conexión con GitHub."); });
+  const WHY = { 401: "El token no vale o ha caducado.", 403: "El token no puede escribir: necesita Contents, Read and write.", 404: "El token no llega a este repositorio." };
+  if (!r.ok) throw Object.assign(new Error(WHY[r.status] || "GitHub ha respondido " + r.status + "."), { status: r.status });
+  return r.json();
+}
+const fromB64 = (s) => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, "")), c => c.charCodeAt(0)));
+const toB64 = (s) => btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+async function loadDiary() { applyDiary(fromB64((await github("GET")).content)); }
+
+function refresh() {
+  renderCal(); renderGuide();
+  if ($("day").open) renderDay();
+}
+// Un guardado cada vez: dos escrituras a la vez chocarían en GitHub.
+function setMark(iso, key, on) {
+  const id = key + " " + iso, entry = { on };
+  pending.set(id, entry);
+  dayError = "";
+  refresh();
+  saving = saving.then(async () => {
+    try {
+      for (let attempt = 0; ; attempt++) {
+        const file = await github("GET"), before = fromB64(file.content);
+        if (diarySection(before, key).dates.has(iso) === on) { applyDiary(before); break; }
+        const after = diaryEdit(before, key, iso, on);
+        const message = "diario: " + (on ? "" : "quita ") + MARCAS.find(m => m[0] === key)[2] + " " + iso;
+        try { await github("PUT", { message, content: toB64(after), sha: file.sha }); }
+        catch (e) { if (e.status === 409 && attempt < 2) continue; throw e; } // alguien ha escrito entre medias
+        applyDiary(after);
+        break;
+      }
+      if (key === "entreno" && !on) { const d = gymLoad(); d.sesiones = d.sesiones.filter(s => s.fecha !== iso); gymSave(d); }
+    } catch (e) { dayError = "No se ha guardado. " + e.message; }
+    if (pending.get(id) === entry) pending.delete(id);
+    refresh();
+  });
+}
+
+function connectForm() {
+  const form = h("form", { class: "connect" }), row = h("div");
+  const input = h("input", { type: "password", autocomplete: "off", "aria-label": "Token de GitHub", placeholder: "github_pat_..." });
+  const button = h("button", { type: "submit", class: "btn primary" }, "Conectar");
+  row.append(input, button);
+  const link = h("a", { href: "https://github.com/settings/personal-access-tokens/new", target: "_blank", rel: "noopener" }, "Crear un token nuevo");
+  const steps = h("ol"), first = h("li"); first.append(link);
+  steps.append(first, h("li", null, "Repository access: Only select repositories, y elige " + S.repositorio.split("/")[1] + "."), h("li", null, "Permissions: Contents, Read and write."), h("li", null, "Genera, copia y pégalo aquí."));
+  form.append(h("p", null, "Para apuntar, conecta GitHub una vez en este dispositivo."), row, fold("Cómo crear el token", steps));
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (!input.value.trim()) return input.focus();
+    setToken(input.value.trim());
+    button.disabled = true;
+    try { await loadDiary(); dayError = ""; }
+    catch (e) { setToken(null); dayError = e.message; }
+    refresh();
+  });
+  return form;
+}
+function renderDay() {
+  const iso = dayOpen, body = $("day-body"), focused = document.activeElement?.dataset?.key;
+  $("day-title").textContent = fdate(iso);
+  $("day-sub").textContent = DIAS[new Date(t(iso)).getUTCDay()] + (iso === today() ? " · hoy" : "");
+  $("day-prev").disabled = iso <= S.inicio; $("day-next").disabled = iso >= today();
+  const marks = h("div", { class: "marks" }), connected = !!token();
+  for (const [key, label] of MARCAS) {
+    const on = isMarked(iso, key);
+    const b = h("button", { type: "button", class: "mark", "data-key": key, "aria-pressed": String(on) });
+    b.append(h("i", { "aria-hidden": "true" }, on ? "✓" : "+"), document.createTextNode(label));
+    b.addEventListener("click", () => { if (token()) setMark(iso, key, !on); else body.querySelector(".connect input").focus(); });
+    marks.append(b);
+  }
+  body.replaceChildren(marks);
+  for (const run of (S.carreras || []).filter(r => r.date === iso)) {
+    const b = h("button", { type: "button", class: "btn wide" }, "Ver carrera de " + fmt(run.km, 1) + " km");
+    b.addEventListener("click", () => { $("day").close(); openRun(run.clave); });
+    body.append(b);
+  }
+  const busy = [...pending.keys()].some(k => k.endsWith(" " + iso));
+  const state = h("div", { class: "daystate" + (dayError ? " bad" : ""), role: "status" }, dayError || (busy ? "Guardando..." : connected ? "Se guarda al tocar." : ""));
+  body.append(state);
+  if (!connected) body.append(connectForm());
+  else {
+    const off = h("button", { type: "button", class: "linkbtn" }, "Desconectar GitHub en este dispositivo");
+    off.addEventListener("click", () => { setToken(null); dayError = ""; refresh(); });
+    body.append(off);
+  }
+  if (focused) body.querySelector('[data-key="' + focused + '"]')?.focus();
+}
+function openDay(iso) {
+  dayOpen = iso; dayError = "";
+  renderDay();
+  if (!$("day").open) $("day").showModal();
+}
+$("day-prev").addEventListener("click", () => openDay(isoAdd(dayOpen, -1)));
+$("day-next").addEventListener("click", () => openDay(isoAdd(dayOpen, 1)));
+$("day-close").addEventListener("click", () => $("day").close());
+$("day").addEventListener("click", (ev) => { if (ev.target === $("day")) $("day").close(); });
+$("day").addEventListener("close", () => { $("day-body").replaceChildren(); $("cal").querySelector('[data-iso="' + dayOpen + '"]')?.focus({ preventScroll: true }); });
+$("log-today").addEventListener("click", () => openDay(today()));
 
 /* ------------------------------------------------------------ gráfico acumulado */
 function renderCum() {
@@ -1005,7 +1185,7 @@ function fact(path, value, label) {
 function fold(title, ...content) { const d = h("details", { class: "fold" }); d.append(h("summary", null, title), ...content); return d; }
 const ETIQUETA = { descarga: "Descarga", afinar: "Baja el volumen", recuperar: "Recuperación" };
 function renderGuide() {
-  const box = $("guide"); box.replaceChildren();
+  const box = $("guide"), opened = [...box.querySelectorAll("details.fold")].map(d => d.open); box.replaceChildren();
   const weeks = S.guia || [];
   if (!weeks.length) { box.append(h("div", { class: "empty" }, "Sin guía para esta semana.")); return; }
   const [now, ...rest] = weeks;
@@ -1026,7 +1206,7 @@ function renderGuide() {
     if (x.hecho) { e.classList.add("done"); e.append(h("em", null, "✓ hecho")); }
     if (x.que === "fuerza") {
       gym = { tile: e, rutina: x.rutina, media: x.media };
-      const n = sessionsThisWeek(now.lunes);
+      const n = [0, 1, 2, 3, 4, 5, 6].filter(i => isMarked(isoAdd(now.lunes, i), "entreno")).length;
       if (n >= x.sesiones) e.classList.add("done");
       if (n) e.append(h("em", null, "✓ " + n + (n === 1 ? " entreno" : " entrenos")));
     }
@@ -1046,6 +1226,7 @@ function renderGuide() {
     const log = gymLog();
     if (log) box.append(fold("Lo que has levantado", log));
   }
+  box.querySelectorAll("details.fold").forEach((d, i) => { d.open = !!opened[i]; });
 
   const goals = (S.objetivos || []).filter(g => g.fecha >= S.hoy);
   if (goals.length) {
@@ -1144,7 +1325,7 @@ function renderCoach() {
 }
 
 /* ------------------------------------------------------------ modo entreno */
-// Series, descansos y kilos. Se guarda solo en este navegador (localStorage): no se sube ni se publica.
+// Series, descansos y kilos se guardan solo en este navegador (localStorage). Con GitHub conectado se sube el día, nada más.
 const GUARDADO = "mil.fuerza";
 function gymData() {
   let d = null;
@@ -1156,7 +1337,6 @@ const gymLoad = () => gymMemory || gymData();
 function gymSave(d) { try { localStorage.setItem(GUARDADO, JSON.stringify(d)); gymMemory = null; } catch { gymMemory = d; } }
 const localDay = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 const kilos = (v) => Number(v).toLocaleString("es-ES", { maximumFractionDigits: 2 }) + " kg";
-const sessionsThisWeek = (monday) => gymLoad().sesiones.filter(s => t(s.fecha) >= t(monday) && t(s.fecha) < t(monday) + 7 * dayMs).length;
 const exerciseName = (id) => Object.values(S.fuerza || {}).flatMap(r => r.ejercicios).find(x => x.id === id)?.nombre || id;
 function gymLog() {
   const d = gymLoad(), ids = Object.keys(d.pesos).filter(id => d.pesos[id].length);
@@ -1283,6 +1463,7 @@ function finishGym() {
     d.sesiones = d.sesiones.filter(s => !(s.fecha === today && s.rutina === G.key)).concat({ fecha: today, rutina: G.key, series: done, de: total });
     d.curso = null;
     gymSave(d);
+    if (token() && S.repositorio) setMark(today, "entreno", true);
   }
   $("g-title").textContent = counts ? "Entreno hecho" : "Entreno a medias";
   $("g-sub").textContent = G.routine.titulo;
@@ -1702,6 +1883,9 @@ function renderAll() { renderTop(); renderCal(); renderGuide(); renderZones(); r
 
 fetch("summary.json", { cache: "no-store" }).then(r => r.json()).then(j => {
   S = j; renderAll(); syncHash();
+  $("log-today").hidden = !S.repositorio;
+  // conectado: manda el diario del repositorio, que va por delante del panel publicado
+  if (token() && S.repositorio) loadDiary().then(refresh).catch(e => { dayError = e.message; });
   $("fold-charts").addEventListener("toggle", renderCharts);
   let tmr, lastW = 0;
   new ResizeObserver(() => { const w = document.body.clientWidth; if (w === lastW) return; lastW = w; clearTimeout(tmr); tmr = setTimeout(renderCharts, 120); }).observe(document.body);

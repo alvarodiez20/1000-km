@@ -12,7 +12,7 @@ ROOT = Path(".")
 
 CABECERA_DIARIO = """# Lo que no registra el reloj. Se puede editar a mano (también desde la web de GitHub).
 # El panel y este fichero son públicos: no apuntes aquí motivos médicos ni datos personales.
-#   escalada: un día por línea, "- AAAA-MM-DD"
+#   escalada y entreno (fuerza): un día por línea, "- AAAA-MM-DD". También se marcan desde el panel.
 #   paron: periodos sin deporte, con "desde" y "hasta" (ambos incluidos)
 """
 
@@ -93,12 +93,13 @@ def update_profile(fields: dict, root=None) -> dict:
 
 
 def load_diary(root=None) -> dict:
-    """Días de escalada y parones, con las fechas como texto AAAA-MM-DD. Falla si hay una fecha mal escrita."""
+    """Días de escalada, entrenos de fuerza y parones, con las fechas como texto AAAA-MM-DD. Falla si hay una fecha mal escrita."""
     p = paths(root)["diary"]
     raw = (yaml.safe_load(p.read_text(encoding="utf-8")) if p.exists() else None) or {}
     iso = lambda d: to_date(d).isoformat()
     return {
         "escalada": sorted({iso(d) for d in raw.get("escalada") or []}),
+        "entreno": sorted({iso(d) for d in raw.get("entreno") or []}),
         "paron": [{"desde": iso(x["desde"]), "hasta": iso(x["hasta"])} for x in raw.get("paron") or []],
     }
 

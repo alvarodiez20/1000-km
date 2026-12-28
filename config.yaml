@@ -4,6 +4,7 @@ inicio: 2026-11-23          # lunes de la semana 1
 fin: 2027-11-23             # último día del reto (incluido)
 margen_semanas: 6           # el plan completa los km este número de semanas ANTES de `fin`
 objetivo_km: 1000
+repositorio: alvarodiez20/1000-km  # dónde guarda el panel los días de rocódromo y entreno
 
 corredor:
   # Todo es opcional. Lo que Garmin conozca (tras `mil sync`) tiene prioridad sobre estos valores,

@@ -35,7 +35,7 @@ El panel no asigna sesiones a días concretos. Cada semana enseña un margen de 
 
 ## Modo entreno
 
-En «Esta semana», el botón **Entrenar** lleva la rutina de fuerza ejercicio a ejercicio: ilustración, series que se marcan al tocarlas, descanso con cuenta atrás, cronómetro en las planchas y los kilos de la última vez. Las semanas de descarga o de carrera propone la mitad de series. **Los entrenos y los pesos se guardan solo en ese navegador** (`localStorage`): no se suben al repositorio ni se publican, y se pierden si borras los datos del navegador.
+En «Esta semana», el botón **Entrenar** lleva la rutina de fuerza ejercicio a ejercicio: ilustración, series que se marcan al tocarlas, descanso con cuenta atrás, cronómetro en las planchas y los kilos de la última vez. Las semanas de descarga o de carrera propone la mitad de series. **Las series y los pesos se guardan solo en ese navegador** (`localStorage`): no se suben al repositorio ni se publican, y se pierden si borras los datos del navegador. Con GitHub conectado (ver Calendario), al terminar un entreno se apunta el día, sin pesos.
 
 ## ¿Voy mejorando?
 
@@ -117,9 +117,13 @@ Para publicarlo: activa GitHub Pages con la fuente "GitHub Actions" (Settings, P
 - Sueño, VFC y FC en reposo están en `data/wellness.json`, que está en `.gitignore`, y el panel público no los muestra (`publicar_bienestar: false`). `mil build --privado` los incluye para verlos solo en local.
 - Aun así, ritmos y FC media son datos personales: valora un repositorio privado.
 
-## Calendario: escalada y parones
+## Calendario: rocódromo, fuerza y parones
 
-El panel tiene un calendario mensual con las carreras (salen solas), los días de escalada y los parones. La escalada y los parones se apuntan en `data/diario.yaml`: edítalo desde la web de GitHub (al guardar en `main`, el panel se vuelve a publicar) o usa `mil escalada` y haz commit del fichero. La escalada no suma kilómetros ni cambia el plan.
+El panel tiene un calendario mensual con las carreras (salen solas), los días de rocódromo y de fuerza y los parones. En el panel, pulsa un día (o **Apuntar hoy**) y marca **Rocódromo** o **Entreno de fuerza**. Se guarda en `data/diario.yaml` con un commit, así que se ve en todos tus dispositivos. Ni el rocódromo ni la fuerza suman kilómetros ni cambian el plan.
+
+La primera vez en cada dispositivo pide un [token de grano fino](https://github.com/settings/personal-access-tokens/new): Repository access solo este repositorio, y el permiso Contents en Read and write. Se queda en ese navegador y solo se envía a `api.github.com`; si pierdes el dispositivo, revócalo en GitHub.
+
+Los parones se apuntan a mano en `data/diario.yaml` (la web de GitHub vale); la escalada también se puede apuntar con `mil escalada` y un commit. El repositorio del panel se indica en `repositorio:` de `config.yaml`.
 
 El fichero y el panel son públicos: apunta las fechas, no los motivos.
 

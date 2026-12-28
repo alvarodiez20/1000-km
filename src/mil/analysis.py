@@ -99,16 +99,17 @@ def wellness_flags(wellness: dict[str, dict], today: dt.date) -> list[dict]:
 
 
 def calendar_days(acts: list[dict], diary: dict, since: dt.date, today: dt.date) -> dict[str, dict]:
-    """Lo hecho cada día desde `since` hasta hoy: carreras, escalada y parón. Solo los días con algo."""
+    """Lo hecho cada día desde `since` hasta hoy: carreras, escalada, entreno y parón. Solo los días con algo."""
     out: dict[str, dict] = defaultdict(dict)
     for a in runs_in_range(acts, since, today):
         d = out[a["date"]]
         d["km"] = round(d.get("km", 0.0) + a["distance_km"], 2)
         d["carreras"] = d.get("carreras", 0) + 1
         d["segundos"] = round(d.get("segundos", 0) + (a.get("duration_s") or 0))
-    for iso in diary.get("escalada") or []:
-        if since <= to_date(iso) <= today:
-            out[iso]["escalada"] = True
+    for key in ("escalada", "entreno"):
+        for iso in diary.get(key) or []:
+            if since <= to_date(iso) <= today:
+                out[iso][key] = True
     for p in diary.get("paron") or []:
         day, last = max(to_date(p["desde"]), since), min(to_date(p["hasta"]), today)
         while day <= last:
@@ -202,6 +203,7 @@ def summarize(cfg: dict, plan: dict, acts: list[dict], wellness: dict, profile: 
         "generado": dt.datetime.now().replace(microsecond=0).isoformat(),
         "hoy": today.isoformat(),
         "proyecto": cfg.get("proyecto", "MIL"),
+        "repositorio": cfg.get("repositorio"),
         "inicio": start.isoformat(), "fin": end.isoformat(), "objetivo_km": goal,
         "hecho_km": round(done, 1), "plan_hasta_hoy_km": round(planned, 1), "delta_km": round(delta, 1),
         "faltan_km": round(remaining, 1), "dias_restantes": days_left,
