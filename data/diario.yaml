@@ -1,10 +1,11 @@
 # Lo que no registra el reloj. Se puede editar a mano (también desde la web de GitHub).
 # El panel y este fichero son públicos: no apuntes aquí motivos médicos ni datos personales.
-#   escalada: un día por línea, "- AAAA-MM-DD"
+#   escalada y entreno (fuerza): un día por línea, "- AAAA-MM-DD". También se marcan desde el panel.
 #   paron: periodos sin deporte, con "desde" y "hasta" (ambos incluidos)
 escalada:
 - '2026-12-21'
 - '2026-12-24'
+entreno: []
 paron:
 - desde: '2026-12-16'
   hasta: '2026-12-20'

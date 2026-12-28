@@ -382,7 +382,7 @@
   },
   "faltan_km": 916.4,
   "fin": "2027-11-23",
-  "generado": "2026-12-28T16:02:02",
+  "generado": "2026-12-28T20:18:16",
   "hecho_km": 83.6,
   "hoy": "2026-12-28",
   "inicio": "2026-11-23",
@@ -403,7 +403,7 @@
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-28T16:01:52",
+    "last_sync": "2026-12-28T20:18:16",
     "vo2max": 51
   },
   "plan": {
@@ -460,6 +460,7 @@
   "plan_hasta_hoy_km": 67.3,
   "proyeccion_km": 764.0,
   "proyecto": "MIL",
+  "repositorio": "alvarodiez20/1000-km",
   "semanas": [
     {
       "kind": "carga",
