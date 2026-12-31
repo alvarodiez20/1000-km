@@ -27,7 +27,7 @@
     },
     {
       "actual": 92.1,
-      "date": "2026-12-31",
+      "date": "2027-01-01",
       "plan": 76.8,
       "today": true
     },
@@ -380,16 +380,16 @@
   },
   "con_bienestar": false,
   "delta_km": 15.3,
-  "dias_restantes": 327,
+  "dias_restantes": 326,
   "estado": {
     "codigo": "adelantado",
     "texto": "Vas 15.3 km por delante del plan."
   },
   "faltan_km": 907.9,
   "fin": "2027-11-23",
-  "generado": "2026-12-31T20:28:46",
+  "generado": "2027-01-01T00:37:41",
   "hecho_km": 92.1,
-  "hoy": "2026-12-31",
+  "hoy": "2027-01-01",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
     "easy": 0.465,
@@ -403,12 +403,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.4,
-  "necesario_semana_km": 19.4,
+  "necesario_semana_km": 19.5,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-31T20:28:36",
+    "last_sync": "2027-01-01T00:37:41",
     "vo2max": 51
   },
   "plan": {
@@ -463,7 +463,7 @@
     }
   },
   "plan_hasta_hoy_km": 76.8,
-  "proyeccion_km": 766.0,
+  "proyeccion_km": 764.0,
   "proyecto": "MIL",
   "repositorio": "alvarodiez20/1000-km",
   "semanas": [
