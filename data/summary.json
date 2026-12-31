@@ -26,7 +26,7 @@
       "plan": 65.5
     },
     {
-      "actual": 83.6,
+      "actual": 92.1,
       "date": "2026-12-31",
       "plan": 76.8,
       "today": true
@@ -352,12 +352,12 @@
     "2026-12-22": {
       "carreras": 1,
       "km": 5.43,
-      "segundos": 1904
+      "segundos": 1907
     },
     "2026-12-23": {
       "carreras": 1,
       "km": 6.06,
-      "segundos": 2375
+      "segundos": 2376
     },
     "2026-12-24": {
       "escalada": true
@@ -365,25 +365,30 @@
     "2026-12-25": {
       "carreras": 1,
       "km": 10.6,
-      "segundos": 4017
+      "segundos": 4035
     },
     "2026-12-28": {
       "carreras": 1,
       "km": 5.67,
-      "segundos": 2205
+      "segundos": 2208
+    },
+    "2026-12-31": {
+      "carreras": 1,
+      "km": 8.49,
+      "segundos": 2780
     }
   },
   "con_bienestar": false,
-  "delta_km": 6.8,
+  "delta_km": 15.3,
   "dias_restantes": 327,
   "estado": {
     "codigo": "adelantado",
-    "texto": "Vas 6.8 km por delante del plan."
+    "texto": "Vas 15.3 km por delante del plan."
   },
-  "faltan_km": 916.4,
+  "faltan_km": 907.9,
   "fin": "2027-11-23",
-  "generado": "2026-12-31T18:17:43",
-  "hecho_km": 83.6,
+  "generado": "2026-12-31T20:28:46",
+  "hecho_km": 92.1,
   "hoy": "2026-12-31",
   "inicio": "2026-11-23",
   "intensidad_4_semanas": {
@@ -398,12 +403,12 @@
     "semanas": 6
   },
   "media_4_semanas_km": 14.4,
-  "necesario_semana_km": 19.6,
+  "necesario_semana_km": 19.4,
   "objetivo_km": 1000.0,
   "perfil": {
     "fc_max": 205,
     "fc_umbral": 179,
-    "last_sync": "2026-12-31T18:17:43",
+    "last_sync": "2026-12-31T20:28:36",
     "vo2max": 51
   },
   "plan": {
@@ -458,7 +463,7 @@
     }
   },
   "plan_hasta_hoy_km": 76.8,
-  "proyeccion_km": 758.0,
+  "proyeccion_km": 766.0,
   "proyecto": "MIL",
   "repositorio": "alvarodiez20/1000-km",
   "semanas": [
@@ -534,15 +539,15 @@
     },
     {
       "kind": "carga",
-      "km": 5.7,
+      "km": 14.2,
       "monday": "2026-12-28",
       "phase": "A",
       "plan_km": 15.0,
-      "runs": 1,
+      "runs": 2,
       "shares": {
-        "easy": 0.748,
-        "hard": 0.073,
-        "moderate": 0.179
+        "easy": 0.418,
+        "hard": 0.27,
+        "moderate": 0.312
       },
       "week": 6
     },
@@ -1019,28 +1024,34 @@
   ],
   "ultimas_carreras": [
     {
+      "avg_hr": 163.0,
+      "date": "2026-12-31",
+      "km": 8.49,
+      "pace_s_km": 327.5
+    },
+    {
       "avg_hr": 154.0,
       "date": "2026-12-28",
       "km": 5.67,
-      "pace_s_km": 388.7
+      "pace_s_km": 389.2
     },
     {
       "avg_hr": 156.0,
       "date": "2026-12-25",
       "km": 10.6,
-      "pace_s_km": 379.1
+      "pace_s_km": 380.9
     },
     {
       "avg_hr": 158.0,
       "date": "2026-12-23",
       "km": 6.06,
-      "pace_s_km": 391.7
+      "pace_s_km": 391.9
     },
     {
       "avg_hr": 167.0,
       "date": "2026-12-22",
       "km": 5.43,
-      "pace_s_km": 350.7
+      "pace_s_km": 351.4
     },
     {
       "avg_hr": 158.0,
@@ -1059,12 +1070,6 @@
       "date": "2026-12-13",
       "km": 9.5,
       "pace_s_km": 345.0
-    },
-    {
-      "avg_hr": 149.0,
-      "date": "2026-12-08",
-      "km": 6.02,
-      "pace_s_km": 375.7
     }
   ]
 }
