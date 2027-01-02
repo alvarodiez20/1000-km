@@ -2,8 +2,8 @@
   "fc_max": 205,
   "fc_reposo": 76,
   "fc_umbral": 179,
-  "last_sync": "2027-01-02T07:37:11",
-  "last_sync_src": "intervals",
+  "last_sync": "2027-01-02T09:05:50",
+  "last_sync_src": "garmin",
   "race_5k_s": 1390.0,
   "vo2max": 51
 }
